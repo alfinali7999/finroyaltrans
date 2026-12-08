@@ -1282,3 +1282,60 @@ ul { list-style: none; }
     flex-wrap: wrap;
     gap: 10px;
 }
+/* === STYLE TOMBOL BOOKING KATALOG === */
+.car-footer {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+    margin-top: 1rem !important;
+    border-top: none !important;
+    padding-top: 0 !important;
+}
+
+.car-price {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.car-price small {
+    font-size: 0.85rem;
+    color: #6b7280;
+}
+
+.car-price strong {
+    font-size: 1.4rem;
+    color: #e11d48 !important; /* Merah menyala */
+    line-height: 1.2;
+    font-weight: 800;
+}
+
+.car-price strong span {
+    font-size: 0.9rem;
+    color: #6b7280;
+    font-weight: normal;
+}
+
+.btn-wa-booking {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    background-color: #25D366 !important; /* Hijau WA */
+    color: #ffffff !important;
+    font-weight: 600;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+    border: none;
+}
+
+.btn-wa-booking:hover {
+    background-color: #1ebc57 !important;
+}
+
+.btn-wa-booking i {
+    font-size: 1.2rem;
+}
