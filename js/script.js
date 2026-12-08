@@ -193,24 +193,30 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 // Script Dropdown Klik di Mobile
 document.addEventListener('DOMContentLoaded', function() {
-    const dropdowns = document.querySelectorAll('.dropdown');
+    const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
     
-    dropdowns.forEach(dropdown => {
-        const toggle = dropdown.querySelector('.dropdown-toggle');
-        const link = dropdown.querySelector('.dropdown-menu');
-        
-        // Khusus untuk pengguna HP
-        if (window.innerWidth <= 991) {
-            toggle.addEventListener('click', function(e) {
-                // Jika yang diklik adalah teks "Katalog Mobil", cegah pindah halaman dulu
-                if (!dropdown.classList.contains('active')) {
-                    e.preventDefault();
-                    dropdown.classList.add('active');
+    dropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', function(e) {
+            // Hanya jalankan logika ini jika layar berukuran HP
+            if (window.innerWidth <= 991) {
+                
+                // Cari elemen parent (li.dropdown)
+                const parentDropdown = this.parentElement;
+                const submenu = parentDropdown.querySelector('.dropdown-menu');
+                
+                // Jika submenu sedang tertutup, buka dan cegah pindah halaman
+                if (submenu.style.display !== 'block') {
+                    e.preventDefault(); // Mencegah browser pindah ke /katalog
+                    submenu.style.display = 'block';
+                    parentDropdown.classList.add('active');
                 } else {
-                    // Jika sudah terbuka, biarkan link berjalan (pindah halaman)
-                    dropdown.classList.remove('active');
+                    // Jika sudah terbuka, biarkan link bekerja (pindah halaman)
+                    // Atau jika ingin selalu menutup tanpa pindah halaman, hapus komentar di bawah:
+                    // e.preventDefault(); 
+                    // submenu.style.display = 'none';
+                    // parentDropdown.classList.remove('active');
                 }
-            });
-        }
+            }
+        });
     });
 });
