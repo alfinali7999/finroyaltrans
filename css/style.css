@@ -1272,3 +1272,18 @@ ul { list-style: none; }
     content: none !important;
     display: none !important;
 }
+
+/* Menghilangkan titik-tiga yang tidak diinginkan */
+.features::after,
+.features::before,
+.section::after,
+.section::before {
+    content: none !important;
+    display: none !important;
+}
+
+/* Paksa background biru di bawah tombol agar tidak memotong elemen lain */
+.hero + .features {
+    margin-top: 0;
+    padding-top: 0;
+}
