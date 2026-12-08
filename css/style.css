@@ -1305,7 +1305,7 @@ ul { list-style: none; }
 
 .car-price strong {
     font-size: 1.4rem;
-    color: #e11d48 !important; /* Merah menyala */
+    color: #0f172a !important; /* <--- WARNA HITAM/NAVY */
     line-height: 1.2;
     font-weight: 800;
 }
