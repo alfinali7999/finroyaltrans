@@ -4,10 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Katalog Mobil Rental Medan & Kualanamu | FIN ROYAL TRANS</title>
-  <meta name="description" content="Katalog lengkap armada rental mobil FIN ROYAL TRANS Medan & Kualanamu. Lepas kunci, dengan driver, antar jemput bandara.">
+  <meta name="description" content="Katalog lengkap armada rental mobil FIN ROYAL TRANS Medan & Kualanamu. Lepas kunci, dengan driver, antar jemput bandara. Harga murah, unit terawat.">
   <link rel="canonical" href="https://finroyaltrans.vercel.app/katalog">
 
-  <!-- Fonts & CSS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,46 +15,62 @@
 </head>
 <body>
 
-  <!-- HEADER -->
+  <!-- ===== HEADER / NAVBAR (SAMA SEPERTI BERANDA) ===== -->
   <header class="header" id="header">
     <div class="container nav-container">
       <a href="/" class="logo">
         <img src="https://finroyaltrans.vercel.app/assets/newlogo-finroyaltrans.png" alt="FIN ROYAL TRANS Logo">
       </a>
+
       <nav class="nav-menu" id="navMenu">
         <ul>
           <li><a href="/" class="nav-link">Home</a></li>
-          <li><a href="/katalog" class="nav-link active">Katalog Mobil</a></li>
+          
+          <!-- MENU DROPDOWN KATALOG -->
+          <li class="dropdown">
+            <a href="/katalog" class="nav-link dropdown-toggle active">
+              Katalog Mobil <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="/rental-mobil-lepas-kunci">Lepas Kunci</a></li>
+              <li><a href="/rental-mobil-dengan-driver">Dengan Driver</a></li>
+              <li><a href="/antar-jemput">Antar Jemput</a></li>
+            </ul>
+          </li>
+          <!-- AKHIR DROPDOWN -->
+
           <li><a href="/#artikel" class="nav-link">Artikel</a></li>
           <li><a href="/#tentang" class="nav-link">Tentang Kami</a></li>
           <li><a href="/#kontak" class="nav-link">Hubungi Kami</a></li>
         </ul>
       </nav>
+
       <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20sewa%20mobil"
          class="btn btn-primary btn-nav" target="_blank" rel="noopener">
         <i class="fab fa-whatsapp"></i> Booking
       </a>
+
       <button class="hamburger" id="hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </header>
 
-  <!-- HERO KECIL -->
+  <!-- ===== HERO SECTION KATALOG ===== -->
   <section class="hero" style="min-height: 40vh; padding-top: 120px; padding-bottom: 40px;">
     <div class="hero-overlay"></div>
-    <div class="container hero-content" style="text-align: center;">
+    <div class="container hero-content" style="text-align: center; max-width: 100%;">
       <span class="badge"><i class="fas fa-car"></i> Armada FIN ROYAL TRANS</span>
       <h1 style="margin-top: 1rem;">Katalog Mobil <span class="highlight">Lengkap</span></h1>
       <p>Pilih mobil sesuai kebutuhan. Semua unit terawat, siap jalan, harga transparan.</p>
     </div>
   </section>
 
-  <!-- INI ADALAH TEMPAT KATALOG DIMUAT OLEH JAVASCRIPT -->
-  <!-- (Nanti script akan otomatis memasukkan katalog persis seperti di beranda) -->
-  <div id="katalog-footer-slot" style="padding-top: 2rem;"></div>
+  <!-- ===== SLOT KATALOG (Akan diisi otomatis oleh katalog-footer.js) ===== -->
+  <!-- Script akan mendeteksi bahwa ini bukan halaman beranda, sehingga akan menampilkan semua mobil -->
+  <div id="katalog-footer-slot"></div>
 
-  <!-- FOOTER UTAMA -->
+  <!-- ===== FOOTER UTAMA ===== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -63,25 +78,62 @@
           <div class="footer-logo">
             <img src="https://finroyaltrans.vercel.app/assets/newlogo-finroyaltrans.png" alt="FIN ROYAL TRANS">
           </div>
-          <p>Rental mobil terpercaya di Medan &amp; Kualanamu.</p>
+          <p>Rental mobil terpercaya di Medan &amp; Kualanamu. Melayani sewa mobil harian, antar jemput bandara, dan paket wisata.</p>
           <div class="sosmed-links">
-            <a href="#"><i class="fab fa-facebook-f"></i></a>
-            <a href="#"><i class="fab fa-instagram"></i></a>
-            <a href="#"><i class="fab fa-tiktok"></i></a>
-            <a href="#"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://web.facebook.com/finroyaltrans" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/finroyaltrans" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@finroyaltrans" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/6285835916366" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
           </div>
         </div>
-        <!-- (Isi footer lainnya boleh tetap sama seperti sebelumnya) -->
+        <div class="footer-col">
+          <h4>Menu Cepat</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/katalog">Katalog Mobil</a></li>
+            <li><a href="/rental-mobil-lepas-kunci">Lepas Kunci</a></li>
+            <li><a href="/rental-mobil-dengan-driver">Dengan Driver</a></li>
+            <li><a href="/antar-jemput">Antar Jemput</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul>
+            <li>Rental Mobil Harian</li>
+            <li>Antar Jemput Bandara</li>
+            <li>Sewa Mobil + Driver</li>
+            <li>Paket Wisata Medan</li>
+            <li>Sewa Mobil Lepas Kunci</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> Medan &amp; Kualanamu, Sumatera Utara</li>
+            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/6285835916366">+62 858-3591-6366</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto:alfinali1997@gmail.com">alfinali1997@gmail.com</a></li>
+            <li><i class="fas fa-clock"></i> 24 Jam / 7 Hari</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 FIN ROYAL TRANS. All Rights Reserved.</p>
+        <p>Dibuat dengan <i class="fas fa-heart"></i> untuk perjalanan Anda</p>
       </div>
     </div>
   </footer>
 
   <!-- Floating WA & Back to Top -->
-  <a href="https://wa.me/6285835916366" class="float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
-  <button class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+  <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20sewa%20mobil"
+     class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+    <i class="fas fa-arrow-up"></i>
+  </button>
 
-  <!-- WAJIB PANGGIL SCRIPT INI -->
+  <!-- SCRIPT -->
   <script src="js/script.js"></script>
-  <script src="js/katalog-footer.js"></script> 
+  <script src="js/katalog-footer.js"></script>
 </body>
 </html>
