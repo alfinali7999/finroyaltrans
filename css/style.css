@@ -1133,21 +1133,34 @@ ul { list-style: none; }
         max-height: 0;
         overflow: hidden;
         transition: max-height 0.4s ease;
-        overflow-y: auto; /* Tambahkan scroll jika menu terlalu panjang */
+        overflow-y: auto; 
     }
     .nav-menu.open { 
-        max-height: calc(100vh - 72px); /* Ubah dari 400px agar full layar */
+        max-height: calc(100vh - 72px); 
     }
+    
     .nav-menu ul {
         flex-direction: column;
         gap: 0;
         padding: 10px 0;
     }
-    .nav-menu ul li { border-bottom: 1px solid #edf2f7; }
-    .nav-link { display: block; padding: 14px 24px; }
+    
+    .nav-menu ul li { 
+        border-bottom: 1px solid #edf2f7; 
+        width: 100%; /* Pastikan selebar layar */
+    }
+    
+    .nav-link { 
+        display: flex; 
+        justify-content: space-between; /* Agar panah ada di kanan */
+        padding: 14px 24px; 
+        width: 100%;
+    }
     .nav-link::after { display: none; }
 
-    /* Dropdown Mobile */
+    /* =========================================
+       PERBAIKAN SUBMENU DROPDOWN DI MOBILE
+       ========================================= */
     .nav-menu .dropdown-menu {
         position: static;
         transform: none;
@@ -1160,16 +1173,39 @@ ul { list-style: none; }
         border-radius: 0;
         padding: 0;
         margin-top: 0;
+        width: 100% !important; /* Paksa selebar layar */
     }
-    .nav-menu .dropdown.active .dropdown-menu { display: flex; }
-    .nav-menu .dropdown-menu li a { padding: 15px 40px !important; }
     
+    /* Saat menu aktif, tampilkan sebagai block (bukan flex agar tidak aneh) */
+    .nav-menu .dropdown.active .dropdown-menu { 
+        display: block; 
+    }
+
+    /* Styling teks di dalam submenu */
+    .nav-menu .dropdown-menu li {
+        border-bottom: 1px solid #e2e8f0 !important;
+    }
+    
+    .nav-menu .dropdown-menu li a { 
+        padding: 15px 40px !important; 
+        display: block !important;
+        color: #475569 !important;
+        font-size: 14.5px;
+        width: 100%;
+    }
+
+    .nav-menu .dropdown-menu li:last-child {
+        border-bottom: none !important;
+    }
+    
+    /* Animasi panah berputar */
     .nav-menu .dropdown-toggle i {
         transition: transform 0.3s ease;
     }
     .nav-menu .dropdown.active .dropdown-toggle i {
         transform: rotate(180deg);
     }
+    /* ========================================= */
 
     /* Section lainnya */
     .hero-stats { gap: 28px; }
@@ -1186,16 +1222,4 @@ ul { list-style: none; }
     .lightbox-prev { left: 10px; }
     .lightbox-next { right: 10px; }
     .lightbox-close { top: 15px; right: 20px; font-size: 35px; }
-}
-
-@media (max-width: 480px) {
-    .logo-text { font-size: 15px; }
-    .logo img { height: 80px; }
-    .hero-buttons { flex-direction: column; }
-    .hero-buttons .btn { width: 100%; justify-content: center; }
-    .hero-stats { justify-content: space-between; gap: 16px; }
-    .footer-grid { grid-template-columns: 1fr; }
-    .filter-btn { padding: 8px 18px; font-size: 13px; }
-    .kontak-form { padding: 22px; }
-    .float-wa { width: 52px; height: 52px; font-size: 24px; }
 }
