@@ -1339,71 +1339,91 @@ ul { list-style: none; }
 .btn-wa-booking i {
     font-size: 1.2rem;
 }
-/* === STYLE DROPDOWN MENU KATALOG === */
-.dropdown {
+/* === PERBAIKAN STYLE DROPDOWN MENU KATALOG === */
+
+/* 1. Wadah Utama Dropdown */
+.nav-menu .dropdown {
     position: relative;
 }
 
-.dropdown-menu {
+/* 2. Kotak Putih Menu Turun */
+.nav-menu .dropdown-menu {
     position: absolute;
     top: 100%;
-    left: 0;
+    left: 50%; /* Taruh di tengah */
+    transform: translateX(-50%) translateY(15px); /* Geser ke kiri sedikit & turunkan */
     background-color: #ffffff;
-    min-width: 220px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-    border-radius: 8px;
-    padding: 10px 0;
+    min-width: 200px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-radius: 12px;
+    padding: 8px 0;
     list-style: none;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(10px);
     transition: all 0.3s ease;
-    z-index: 100;
-    border: 1px solid #f1f5f9;
+    z-index: 999;
+    border: 1px solid #e2e8f0;
+    display: flex;
+    flex-direction: column; /* Paksa berjejer ke bawah */
 }
 
-/* Muncul saat kursor diarahkan (Desktop) */
-.dropdown:hover .dropdown-menu {
+/* 3. Muncul saat Hover (PC) */
+.nav-menu .dropdown:hover .dropdown-menu {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateX(-50%) translateY(0);
 }
 
-.dropdown-menu li {
+/* 4. Styling Teks di Dalam Menu */
+.nav-menu .dropdown-menu li {
     margin: 0 !important;
+    padding: 0 !important;
+    width: 100%;
 }
 
-.dropdown-menu li a {
+.nav-menu .dropdown-menu li a {
     display: block;
-    padding: 10px 20px;
+    padding: 12px 24px !important;
     color: #0f172a !important;
     font-size: 0.95rem;
     font-weight: 500;
     text-decoration: none;
-    transition: background 0.2s, color 0.2s;
+    transition: all 0.2s ease;
+    white-space: nowrap; /* Cegah teks turun ke bawah */
+    text-align: left;
 }
 
-.dropdown-menu li a:hover {
+/* 5. Efek Hover di dalam Menu */
+.nav-menu .dropdown-menu li a:hover {
     background-color: #f8fafc;
-    color: #d1a02e !important; /* Warna kuning khas FIN ROYAL */
+    color: #d1a02e !important; /* Warna kuning */
+    padding-left: 28px !important; /* Efek geser sedikit */
 }
 
-/* Penyesuaian di layar HP (Mobile) */
+/* =========================================
+   TAMPILAN MOBILE (HP)
+   ========================================= */
 @media (max-width: 991px) {
-    .dropdown-menu {
+    .nav-menu .dropdown-menu {
         position: static;
+        transform: none;
         box-shadow: none;
         opacity: 1;
         visibility: visible;
-        transform: none;
         display: none; /* Disembunyikan dulu */
         background: #f8fafc;
         border: none;
-        padding-left: 15px;
+        border-radius: 0;
+        padding: 0;
+        margin-top: 10px;
     }
     
-    /* Class ini akan ditambahkan lewat JS saat menu di-klik di HP */
-    .dropdown.active .dropdown-menu {
-        display: block;
+    /* Class ini ditambahkan lewat JS saat menu di-klik di HP */
+    .nav-menu .dropdown.active .dropdown-menu {
+        display: flex;
+    }
+
+    .nav-menu .dropdown-menu li a {
+        padding: 15px 30px !important; /* Padding lebih besar untuk layar sentuh */
     }
 }
