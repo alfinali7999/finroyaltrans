@@ -1,21 +1,22 @@
 (function () {
   const slot = document.getElementById('katalog-footer-slot');
-  if (!slot) return;
+  if (!slot) return; // Berhenti kalau div-nya gak ada di halaman
 
+  // Ambil file HTML
   fetch('/partials/katalog-footer.html')
     .then((res) => {
-      if (!res.ok) throw new Error('Gagal load katalog footer: ' + res.status);
+      if (!res.ok) throw new Error('Gagal load katalog: ' + res.status);
       return res.text();
     })
     .then((html) => {
+      // Masukkan ke dalam div slot
       slot.innerHTML = html;
+      // Jalankan fungsi filter
       initKatalogFilter(slot);
     })
     .catch((err) => {
       console.error(err);
-      slot.innerHTML =
-        '<p style="text-align:center;padding:2rem;">' +
-        '<a href="/katalog" class="btn btn-primary">Lihat Katalog Mobil</a></p>';
+      slot.innerHTML = '<p style="text-align:center;padding:2rem;">Gagal memuat katalog. <a href="/katalog">Klik di sini</a> untuk melihat.</p>';
     });
 
   function initKatalogFilter(root) {
