@@ -1266,3 +1266,9 @@ ul { list-style: none; }
     .lightbox-next { right: 10px; }
     .lightbox-close { top: 15px; right: 20px; font-size: 35px; }
 }
+/* Sembunyikan elemen atau teks yang menggantung */
+.artikel::before, 
+.features::after {
+    content: none !important;
+    display: none !important;
+}
