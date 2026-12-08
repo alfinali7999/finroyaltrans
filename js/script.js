@@ -191,3 +191,26 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+// Script Dropdown Klik di Mobile
+document.addEventListener('DOMContentLoaded', function() {
+    const dropdowns = document.querySelectorAll('.dropdown');
+    
+    dropdowns.forEach(dropdown => {
+        const toggle = dropdown.querySelector('.dropdown-toggle');
+        const link = dropdown.querySelector('.dropdown-menu');
+        
+        // Khusus untuk pengguna HP
+        if (window.innerWidth <= 991) {
+            toggle.addEventListener('click', function(e) {
+                // Jika yang diklik adalah teks "Katalog Mobil", cegah pindah halaman dulu
+                if (!dropdown.classList.contains('active')) {
+                    e.preventDefault();
+                    dropdown.classList.add('active');
+                } else {
+                    // Jika sudah terbuka, biarkan link berjalan (pindah halaman)
+                    dropdown.classList.remove('active');
+                }
+            });
+        }
+    });
+});
