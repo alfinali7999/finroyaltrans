@@ -8,23 +8,22 @@
       <p class="section-desc" style="color: #64748b; max-width: 600px;">Pilih mobil sesuai kebutuhan Anda. Semua unit terawat &amp; siap jalan.</p>
     </div>
 
-    <!-- Filter Tombol -->
+    <!-- Filter Tombol (Diubah menjadi Jenis Layanan) -->
     <div class="filter-buttons" data-katalog-filter style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 2.5rem;">
       <button class="filter-btn active" data-filter="all" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: #0f172a; color: white; cursor: pointer; font-weight: 500;">Semua</button>
-      <button class="filter-btn" data-filter="city" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">City Car</button>
-      <button class="filter-btn" data-filter="mpv" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">MPV</button>
-      <button class="filter-btn" data-filter="suv" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">SUV</button>
-      <button class="filter-btn" data-filter="minibus" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">Minibus</button>
+      <button class="filter-btn" data-filter="lepas-kunci" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">Lepas Kunci</button>
+      <button class="filter-btn" data-filter="driver" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">Dengan Driver</button>
+      <button class="filter-btn" data-filter="antar-jemput" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">Antar Jemput</button>
     </div>
 
     <!-- Grid Mobil -->
     <div class="car-grid" id="carGrid">
       
-      <!-- Mobil 1: Toyota Agya -->
-      <div class="car-card" data-category="city">
+      <!-- Mobil 1: Toyota Agya (Lepas Kunci) -->
+      <div class="car-card" data-category="lepas-kunci">
         <div class="car-img">
           <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=600&q=80" alt="Rental Toyota Agya Medan" loading="lazy">
-          <span class="car-tag">City Car</span>
+          <span class="car-tag">Lepas Kunci</span>
         </div>
         <div class="car-body">
           <h3>Toyota Agya</h3>
@@ -38,7 +37,7 @@
               <small>Mulai dari</small>
               <strong>Rp 300.000<span>/24jam</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Agya" 
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Agya%20(Lepas%20Kunci)" 
                class="btn-wa-booking" target="_blank" rel="noopener">
               <i class="fab fa-whatsapp"></i> Booking Unit
             </a>
@@ -46,11 +45,11 @@
         </div>
       </div>
 
-      <!-- Mobil 2: Toyota Avanza -->
-      <div class="car-card" data-category="mpv">
+      <!-- Mobil 2: Toyota Avanza (Lepas Kunci) -->
+      <div class="car-card" data-category="lepas-kunci">
         <div class="car-img">
           <img src="https://images.unsplash.com/photo-1550355291-bbee04a92027?w=600&q=80" alt="Rental Toyota Avanza Medan" loading="lazy">
-          <span class="car-tag">MPV</span>
+          <span class="car-tag">Lepas Kunci</span>
         </div>
         <div class="car-body">
           <h3>Toyota Avanza</h3>
@@ -64,7 +63,7 @@
               <small>Mulai dari</small>
               <strong>Rp 400.000<span>/24jam</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Avanza" 
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Avanza%20(Lepas%20Kunci)" 
                class="btn-wa-booking" target="_blank" rel="noopener">
               <i class="fab fa-whatsapp"></i> Booking Unit
             </a>
@@ -72,11 +71,11 @@
         </div>
       </div>
 
-      <!-- Mobil 3: Toyota Rush -->
-      <div class="car-card" data-category="suv">
+      <!-- Mobil 3: Toyota Rush (Dengan Driver) -->
+      <div class="car-card" data-category="driver">
         <div class="car-img">
           <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80" alt="Rental Toyota Rush Medan" loading="lazy">
-          <span class="car-tag">SUV</span>
+          <span class="car-tag">Dengan Driver</span>
         </div>
         <div class="car-body">
           <h3>Toyota Rush</h3>
@@ -90,7 +89,7 @@
               <small>Mulai dari</small>
               <strong>Rp 450.000<span>/24jam</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Rush" 
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Rush%20(Dengan%20Driver)" 
                class="btn-wa-booking" target="_blank" rel="noopener">
               <i class="fab fa-whatsapp"></i> Booking Unit
             </a>
@@ -98,11 +97,11 @@
         </div>
       </div>
 
-      <!-- Mobil 4: Toyota Innova -->
-      <div class="car-card" data-category="mpv">
+      <!-- Mobil 4: Toyota Innova (Dengan Driver) -->
+      <div class="car-card" data-category="driver">
         <div class="car-img">
           <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80" alt="Rental Toyota Innova Medan" loading="lazy">
-          <span class="car-tag">MPV</span>
+          <span class="car-tag">Dengan Driver</span>
         </div>
         <div class="car-body">
           <h3>Toyota Innova</h3>
@@ -116,7 +115,7 @@
               <small>Mulai dari</small>
               <strong>Rp 550.000<span>/24jam</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Innova" 
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Innova%20(Dengan%20Driver)" 
                class="btn-wa-booking" target="_blank" rel="noopener">
               <i class="fab fa-whatsapp"></i> Booking Unit
             </a>
@@ -124,11 +123,11 @@
         </div>
       </div>
 
-      <!-- Mobil 5: Toyota Hiace -->
-      <div class="car-card" data-category="minibus">
+      <!-- Mobil 5: Toyota Hiace (Antar Jemput) -->
+      <div class="car-card" data-category="antar-jemput">
         <div class="car-img">
           <img src="https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=600&q=80" alt="Rental Toyota Hiace Medan" loading="lazy">
-          <span class="car-tag">Minibus</span>
+          <span class="car-tag">Antar Jemput</span>
         </div>
         <div class="car-body">
           <h3>Toyota Hiace</h3>
@@ -142,7 +141,7 @@
               <small>Mulai dari</small>
               <strong>Rp 1.100.000<span>/24jam</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Hiace" 
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Hiace%20(Antar%20Jemput)" 
                class="btn-wa-booking" target="_blank" rel="noopener">
               <i class="fab fa-whatsapp"></i> Booking Unit
             </a>
@@ -150,11 +149,11 @@
         </div>
       </div>
 
-      <!-- Mobil 6: Toyota Fortuner -->
-      <div class="car-card" data-category="suv">
+      <!-- Mobil 6: Toyota Fortuner (Dengan Driver) -->
+      <div class="car-card" data-category="driver">
         <div class="car-img">
           <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=80" alt="Rental Toyota Fortuner Medan" loading="lazy">
-          <span class="car-tag">SUV</span>
+          <span class="car-tag">Dengan Driver</span>
         </div>
         <div class="car-body">
           <h3>Toyota Fortuner</h3>
@@ -168,7 +167,7 @@
               <small>Mulai dari</small>
               <strong>Rp 900.000<span>/24jam</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Fortuner" 
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Fortuner%20(Dengan%20Driver)" 
                class="btn-wa-booking" target="_blank" rel="noopener">
               <i class="fab fa-whatsapp"></i> Booking Unit
             </a>
