@@ -1,22 +1,25 @@
 <section class="footer-katalog" id="katalog" aria-label="Katalog Mobil">
   <div class="container">
-    <div class="footer-katalog-header">
-      <div>
-        <span class="section-subtitle">Pilihan Armada</span>
-        <h2 class="section-title">Katalog Mobil Kami</h2>
-        <p class="section-desc">Pilih mobil sesuai kebutuhan Anda. Semua unit terawat &amp; siap jalan.</p>
-      </div>
+    
+    <!-- Header Katalog (Otomatis Rata Tengah) -->
+    <div class="footer-katalog-header" style="text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem;">
+      <span class="section-subtitle" style="color: #d1a02e; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem;">Pilihan Armada</span>
+      <h2 class="section-title" style="font-size: 2.5rem; margin: 0.5rem 0; color: #0f172a;">Katalog Mobil Kami</h2>
+      <p class="section-desc" style="color: #64748b; max-width: 600px;">Pilih mobil sesuai kebutuhan Anda. Semua unit terawat &amp; siap jalan.</p>
     </div>
 
-    <div class="filter-buttons" data-katalog-filter>
-      <button class="filter-btn active" data-filter="all">Semua</button>
-      <button class="filter-btn" data-filter="city">City Car</button>
-      <button class="filter-btn" data-filter="mpv">MPV</button>
-      <button class="filter-btn" data-filter="suv">SUV</button>
-      <button class="filter-btn" data-filter="minibus">Minibus</button>
+    <!-- Filter Tombol -->
+    <div class="filter-buttons" data-katalog-filter style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 2.5rem;">
+      <button class="filter-btn active" data-filter="all" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: #0f172a; color: white; cursor: pointer; font-weight: 500;">Semua</button>
+      <button class="filter-btn" data-filter="city" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">City Car</button>
+      <button class="filter-btn" data-filter="mpv" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">MPV</button>
+      <button class="filter-btn" data-filter="suv" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">SUV</button>
+      <button class="filter-btn" data-filter="minibus" style="padding: 8px 20px; border-radius: 30px; border: 1px solid #e2e8f0; background: white; color: #0f172a; cursor: pointer; font-weight: 500;">Minibus</button>
     </div>
 
+    <!-- Grid Mobil -->
     <div class="car-grid" id="carGrid">
+      
       <!-- Mobil 1: Toyota Agya -->
       <div class="car-card" data-category="city">
         <div class="car-img">
@@ -35,9 +38,9 @@
               <small>Mulai dari</small>
               <strong>Rp 300.000<span>/hari</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Agya"
-               class="btn btn-sm" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp"></i> Sewa
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Agya" 
+               class="btn-wa-booking" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Booking Unit Ini
             </a>
           </div>
         </div>
@@ -61,9 +64,9 @@
               <small>Mulai dari</small>
               <strong>Rp 400.000<span>/hari</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Avanza"
-               class="btn btn-sm" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp"></i> Sewa
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Avanza" 
+               class="btn-wa-booking" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Booking Unit Ini
             </a>
           </div>
         </div>
@@ -87,9 +90,9 @@
               <small>Mulai dari</small>
               <strong>Rp 450.000<span>/hari</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Rush"
-               class="btn btn-sm" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp"></i> Sewa
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Rush" 
+               class="btn-wa-booking" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Booking Unit Ini
             </a>
           </div>
         </div>
@@ -113,9 +116,9 @@
               <small>Mulai dari</small>
               <strong>Rp 550.000<span>/hari</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Innova"
-               class="btn btn-sm" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp"></i> Sewa
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Innova" 
+               class="btn-wa-booking" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Booking Unit Ini
             </a>
           </div>
         </div>
@@ -139,9 +142,9 @@
               <small>Mulai dari</small>
               <strong>Rp 1.100.000<span>/hari</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Hiace"
-               class="btn btn-sm" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp"></i> Sewa
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Hiace" 
+               class="btn-wa-booking" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Booking Unit Ini
             </a>
           </div>
         </div>
@@ -165,9 +168,9 @@
               <small>Mulai dari</small>
               <strong>Rp 900.000<span>/hari</span></strong>
             </div>
-            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Fortuner"
-               class="btn btn-sm" target="_blank" rel="noopener">
-              <i class="fab fa-whatsapp"></i> Sewa
+            <a href="https://wa.me/6285835916366?text=Halo%2C%20saya%20ingin%20sewa%20Toyota%20Fortuner" 
+               class="btn-wa-booking" target="_blank" rel="noopener">
+              <i class="fab fa-whatsapp"></i> Booking Unit Ini
             </a>
           </div>
         </div>
