@@ -1266,24 +1266,19 @@ ul { list-style: none; }
     .lightbox-next { right: 10px; }
     .lightbox-close { top: 15px; right: 20px; font-size: 35px; }
 }
-/* Sembunyikan elemen atau teks yang menggantung */
-.artikel::before, 
-.features::after {
-    content: none !important;
-    display: none !important;
+/* Membuat header katalog di footer menjadi rata tengah */
+.footer-katalog-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 2rem;
 }
 
-/* Menghilangkan titik-tiga yang tidak diinginkan */
-.features::after,
-.features::before,
-.section::after,
-.section::before {
-    content: none !important;
-    display: none !important;
-}
-
-/* Paksa background biru di bawah tombol agar tidak memotong elemen lain */
-.hero + .features {
-    margin-top: 0;
-    padding-top: 0;
+/* Menengahkan tombol filter (Semua, City Car, dll) */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
 }
