@@ -1,8 +1,3 @@
-// js/katalog-footer.js
-// Inject footer katalog ke setiap halaman.
-// Cara pakai: tambahkan <div id="katalog-footer-slot"></div> di HTML,
-// lalu load script ini setelah script.js.
-
 (function () {
   const slot = document.getElementById('katalog-footer-slot');
   if (!slot) return;
@@ -18,7 +13,6 @@
     })
     .catch((err) => {
       console.error(err);
-      // Fallback: tampilkan link ke halaman katalog
       slot.innerHTML =
         '<p style="text-align:center;padding:2rem;">' +
         '<a href="/katalog" class="btn btn-primary">Lihat Katalog Mobil</a></p>';
@@ -33,7 +27,6 @@
       btn.addEventListener('click', () => {
         buttons.forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-
         const filter = btn.dataset.filter;
         cards.forEach((card) => {
           const match = filter === 'all' || card.dataset.category === filter;
