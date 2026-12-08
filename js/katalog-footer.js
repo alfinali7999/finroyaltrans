@@ -10,11 +10,11 @@
     .then((html) => {
       slot.innerHTML = html;
 
-      // Cek posisi URL
       const currentPath = window.location.pathname;
-      
-      // Jika di beranda (home), batasi jadi 6
-      if (currentPath === '/' || currentPath === '/index.html' || currentPath === '') {
+      const isHomePage = currentPath === '/' || currentPath === '/index.html' || currentPath === '';
+
+      // 1. Logika Pembatas 6 Mobil di Beranda
+      if (isHomePage) {
         const allCards = slot.querySelectorAll('.car-card');
         if (allCards.length > 6) {
           for (let i = 6; i < allCards.length; i++) {
@@ -22,8 +22,15 @@
             allCards[i].classList.add('hidden-on-home'); 
           }
         }
+      } 
+
+      // 2. Logika Sembunyikan Tombol "Lihat Selengkapnya" di halaman /katalog
+      if (!isHomePage) {
+        const ctaBottom = slot.querySelector('.katalog-cta-bottom');
+        if (ctaBottom) {
+          ctaBottom.style.display = 'none'; // Sembunyikan tombol
+        }
       }
-      // Jika di halaman /katalog, biarkan semua tampil (tidak ada pembatasan)
 
       initKatalogFilter(slot);
     })
