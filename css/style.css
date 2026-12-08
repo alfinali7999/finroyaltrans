@@ -1339,3 +1339,7 @@ ul { list-style: none; }
 .btn-wa-booking i {
     font-size: 1.2rem;
 }
+/* Sembunyikan mobil ke-7 dan seterusnya HANYA di footer beranda */
+.footer-katalog .car-card:nth-child(n+7) {
+    display: none !important;
+}
