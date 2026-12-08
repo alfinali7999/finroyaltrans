@@ -1139,59 +1139,72 @@ ul { list-style: none; }
         max-height: calc(100vh - 72px); 
     }
     
-    .nav-menu ul {
+    /* List Utama Navbar */
+    .nav-menu > ul {
+        display: flex;
         flex-direction: column;
         gap: 0;
         padding: 10px 0;
+        width: 100%;
     }
     
     .nav-menu ul li { 
         border-bottom: 1px solid #edf2f7; 
-        width: 100%; /* Pastikan selebar layar */
+        width: 100%; 
+        list-style: none;
     }
     
     .nav-link { 
         display: flex; 
-        justify-content: space-between; /* Agar panah ada di kanan */
+        justify-content: space-between; 
         padding: 14px 24px; 
         width: 100%;
     }
     .nav-link::after { display: none; }
 
     /* =========================================
-       PERBAIKAN SUBMENU DROPDOWN DI MOBILE
+       PAKSA PERBAIKAN SUBMENU DROPDOWN MOBILE
        ========================================= */
+    
+    /* Sembunyikan submenu secara default */
     .nav-menu .dropdown-menu {
-        position: static;
-        transform: none;
-        box-shadow: none;
-        opacity: 1;
-        visibility: visible;
-        display: none;
-        background: #f8fafc;
-        border: none;
-        border-radius: 0;
-        padding: 0;
-        margin-top: 0;
-        width: 100% !important; /* Paksa selebar layar */
+        display: none !important;
+        position: static !important;
+        background: #f8fafc !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        transform: none !important;
     }
     
-    /* Saat menu aktif, tampilkan sebagai block (bukan flex agar tidak aneh) */
+    /* Tampilkan submenu saat diklik */
     .nav-menu .dropdown.active .dropdown-menu { 
-        display: block; 
+        display: block !important; 
     }
 
-    /* Styling teks di dalam submenu */
+    /* Paksa List di dalam submenu jadi turun ke bawah */
     .nav-menu .dropdown-menu li {
+        display: block !important;
+        width: 100% !important;
         border-bottom: 1px solid #e2e8f0 !important;
+        background: #f8fafc !important;
     }
     
+    /* Paksa teks submenu jadi abu-abu gelap dan selebar layar */
     .nav-menu .dropdown-menu li a { 
-        padding: 15px 40px !important; 
         display: block !important;
-        color: #475569 !important;
-        font-size: 14.5px;
-        width: 100%;
+        padding: 15px 35px !important; 
+        color: #0f172a !important; /* Warna hitam tegas */
+        font-size: 14.5px !important;
+        text-align: left !important;
+        width: 100% !important;
+        background: transparent !important;
+    }
+
+    .nav-menu .dropdown-menu li a:hover {
+        background: #e2e8f0 !important;
     }
 
     .nav-menu .dropdown-menu li:last-child {
