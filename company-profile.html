@@ -21,8 +21,8 @@
     }
     .pdf-container {
       width: 100%;
-      height: 80vh; /* Tinggi 80% dari layar */
-      min-height: 600px;
+      height: 85vh; /* Tinggi 85% dari layar */
+      min-height: 700px;
       background: #fff;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.1);
@@ -39,7 +39,7 @@
     /* Penyesuaian di HP */
     @media (max-width: 768px) {
       .pdf-container {
-        height: 70vh;
+        height: 75vh;
         min-height: 500px;
         border-radius: 10px;
       }
@@ -116,16 +116,16 @@
   <section class="pdf-section">
     <div class="container">
       
-      <!-- Wadah PDF -->
+      <!-- Wadah PDF menggunakan PDF.js (Agar tidak di-blokir Google) -->
       <div class="pdf-container">
         <iframe 
-          src="https://docs.google.com/viewer?url=https://www.cvalltransgrup.co.id/company-profile/company-profile.pdf&embedded=true" 
+          src="https://mozilla.github.io/pdf.js/web/viewer.html?file=https%3A%2F%2Fwww.cvalltransgrup.co.id%2Fcompany-profile%2Fcompany-profile.pdf" 
           title="Company Profile FIN ROYAL TRANS"
           allowfullscreen>
         </iframe>
       </div>
 
-      <!-- Tombol Download (Opsional) -->
+      <!-- Tombol Download -->
       <div style="text-align: center; margin-top: 30px;">
         <a href="https://www.cvalltransgrup.co.id/company-profile/company-profile.pdf" target="_blank" class="btn btn-outline" style="border-color: #0f172a; color: #0f172a;">
           <i class="fas fa-download"></i> Download PDF
