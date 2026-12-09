@@ -1512,3 +1512,81 @@ ul { list-style: none; }
         font-size: 1.1rem !important;
     }
 }
+/* ==================================================== */
+/* ===== PERBAIKAN FOOTER DI MOBILE (HP) ============== */
+/* ==================================================== */
+@media (max-width: 768px) {
+    
+    /* Mengubah susunan footer dari menyamping menjadi atas-bawah */
+    .footer-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+        gap: 35px !important;
+        padding-bottom: 30px !important;
+    }
+
+    /* Memastikan setiap kolom footer selebar layar */
+    .footer-col {
+        width: 100% !important;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    /* Merapikan Logo dan Teks Deskripsi */
+    .footer-logo {
+        justify-content: center !important;
+        margin-bottom: 15px !important;
+    }
+    
+    .footer-col p {
+        max-width: 90% !important; /* Agar teks tidak terlalu mepet pinggir */
+        margin: 0 auto 20px auto !important;
+        line-height: 1.6 !important;
+    }
+
+    /* Mengatur Ikon Sosial Media agar sejajar ke tengah */
+    .sosmed-links {
+        justify-content: center !important;
+        margin-bottom: 10px !important;
+    }
+
+    /* Merapikan Judul Menu (Menu Cepat, Layanan, Kontak) */
+    .footer-col h4 {
+        margin-bottom: 15px !important;
+        display: inline-block;
+    }
+    
+    .footer-col h4::after {
+        left: 50% !important;
+        transform: translateX(-50%) !important; /* Garis emas tepat di tengah */
+    }
+
+    /* Merapikan List Menu */
+    .footer-col ul {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        gap: 12px !important;
+        width: 100%;
+    }
+
+    /* Merapikan Kontak (Ikon dan Teks sejajar) */
+    .footer-contact li {
+        justify-content: center !important;
+        text-align: left !important;
+        width: 100%;
+        max-width: 300px; /* Agar teks kontak tidak melebar jauh */
+        margin: 0 auto;
+    }
+
+    /* Merapikan Copyright di paling bawah */
+    .footer-bottom {
+        flex-direction: column !important;
+        text-align: center !important;
+        gap: 15px !important;
+        padding-top: 20px !important;
+    }
+}
