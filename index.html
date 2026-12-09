@@ -597,9 +597,18 @@
                         <div class="form-group">
                             <textarea id="pesan" name="pesan" rows="4" placeholder="Tanggal sewa, durasi, dll..." required></textarea>
                         </div>
-                        <button type="submit" class="btn btn-primary btn-block">
-                            <i class="fab fa-whatsapp"></i> Kirim via WhatsApp
-                        </button>
+                        <!-- 2 TOMBOL AKSI (WA & EMAIL) -->
+                        <div class="form-actions" style="display: flex; gap: 12px; margin-top: 10px;">
+                            <!-- Tombol WhatsApp -->
+                            <button type="submit" name="action" value="whatsapp" class="btn btn-primary" style="flex: 1; justify-content: center; background: #25D366; border-color: #25D366; color: white; font-weight: 600;">
+                                <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> Via WhatsApp
+                            </button>
+                            
+                            <!-- Tombol Email -->
+                            <button type="submit" name="action" value="email" class="btn btn-outline" style="flex: 1; justify-content: center; border: 2px solid #0a2540; color: #0a2540; font-weight: 600;">
+                                <i class="fas fa-envelope" style="font-size: 1.1rem;"></i> Via Email
+                            </button>
+                        </div>
                     </form>
                 </div>
             </div>
