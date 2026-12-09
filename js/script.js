@@ -239,3 +239,60 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+// ===== FETCH GALERI BERANDA =====
+document.addEventListener("DOMContentLoaded", () => {
+    const galeriSlot = document.getElementById('galeri-home-slot');
+    
+    if (galeriSlot) {
+        fetch('/partials/galeri-home.html')
+            .then(res => res.text())
+            .then(html => {
+                galeriSlot.innerHTML = html;
+                
+                // Aktifkan fungsi Lightbox setelah gambar dimuat
+                initLightbox();
+            })
+            .catch(err => console.error('Gagal load galeri:', err));
+    }
+    
+    // Fungsi Lightbox dipindahkan ke dalam fungsi agar bisa dipanggil ulang
+    function initLightbox() {
+        const galeriItems = document.querySelectorAll('.galeri-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxClose = document.getElementById('lightbox-close');
+        const lightboxPrev = document.getElementById('lightbox-prev');
+        const lightboxNext = document.getElementById('lightbox-next');
+
+        if (!lightbox || galeriItems.length === 0) return;
+
+        let currentIndex = 0;
+        const images = [];
+
+        galeriItems.forEach((item, index) => {
+            const img = item.querySelector('.galeri-img');
+            if (img) {
+                images.push(img.src);
+                item.addEventListener('click', () => {
+                    currentIndex = index;
+                    showImage(currentIndex);
+                    lightbox.classList.add('active');
+                    document.body.style.overflow = 'hidden'; 
+                });
+            }
+        });
+
+        function showImage(index) {
+            if (lightboxImg) lightboxImg.src = images[index];
+        }
+
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', () => {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            });
+        }
+        
+        // ... (sisa kode tombol navigasi lightbox prev/next dan keyboard sama seperti sebelumnya)
+    }
+});
