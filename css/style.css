@@ -1412,27 +1412,31 @@ ul { list-style: none; }
 /* ==================================================== */
 @media (max-width: 768px) {
     .katalog-kategori-menu {
-        /* Mengubah tombol menjadi bentuk kotak grid 2 kolom agar tidak memanjang ke bawah */
         display: grid !important;
         grid-template-columns: 1fr 1fr;
-        gap: 10px !important;
-        padding: 0 10px;
+        gap: 12px !important;
+        padding: 0 15px;
+        
+        /* JARAK ATAS DITAMBAHKAN DI SINI */
+        margin-top: 30px !important; 
+        margin-bottom: 2rem !important;
     }
     
     .katalog-kategori-menu a {
-        padding: 12px 10px !important;
+        padding: 15px 10px !important;
         font-size: 13px !important;
         text-align: center;
         display: flex;
-        flex-direction: column; /* Ikon di atas, teks di bawah */
+        flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 8px;
         border-radius: 12px !important;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04) !important; /* Bayangan sedikit dilembutkan */
     }
 
     .katalog-kategori-menu a i {
-        margin-right: 0 !important; /* Hilangkan margin kanan ikon */
-        font-size: 20px; /* Perbesar sedikit ikonnya */
+        margin-right: 0 !important;
+        font-size: 22px;
     }
 }
