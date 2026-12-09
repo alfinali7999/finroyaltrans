@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog Mobil Rental Medan & Kualanamu | FIN ROYAL TRANS</title>
-  <meta name="description" content="Katalog lengkap armada rental mobil FIN ROYAL TRANS Medan & Kualanamu. Lepas kunci, dengan driver, antar jemput bandara. Harga murah, unit terawat.">
-  <link rel="canonical" href="https://finroyaltrans.vercel.app/katalog">
+  <title>Katalog Mobil Lepas Kunci Medan | FIN ROYAL TRANS</title>
+  <meta name="description" content="Katalog armada rental mobil lepas kunci FIN ROYAL TRANS Medan & Kualanamu. Harga murah, unit terawat.">
+  <link rel="canonical" href="https://finroyaltrans.vercel.app/katalog/lepaskunci">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
+  
+  <!-- TAMBAHKAN GARIS MIRING (/) DI DEPAN CSS -->
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
-  <!-- ===== HEADER / NAVBAR (SAMA SEPERTI BERANDA) ===== -->
+  <!-- ===== HEADER / NAVBAR ===== -->
   <header class="header" id="header">
     <div class="container nav-container">
       <a href="/" class="logo">
@@ -26,18 +28,17 @@
         <ul>
           <li><a href="/" class="nav-link">Home</a></li>
           
-          <!-- MENU DROPDOWN KATALOG -->
           <li class="dropdown">
+            <!-- TAMBAHKAN GARIS MIRING DI HREF -->
             <a href="/katalog" class="nav-link dropdown-toggle active">
               Katalog Mobil <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i>
             </a>
             <ul class="dropdown-menu">
-              <li><a href="/rental-mobil-lepas-kunci">Lepas Kunci</a></li>
-              <li><a href="/rental-mobil-dengan-driver">Dengan Driver</a></li>
-              <li><a href="/antar-jemput">Antar Jemput</a></li>
+              <li><a href="/katalog/lepaskunci">Lepas Kunci</a></li>
+              <li><a href="/katalog/dengandriver">Dengan Driver</a></li>
+              <li><a href="/katalog/antarjemput">Antar Jemput</a></li>
             </ul>
           </li>
-          <!-- AKHIR DROPDOWN -->
 
           <li><a href="/#artikel" class="nav-link">Artikel</a></li>
           <li><a href="/#tentang" class="nav-link">Tentang Kami</a></li>
@@ -60,14 +61,14 @@
   <section class="hero" style="min-height: 40vh; padding-top: 120px; padding-bottom: 40px;">
     <div class="hero-overlay"></div>
     <div class="container hero-content" style="text-align: center; max-width: 100%;">
-      <span class="badge"><i class="fas fa-car"></i> Armada FIN ROYAL TRANS</span>
-      <h1 style="margin-top: 1rem;">Katalog Mobil <span class="highlight">Lengkap</span></h1>
-      <p>Pilih mobil sesuai kebutuhan. Semua unit terawat, siap jalan, harga transparan.</p>
+      <span class="badge"><i class="fas fa-key"></i> Armada Lepas Kunci</span>
+      <!-- UBAH JUDUL SESUAI KATEGORI -->
+      <h1 style="margin-top: 1rem;">Rental Mobil <span class="highlight">Lepas Kunci</span></h1>
+      <p>Pilih mobil untuk kebutuhan mengemudi sendiri. Syarat mudah, harga transparan.</p>
     </div>
   </section>
 
-  <!-- ===== SLOT KATALOG (Akan diisi otomatis oleh katalog-footer.js) ===== -->
-  <!-- Script akan mendeteksi bahwa ini bukan halaman beranda, sehingga akan menampilkan semua mobil -->
+  <!-- ===== SLOT KATALOG ===== -->
   <div id="katalog-footer-slot"></div>
 
   <!-- ===== FOOTER UTAMA ===== -->
@@ -91,9 +92,9 @@
           <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/katalog">Katalog Mobil</a></li>
-            <li><a href="/rental-mobil-lepas-kunci">Lepas Kunci</a></li>
-            <li><a href="/rental-mobil-dengan-driver">Dengan Driver</a></li>
-            <li><a href="/antar-jemput">Antar Jemput</a></li>
+            <li><a href="/katalog/lepaskunci">Lepas Kunci</a></li>
+            <li><a href="/katalog/dengandriver">Dengan Driver</a></li>
+            <li><a href="/katalog/antarjemput">Antar Jemput</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -132,8 +133,9 @@
     <i class="fas fa-arrow-up"></i>
   </button>
 
-  <!-- SCRIPT -->
-  <script src="js/script.js"></script>
-  <script src="js/katalog-footer.js"></script>
+  <!-- ===== SCRIPT ===== -->
+  <!-- TAMBAHKAN GARIS MIRING (/) DI DEPAN JS -->
+  <script src="/js/script.js"></script>
+  <script src="/js/katalog-footer.js"></script>
 </body>
 </html>
