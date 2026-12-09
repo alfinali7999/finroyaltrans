@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeri Pelanggan | FIN ROYAL TRANS</title>
+  <link rel="canonical" href="https://finroyaltrans.vercel.app/galeri">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <!-- HEADER (Sama seperti index) -->
+  <header class="header" id="header">
+    <!-- ... copy paste navbar dari index.html ... -->
+  </header>
+
+  <!-- HERO KECIL -->
+  <section class="hero" style="min-height: 40vh; padding-top: 120px; padding-bottom: 40px;">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content" style="text-align: center; max-width: 100%;">
+      <span class="badge"><i class="fas fa-camera"></i> Galeri Kami</span>
+      <h1 style="margin-top: 1rem;">Momen Pelanggan <span class="highlight">FIN ROYAL TRANS</span></h1>
+      <p>Lihat dokumentasi perjalanan seru bersama kami.</p>
+    </div>
+  </section>
+
+  <!-- SEMUA GALERI -->
+  <section class="section galeri" style="padding-top: 40px;">
+    <div class="container">
+      <div class="galeri-grid">
+        <!-- MASUKKAN SEMUA FOTO ANDA DI SINI -->
+        <div class="galeri-item galeri-besar">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80" alt="Pelanggan 1" class="galeri-img">
+        </div>
+        <div class="galeri-item">
+            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80" alt="Pelanggan 2" class="galeri-img">
+        </div>
+        <!-- ... tambahkan foto ke-3, 4, 5, 6, dst di sini ... -->
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox" id="lightbox">
+      <span class="lightbox-close" id="lightbox-close">&times;</span>
+      <button class="lightbox-btn lightbox-prev" id="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
+      <img src="" alt="Zoom Gambar" class="lightbox-img" id="lightbox-img">
+      <button class="lightbox-btn lightbox-next" id="lightbox-next"><i class="fas fa-chevron-right"></i></button>
+  </div>
+
+  <!-- FOOTER (Sama seperti index) -->
+  <footer class="footer">
+      <!-- ... copy paste footer dari index.html ... -->
+  </footer>
+
+  <script src="/js/script.js"></script>
+</body>
+</html>
