@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Galeri Pelanggan | FIN ROYAL TRANS</title>
+  <meta name="description" content="Dokumentasi momen seru pelanggan FIN ROYAL TRANS Medan & Kualanamu. Lihat perjalanan mereka menggunakan armada kami.">
   <link rel="canonical" href="https://finroyaltrans.vercel.app/galeri">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -13,12 +15,48 @@
 </head>
 <body>
 
-  <!-- HEADER (Sama seperti index) -->
+  <!-- ===== HEADER / NAVBAR (Sama seperti index) ===== -->
   <header class="header" id="header">
-    <!-- ... copy paste navbar dari index.html ... -->
+    <div class="container nav-container">
+      <a href="/" class="logo">
+        <img src="https://finroyaltrans.vercel.app/assets/newlogo-finroyaltrans.png" alt="FIN ROYAL TRANS Logo">
+      </a>
+
+      <nav class="nav-menu" id="navMenu">
+        <ul>
+          <li><a href="/" class="nav-link">Home</a></li>
+          
+          <li class="dropdown">
+            <a href="/katalog" class="nav-link dropdown-toggle">
+              Katalog Mobil <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i>
+            </a>
+            <ul class="dropdown-menu">
+              <li><a href="/katalog/lepaskunci">Lepas Kunci</a></li>
+              <li><a href="/katalog/dengandriver">Dengan Driver</a></li>
+              <li><a href="/katalog/antarjemput">Antar Jemput</a></li>
+              <li><a href="/katalog/tourwisata">Tour Wisata</a></li>
+              <li><a href="/katalog/travel">Travel Antarkota</a></li>
+            </ul>
+          </li>
+
+          <li><a href="/#artikel" class="nav-link">Artikel</a></li>
+          <li><a href="/#tentang" class="nav-link">Tentang Kami</a></li>
+          <li><a href="/#kontak" class="nav-link">Hubungi Kami</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20sewa%20mobil"
+         class="btn btn-primary btn-nav" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i> Booking
+      </a>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
   </header>
 
-  <!-- HERO KECIL -->
+  <!-- ===== HERO KECIL ===== -->
   <section class="hero" style="min-height: 40vh; padding-top: 120px; padding-bottom: 40px;">
     <div class="hero-overlay"></div>
     <div class="container hero-content" style="text-align: center; max-width: 100%;">
@@ -28,23 +66,37 @@
     </div>
   </section>
 
-  <!-- SEMUA GALERI -->
-  <section class="section galeri" style="padding-top: 40px;">
+  <!-- ===== GALERI SECTION ===== -->
+  <section class="section galeri" style="padding-top: 60px; padding-bottom: 100px;">
     <div class="container">
+      
       <div class="galeri-grid">
-        <!-- MASUKKAN SEMUA FOTO ANDA DI SINI -->
+        <!-- GAMBAR 1 -->
         <div class="galeri-item galeri-besar">
-            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80" alt="Pelanggan 1" class="galeri-img">
+          <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80" alt="Pelanggan 1" class="galeri-img">
+        </div>
+        
+        <!-- GAMBAR 2, 3, 4, 5 -->
+        <div class="galeri-item">
+          <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80" alt="Pelanggan 2" class="galeri-img">
         </div>
         <div class="galeri-item">
-            <img src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=600&q=80" alt="Pelanggan 2" class="galeri-img">
+          <img src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=600&q=80" alt="Pelanggan 3" class="galeri-img">
         </div>
-        <!-- ... tambahkan foto ke-3, 4, 5, 6, dst di sini ... -->
+        <div class="galeri-item">
+          <img src="https://images.unsplash.com/photo-1568844293986-8d0400bd4745?w=600&q=80" alt="Pelanggan 4" class="galeri-img">
+        </div>
+        <div class="galeri-item">
+          <img src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?w=600&q=80" alt="Pelanggan 5" class="galeri-img">
+        </div>
+
+        <!-- Anda bisa tambahkan gambar ke-6, 7, 8, dst di sini -->
       </div>
+      
     </div>
   </section>
 
-  <!-- LIGHTBOX MODAL -->
+  <!-- ===== LIGHTBOX MODAL ===== -->
   <div class="lightbox" id="lightbox">
       <span class="lightbox-close" id="lightbox-close">&times;</span>
       <button class="lightbox-btn lightbox-prev" id="lightbox-prev"><i class="fas fa-chevron-left"></i></button>
@@ -52,10 +104,69 @@
       <button class="lightbox-btn lightbox-next" id="lightbox-next"><i class="fas fa-chevron-right"></i></button>
   </div>
 
-  <!-- FOOTER (Sama seperti index) -->
+  <!-- ===== FOOTER UTAMA ===== -->
   <footer class="footer">
-      <!-- ... copy paste footer dari index.html ... -->
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">
+            <img src="https://finroyaltrans.vercel.app/assets/newlogo-finroyaltrans.png" alt="FIN ROYAL TRANS">
+          </div>
+          <p>Rental mobil terpercaya di Medan &amp; Kualanamu. Melayani sewa mobil harian, antar jemput bandara, dan paket wisata.</p>
+          <div class="sosmed-links">
+            <a href="https://web.facebook.com/finroyaltrans" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://www.instagram.com/finroyaltrans" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.tiktok.com/@finroyaltrans" target="_blank" rel="noopener" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+            <a href="https://wa.me/6285835916366" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Menu Cepat</h4>
+          <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/katalog">Katalog Mobil</a></li>
+            <li><a href="/galeri">Galeri</a></li>
+            <li><a href="/#artikel">Artikel</a></li>
+            <li><a href="/#tentang">Tentang Kami</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="/katalog/lepaskunci">Rental Lepas Kunci</a></li>
+            <li><a href="/katalog/dengandriver">Rental Dengan Driver</a></li>
+            <li><a href="/katalog/antarjemput">Antar Jemput Bandara</a></li>
+            <li><a href="/katalog/tourwisata">Tour Wisata</a></li>
+            <li><a href="/katalog/travel">Travel Antarkota</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kontak</h4>
+          <ul class="footer-contact">
+            <li><i class="fas fa-map-marker-alt"></i> Medan &amp; Kualanamu, Sumatera Utara</li>
+            <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/6285835916366">+62 858-3591-6366</a></li>
+            <li><i class="fas fa-envelope"></i> <a href="mailto:alfinali1997@gmail.com">alfinali1997@gmail.com</a></li>
+            <li><i class="fas fa-clock"></i> 24 Jam / 7 Hari</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 FIN ROYAL TRANS. All Rights Reserved.</p>
+        <p>Dibuat dengan <i class="fas fa-heart"></i> untuk perjalanan Anda</p>
+      </div>
+    </div>
   </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20sewa%20mobil" 
+     class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
+      <i class="fab fa-whatsapp"></i>
+  </a>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+      <i class="fas fa-arrow-up"></i>
+  </button>
 
   <script src="/js/script.js"></script>
 </body>
