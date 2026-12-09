@@ -1,6 +1,27 @@
 <section class="footer-katalog" id="katalog" aria-label="Katalog Mobil">
   <div class="container">
     
+    <!-- KATEGORI MENU (Bisa diklik menuju halaman masing-masing) -->
+    <div class="katalog-kategori-menu" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 3rem;">
+      <!-- Link ke Katalog Utama -->
+      <a href="/katalog" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #0f172a; background: #0f172a; color: white; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        Semua Mobil
+      </a>
+      
+      <!-- Link ke Halaman Kategori -->
+      <a href="/katalog/lepaskunci" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; color: #0f172a; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <i class="fas fa-key" style="color: #d1a02e; margin-right: 5px;"></i> Lepas Kunci
+      </a>
+      
+      <a href="/katalog/dengandriver" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; color: #0f172a; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <i class="fas fa-user-tie" style="color: #d1a02e; margin-right: 5px;"></i> Dengan Driver
+      </a>
+      
+      <a href="/katalog/antarjemput" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; color: #0f172a; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);">
+        <i class="fas fa-plane-arrival" style="color: #d1a02e; margin-right: 5px;"></i> Antar Jemput
+      </a>
+    </div>
+
     <!-- Header Katalog -->
     <div class="footer-katalog-header" style="text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem;">
       <span class="section-subtitle" style="color: #d1a02e; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem;">Pilihan Armada</span>
@@ -8,7 +29,7 @@
       <p class="section-desc" style="color: #64748b; max-width: 600px;">Pilih mobil sesuai kebutuhan Anda. Semua unit terawat &amp; siap jalan.</p>
     </div>
 
-    <!-- Grid Mobil (Bisa diisi banyak, tapi beranda hanya ambil 6) -->
+    <!-- Grid Mobil -->
     <div class="car-grid" id="carGrid">
       
       <!-- Mobil 1 -->
@@ -160,10 +181,6 @@
           </div>
         </div>
       </div>
-
-      <!-- ========================================== -->
-      <!-- MOBIL KE-7 DAN SETERUSNYA (Hanya muncul di halaman /katalog) -->
-      <!-- ========================================== -->
 
       <!-- Mobil 7 -->
       <div class="car-card" data-category="lepas-kunci">
