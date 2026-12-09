@@ -1590,3 +1590,13 @@ ul { list-style: none; }
         padding-top: 20px !important;
     }
 }
+/* ==================================================== */
+/* MEMAKSA NAVBAR TAMPIL DI DESKTOP =================== */
+/* ==================================================== */
+@media (min-width: 769px) {
+    .nav-menu {
+        max-height: none !important;
+        overflow: visible !important;
+        display: flex !important;
+    }
+}
