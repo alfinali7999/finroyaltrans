@@ -13,7 +13,7 @@
       const currentPath = window.location.pathname;
       const isHomePage = currentPath === '/' || currentPath === '/index.html' || currentPath === '';
 
-      // 1. Logika Pembatas 6 Mobil di Beranda
+      // 1. Logika Beranda: Batasi 6 Mobil
       if (isHomePage) {
         const allCards = slot.querySelectorAll('.car-card');
         if (allCards.length > 6) {
@@ -24,38 +24,18 @@
         }
       } 
 
-      // 2. Logika Sembunyikan Tombol "Lihat Selengkapnya" di halaman /katalog
+      // 2. Logika Halaman Katalog: Sembunyikan Tombol Bawah
       if (!isHomePage) {
         const ctaBottom = slot.querySelector('.katalog-cta-bottom');
         if (ctaBottom) {
-          ctaBottom.style.display = 'none'; // Sembunyikan tombol
+          ctaBottom.style.display = 'none'; 
         }
       }
 
-      initKatalogFilter(slot);
+      // Filter otomatis dihapus karena sudah jadi link kategori
     })
     .catch((err) => {
       console.error(err);
       slot.innerHTML = '<p style="text-align:center;padding:2rem;">Gagal memuat katalog. <a href="/katalog">Klik di sini</a> untuk melihat.</p>';
     });
-
-  function initKatalogFilter(root) {
-    const buttons = root.querySelectorAll('[data-katalog-filter] .filter-btn');
-    const cards = root.querySelectorAll('#carGrid .car-card');
-    if (!buttons.length || !cards.length) return;
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        
-        cards.forEach((card) => {
-          if (card.classList.contains('hidden-on-home')) return; 
-          const match = filter === 'all' || card.dataset.category === filter;
-          card.style.display = match ? '' : 'none';
-        });
-      });
-    });
-  }
 })();
