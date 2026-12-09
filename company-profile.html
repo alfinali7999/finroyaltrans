@@ -16,35 +16,131 @@
   <style>
     /* CSS Khusus Halaman Company Profile */
     .pdf-section {
-      padding: 60px 0 100px;
+      padding: 40px 0 100px;
       background: #f8fafc;
     }
-    .pdf-container {
-      width: 100%;
-      height: 85vh; /* Tinggi 85% dari layar */
-      min-height: 700px;
-      background: #fff;
+    
+    /* Desain Kotak Header PDF */
+    .pdf-header-box {
+      background: #0a2540;
       border-radius: 16px;
+      border-top: 6px solid #d1a02e;
+      padding: 25px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 10px 30px rgba(10,37,64,0.15);
+      max-width: 900px;
+      margin: 0 auto 20px;
+    }
+
+    .pdf-header-box h2 {
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pdf-header-box h2 i {
+      color: #d1a02e;
+    }
+
+    /* Desain Tombol */
+    .pdf-buttons {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-pdf-download {
+      background: #d1a02e;
+      color: #0a2540;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+      border: 2px solid #d1a02e;
+    }
+    .btn-pdf-download:hover {
+      background: #b88b1b;
+      border-color: #b88b1b;
+      transform: translateY(-2px);
+    }
+
+    .btn-pdf-tab {
+      background: #ffffff;
+      color: #0a2540;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.3s;
+      border: 2px solid #ffffff;
+    }
+    .btn-pdf-tab:hover {
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+    .btn-pdf-tab i {
+      color: #d1a02e;
+    }
+
+    /* Desain Wadah PDF */
+    .pdf-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #525659;
+      border-radius: 0 0 16px 16px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.1);
       overflow: hidden;
       border: 1px solid #e2e8f0;
+      border-top: none;
+      height: 80vh;
+      min-height: 600px;
     }
-    
+
     .pdf-container iframe {
       width: 100%;
       height: 100%;
       border: none;
     }
-    
+
     /* Penyesuaian di HP */
     @media (max-width: 768px) {
-      .pdf-container {
-        height: 75vh;
-        min-height: 500px;
-        border-radius: 10px;
+      .pdf-header-box {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
       }
-      .pdf-section {
-        padding: 40px 0 60px;
+      .pdf-header-box h2 {
+        font-size: 1.2rem;
+        justify-content: center;
+      }
+      .pdf-buttons {
+        width: 100%;
+        flex-direction: column;
+      }
+      .btn-pdf-download, .btn-pdf-tab {
+        width: 100%;
+        justify-content: center;
+      }
+      .pdf-container {
+        height: 70vh;
+        min-height: 500px;
       }
     }
   </style>
@@ -116,43 +212,33 @@
   <section class="pdf-section">
     <div class="container">
       
-  <!-- ===== SECTION PDF VIEWER ===== -->
-  <section class="pdf-section" style="padding-top: 40px;">
-    <div class="container">
-      
-      <!-- Kotak Info & Tombol dengan Warna FIN ROYAL TRANS -->
-      <div style="background: #0a2540; border-radius: 16px; border-top: 6px solid #d1a02e; padding: 30px 20px; text-align: center; box-shadow: 0 10px 30px rgba(10,37,64,0.15); max-width: 800px; margin: 0 auto 30px;">
-        
-        <h2 style="color: #ffffff; font-size: 1.6rem; margin-bottom: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px;">
-          <i class="fas fa-file-pdf" style="color: #d1a02e;"></i> Company Profile CV All Trans Grup - 2026
+      <!-- Kotak Header & Tombol -->
+      <div class="pdf-header-box">
+        <h2>
+          <i class="fas fa-file-pdf"></i> 
+          Company Profile CV All Trans Grup - 2026
         </h2>
 
-        <!-- Tombol Aksi -->
-        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 0 auto;">
-          
+        <div class="pdf-buttons">
           <!-- Tombol Download -->
-          <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" download class="btn" style="background: #d1a02e; color: #0a2540; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 1.05rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s; border: 2px solid #d1a02e;">
+          <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" download class="btn-pdf-download">
             <i class="fas fa-download"></i> Download PDF
           </a>
 
           <!-- Tombol Buka Tab Baru -->
-          <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" target="_blank" class="btn" style="background: #ffffff; color: #0a2540; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 1.05rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s; border: 2px solid #ffffff;">
-            <i class="fas fa-external-link-alt" style="color: #d1a02e;"></i> Buka di Tab Baru
+          <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" target="_blank" class="btn-pdf-tab">
+            <i class="fas fa-external-link-alt"></i> Buka di Tab Baru
           </a>
-
         </div>
       </div>
 
-      <!-- Wadah PDF (Untuk Desktop) -->
-      <div class="pdf-container" style="max-width: 800px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid #e2e8f0; height: 70vh; min-height: 600px; display: none;" id="pdfDesktopContainer">
-        <object 
-          data="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf#toolbar=1&navpanes=0&scrollbar=1&view=FitH" 
-          type="application/pdf" 
-          width="100%" 
-          height="100%"
-          style="border: none;">
-          <p style="padding: 20px; text-align: center;">Browser Anda tidak mendukung tampilan PDF. Silakan klik tombol Download di atas.</p>
-        </object>
+      <!-- Wadah PDF -->
+      <div class="pdf-container">
+        <iframe 
+          src="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf#toolbar=1&navpanes=0&scrollbar=1&view=FitH" 
+          title="Company Profile FIN ROYAL TRANS">
+          <p style="padding: 20px; text-align: center; color: white;">Browser Anda tidak mendukung tampilan PDF. Silakan klik tombol Download di atas.</p>
+        </iframe>
       </div>
 
     </div>
