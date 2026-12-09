@@ -1481,3 +1481,34 @@ ul { list-style: none; }
     filter: grayscale(0%) !important; /* Warna asli saat di-hover */
     transform: scale(1.05);
 }
+/* ==================================================== */
+/* ===== PERBAIKAN TOMBOL FORM KONTAK DI MOBILE ======= */
+/* ==================================================== */
+@media (max-width: 768px) {
+    /* Memaksa tombol untuk tetap berdampingan (kiri & kanan) */
+    .form-actions {
+        display: flex !important;
+        flex-direction: row !important; 
+        gap: 10px !important;
+    }
+
+    /* Merapikan tombol agar tidak terlalu bulat di HP */
+    .form-actions button {
+        width: 50%; /* Setengah layar masing-masing */
+        padding: 12px 5px !important;
+        font-size: 13px !important; /* Perkecil sedikit teksnya */
+        border-radius: 10px !important; /* Ubah jadi kotak membulat, bukan kapsul */
+        flex: 1; 
+        display: flex;
+        flex-direction: row; /* Ikon dan teks sejajar menyamping */
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap; /* Cegah teks turun ke bawah */
+    }
+
+    /* Sesuaikan ukuran ikon di HP */
+    .form-actions button i {
+        font-size: 1.1rem !important;
+    }
+}
