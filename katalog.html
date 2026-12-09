@@ -3,19 +3,93 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog Mobil Rental Medan & Kualanamu | FIN ROYAL TRANS</title>
-  <meta name="description" content="Katalog lengkap armada rental mobil FIN ROYAL TRANS Medan & Kualanamu. Lepas kunci, dengan driver, antar jemput bandara. Harga murah, unit terawat.">
+  <title>Layanan Rental Mobil Medan | FIN ROYAL TRANS</title>
+  <meta name="description" content="Pilih layanan rental mobil FIN ROYAL TRANS: Lepas Kunci, Dengan Driver, Antar Jemput Bandara, Tour Wisata, dan Travel Antarkota.">
   <link rel="canonical" href="https://finroyaltrans.vercel.app/katalog">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/style.css">
+  
+  <style>
+    /* CSS Khusus untuk Halaman Menu Katalog */
+    .kategori-section {
+      padding: 60px 0 100px;
+      background: #f8fafc;
+    }
+    .kategori-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    .kategori-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 40px 30px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+      transition: all 0.3s ease;
+      text-decoration: none;
+      color: #0f172a;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .kategori-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      border-color: #d1a02e;
+    }
+    .kategori-icon {
+      width: 80px;
+      height: 80px;
+      background: rgba(209, 160, 46, 0.1);
+      color: #d1a02e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      margin-bottom: 24px;
+      transition: all 0.3s ease;
+    }
+    .kategori-card:hover .kategori-icon {
+      background: #d1a02e;
+      color: #fff;
+    }
+    .kategori-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .kategori-card p {
+      font-size: 14px;
+      color: #64748b;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+    .kategori-card .btn-lihat {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #d1a02e;
+      font-size: 14px;
+      transition: gap 0.3s ease;
+    }
+    .kategori-card:hover .btn-lihat {
+      gap: 12px;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- ===== HEADER / NAVBAR (SAMA SEPERTI BERANDA) ===== -->
+  <!-- ===== HEADER / NAVBAR ===== -->
   <header class="header" id="header">
     <div class="container nav-container">
       <a href="/" class="logo">
@@ -26,18 +100,16 @@
         <ul>
           <li><a href="/" class="nav-link">Home</a></li>
           
-          <!-- MENU DROPDOWN KATALOG -->
           <li class="dropdown">
             <a href="/katalog" class="nav-link dropdown-toggle active">
               Katalog Mobil <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i>
             </a>
             <ul class="dropdown-menu">
-              <li><a href="/rental-mobil-lepas-kunci">Lepas Kunci</a></li>
-              <li><a href="/rental-mobil-dengan-driver">Dengan Driver</a></li>
-              <li><a href="/antar-jemput">Antar Jemput</a></li>
+              <li><a href="/katalog/lepaskunci">Lepas Kunci</a></li>
+              <li><a href="/katalog/dengandriver">Dengan Driver</a></li>
+              <li><a href="/katalog/antarjemput">Antar Jemput</a></li>
             </ul>
           </li>
-          <!-- AKHIR DROPDOWN -->
 
           <li><a href="/#artikel" class="nav-link">Artikel</a></li>
           <li><a href="/#tentang" class="nav-link">Tentang Kami</a></li>
@@ -56,19 +128,64 @@
     </div>
   </header>
 
-  <!-- ===== HERO SECTION KATALOG ===== -->
-  <section class="hero" style="min-height: 40vh; padding-top: 120px; padding-bottom: 40px;">
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero" style="min-height: 45vh; padding-top: 120px; padding-bottom: 40px;">
     <div class="hero-overlay"></div>
     <div class="container hero-content" style="text-align: center; max-width: 100%;">
-      <span class="badge"><i class="fas fa-car"></i> Armada FIN ROYAL TRANS</span>
-      <h1 style="margin-top: 1rem;">Katalog Mobil <span class="highlight">Lengkap</span></h1>
-      <p>Pilih mobil sesuai kebutuhan. Semua unit terawat, siap jalan, harga transparan.</p>
+      <span class="badge"><i class="fas fa-th-large"></i> Layanan Kami</span>
+      <h1 style="margin-top: 1rem;">Pilih Kategori <span class="highlight">Layanan</span></h1>
+      <p>Sesuaikan kebutuhan perjalanan Anda dengan layanan terbaik dari FIN ROYAL TRANS.</p>
     </div>
   </section>
 
-  <!-- ===== SLOT KATALOG (Akan diisi otomatis oleh katalog-footer.js) ===== -->
-  <!-- Script akan mendeteksi bahwa ini bukan halaman beranda, sehingga akan menampilkan semua mobil -->
-  <div id="katalog-footer-slot"></div>
+  <!-- ===== SECTION KATEGORI ===== -->
+  <section class="kategori-section">
+    <div class="container">
+      <div class="kategori-grid">
+        
+        <!-- Kategori 1 -->
+        <a href="/katalog/lepaskunci" class="kategori-card">
+          <div class="kategori-icon"><i class="fas fa-key"></i></div>
+          <h3>Rental Mobil Lepas Kunci</h3>
+          <p>Bebas berkendara sendiri tanpa batasan waktu. Syarat mudah, proses cepat, dan unit selalu terawat.</p>
+          <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <!-- Kategori 2 -->
+        <a href="/katalog/dengandriver" class="kategori-card">
+          <div class="kategori-icon"><i class="fas fa-user-tie"></i></div>
+          <h3>Rental Mobil Dengan Driver</h3>
+          <p>Driver profesional dan ramah siap mengantar Anda. Lebih tenang dan tidak perlu capek menyetir.</p>
+          <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <!-- Kategori 3 -->
+        <a href="/katalog/antarjemput" class="kategori-card">
+          <div class="kategori-icon"><i class="fas fa-plane-arrival"></i></div>
+          <h3>Antar Jemput Bandara</h3>
+          <p>Layanan antar jemput Bandara Kualanamu 24 jam. Tepat waktu, aman, dan nyaman.</p>
+          <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <!-- Kategori 4 -->
+        <a href="/katalog/tourwisata" class="kategori-card">
+          <div class="kategori-icon"><i class="fas fa-map-marked-alt"></i></div>
+          <h3>Tour Wisata</h3>
+          <p>Paket wisata Medan, Danau Toba, dan sekitarnya. Nikmati liburan tanpa pusing memikirkan transportasi.</p>
+          <span class="btn-lihat">Lihat Paket <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+        <!-- Kategori 5 -->
+        <a href="/katalog/travelantarkota" class="kategori-card">
+          <div class="kategori-icon"><i class="fas fa-route"></i></div>
+          <h3>Travel Antarkota & Provinsi</h3>
+          <p>Perjalanan luar kota dengan mobil nyaman. Pilihan tepat untuk mudik atau urusan bisnis luar kota.</p>
+          <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+        </a>
+
+      </div>
+    </div>
+  </section>
 
   <!-- ===== FOOTER UTAMA ===== -->
   <footer class="footer">
@@ -91,19 +208,19 @@
           <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/katalog">Katalog Mobil</a></li>
-            <li><a href="/rental-mobil-lepas-kunci">Lepas Kunci</a></li>
-            <li><a href="/rental-mobil-dengan-driver">Dengan Driver</a></li>
-            <li><a href="/antar-jemput">Antar Jemput</a></li>
+            <li><a href="/#artikel">Artikel</a></li>
+            <li><a href="/#tentang">Tentang Kami</a></li>
+            <li><a href="/#kontak">Hubungi Kami</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Layanan</h4>
           <ul>
-            <li>Rental Mobil Harian</li>
-            <li>Antar Jemput Bandara</li>
-            <li>Sewa Mobil + Driver</li>
-            <li>Paket Wisata Medan</li>
-            <li>Sewa Mobil Lepas Kunci</li>
+            <li><a href="/katalog/lepaskunci">Rental Mobil Lepas Kunci</a></li>
+            <li><a href="/katalog/dengandriver">Rental Mobil Dengan Driver</a></li>
+            <li><a href="/katalog/antarjemput">Antar Jemput Bandara</a></li>
+            <li><a href="/katalog/tourwisata">Tour Wisata</a></li>
+            <li><a href="/katalog/travelantarkota">Travel Antarkota</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -132,8 +249,7 @@
     <i class="fas fa-arrow-up"></i>
   </button>
 
-  <!-- SCRIPT -->
-  <script src="js/script.js"></script>
-  <script src="js/katalog-footer.js"></script>
+  <script src="/js/script.js"></script>
+  <!-- TIDAK PERLU MEMANGGIL katalog-footer.js DI SINI KARENA INI HALAMAN MENU KATEGORI -->
 </body>
 </html>
