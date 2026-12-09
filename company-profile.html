@@ -127,24 +127,29 @@
           height="100%"
           style="border: none;">
           
-          <!-- Cadangan (Fallback) jika browser di HP tidak mendukung tampilan PDF langsung -->
-          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; color: white; text-align: center; padding: 20px;">
-            <i class="fas fa-file-pdf" style="font-size: 4rem; color: #ff4d4d; margin-bottom: 20px;"></i>
-            <h3 style="color: white; margin-bottom: 10px;">PDF tidak dapat ditampilkan di browser ini.</h3>
-            <p style="color: #ccc; margin-bottom: 20px;">Silakan gunakan tombol di bawah untuk melihat atau mendownload file.</p>
-            <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" target="_blank" class="btn btn-primary" style="background: #d1a02e; border: none;">
-              <i class="fas fa-eye"></i> Buka PDF
+      <!-- Wadah Preview PDF -->
+      <div class="pdf-preview-wrapper" style="background: #fff; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; max-width: 800px; margin: 0 auto;">
+        
+        <!-- Gambar Cover PDF (Ilustrasi) -->
+        <div style="position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; margin-bottom: 25px;">
+          <!-- Ganti URL di bawah dengan gambar cover PDF Anda jika ada -->
+          <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=800&q=80" alt="Cover Company Profile" style="width: 100%; display: block; object-fit: cover; aspect-ratio: 1/1.4;">
+          
+          <!-- Overlay Tombol -->
+          <div style="position: absolute; inset: 0; background: rgba(10,37,64,0.4); display: flex; align-items: center; justify-content: center;">
+            <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" target="_blank" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
+              <i class="fas fa-book-open"></i> Buka PDF Layar Penuh
             </a>
           </div>
-          
-        </object>
-      </div>
+        </div>
 
-      <!-- Tombol Download -->
-      <div style="text-align: center; margin-top: 30px;">
+        <p style="color: #64748b; margin-bottom: 20px; font-size: 15px;">Klik tombol di atas untuk membaca Company Profile FIN ROYAL TRANS secara lengkap.</p>
+
+        <!-- Tombol Download -->
         <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" target="_blank" class="btn btn-outline" style="border-color: #0f172a; color: #0f172a;">
           <i class="fas fa-download"></i> Download PDF
         </a>
+
       </div>
 
     </div>
