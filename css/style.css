@@ -1463,3 +1463,16 @@ ul { list-style: none; }
     transform: translateY(-3px); /* Efek terangkat sedikit */
     box-shadow: 0 8px 15px rgba(209, 160, 46, 0.15) !important;
 }
+/* ==================================================== */
+/* ===== CSS SECTION PARTNERSHIP (EFEK HOVER) ========= */
+/* ==================================================== */
+.partner-logo:hover {
+    border-color: #d1a02e !important;
+    box-shadow: 0 10px 20px rgba(209, 160, 46, 0.15) !important;
+    transform: translateY(-5px);
+}
+
+.partner-logo:hover img {
+    filter: grayscale(0%) !important; /* Warna asli saat di-hover */
+    transform: scale(1.05);
+}
