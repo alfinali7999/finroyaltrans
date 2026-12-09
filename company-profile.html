@@ -116,40 +116,43 @@
   <section class="pdf-section">
     <div class="container">
       
-      <!-- Wadah PDF -->
-      <div class="pdf-container" style="position: relative; overflow: hidden; background: #525659;">
+  <!-- ===== SECTION PDF VIEWER ===== -->
+  <section class="pdf-section" style="padding-top: 40px;">
+    <div class="container">
+      
+      <!-- Kotak Info & Tombol dengan Warna FIN ROYAL TRANS -->
+      <div style="background: #0a2540; border-radius: 16px; border-top: 6px solid #d1a02e; padding: 30px 20px; text-align: center; box-shadow: 0 10px 30px rgba(10,37,64,0.15); max-width: 800px; margin: 0 auto 30px;">
         
-        <!-- Menampilkan PDF langsung di halaman -->
+        <h2 style="color: #ffffff; font-size: 1.6rem; margin-bottom: 20px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px;">
+          <i class="fas fa-file-pdf" style="color: #d1a02e;"></i> Company Profile CV All Trans Grup - 2026
+        </h2>
+
+        <!-- Tombol Aksi -->
+        <div style="display: flex; flex-direction: column; gap: 12px; max-width: 400px; margin: 0 auto;">
+          
+          <!-- Tombol Download -->
+          <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" download class="btn" style="background: #d1a02e; color: #0a2540; padding: 14px; border-radius: 8px; font-weight: 700; font-size: 1.05rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s; border: 2px solid #d1a02e;">
+            <i class="fas fa-download"></i> Download PDF
+          </a>
+
+          <!-- Tombol Buka Tab Baru -->
+          <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" target="_blank" class="btn" style="background: #ffffff; color: #0a2540; padding: 14px; border-radius: 8px; font-weight: 600; font-size: 1.05rem; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.3s; border: 2px solid #ffffff;">
+            <i class="fas fa-external-link-alt" style="color: #d1a02e;"></i> Buka di Tab Baru
+          </a>
+
+        </div>
+      </div>
+
+      <!-- Wadah PDF (Untuk Desktop) -->
+      <div class="pdf-container" style="max-width: 800px; margin: 0 auto; background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; border: 1px solid #e2e8f0; height: 70vh; min-height: 600px; display: none;" id="pdfDesktopContainer">
         <object 
           data="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf#toolbar=1&navpanes=0&scrollbar=1&view=FitH" 
           type="application/pdf" 
           width="100%" 
           height="100%"
           style="border: none;">
-          
-      <!-- Wadah Preview PDF -->
-      <div class="pdf-preview-wrapper" style="background: #fff; border-radius: 16px; padding: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); border: 1px solid #e2e8f0; max-width: 800px; margin: 0 auto;">
-        
-        <!-- Gambar Cover PDF (Ilustrasi) -->
-        <div style="position: relative; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; margin-bottom: 25px;">
-          <!-- Ganti URL di bawah dengan gambar cover PDF Anda jika ada -->
-          <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?w=800&q=80" alt="Cover Company Profile" style="width: 100%; display: block; object-fit: cover; aspect-ratio: 1/1.4;">
-          
-          <!-- Overlay Tombol -->
-          <div style="position: absolute; inset: 0; background: rgba(10,37,64,0.4); display: flex; align-items: center; justify-content: center;">
-            <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" target="_blank" class="btn btn-primary" style="padding: 15px 30px; font-size: 1.1rem; box-shadow: 0 10px 20px rgba(0,0,0,0.3);">
-              <i class="fas fa-book-open"></i> Buka PDF Layar Penuh
-            </a>
-          </div>
-        </div>
-
-        <p style="color: #64748b; margin-bottom: 20px; font-size: 15px;">Klik tombol di atas untuk membaca Company Profile FIN ROYAL TRANS secara lengkap.</p>
-
-        <!-- Tombol Download -->
-        <a href="/assets/CV.%20ALL%20TRANS%20GROUP-3.pdf" target="_blank" class="btn btn-outline" style="border-color: #0f172a; color: #0f172a;">
-          <i class="fas fa-download"></i> Download PDF
-        </a>
-
+          <p style="padding: 20px; text-align: center;">Browser Anda tidak mendukung tampilan PDF. Silakan klik tombol Download di atas.</p>
+        </object>
       </div>
 
     </div>
