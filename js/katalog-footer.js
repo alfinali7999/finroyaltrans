@@ -31,7 +31,6 @@
       // 2. Logika Halaman Katalog (/katalog/lepaskunci, dll)
       if (!isHomePage) {
         // Sembunyikan menu kategori di halaman kategori (agar tidak double)
-        const navMenu = slot.querySelector('.katalog-kategori-menu');
         if (navMenu) navMenu.style.display = 'none';
 
         // Sembunyikan tombol "Lihat Selengkapnya"
