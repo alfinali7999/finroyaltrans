@@ -1440,3 +1440,26 @@ ul { list-style: none; }
         font-size: 22px;
     }
 }
+/* ==================================================== */
+/* ===== PERBAIKAN MENU KATEGORI DI DESKTOP =========== */
+/* ==================================================== */
+.katalog-kategori-menu {
+    /* Memberikan jarak atas 40px dari Hero, dan jarak bawah 20px */
+    margin-top: 40px !important; 
+    margin-bottom: 20px !important;
+    
+    /* Memastikan jarak antar tombol tidak terlalu rapat */
+    gap: 15px !important; 
+}
+
+/* Menambahkan efek hover pada tombol kategori di Desktop */
+.katalog-kategori-menu a {
+    transition: all 0.3s ease !important;
+}
+
+.katalog-kategori-menu a:hover {
+    border-color: #d1a02e !important; /* Berubah jadi warna emas */
+    color: #d1a02e !important; /* Teks jadi emas */
+    transform: translateY(-3px); /* Efek terangkat sedikit */
+    box-shadow: 0 8px 15px rgba(209, 160, 46, 0.15) !important;
+}
