@@ -14,76 +14,128 @@
   <link rel="stylesheet" href="/css/style.css">
   
   <style>
-    /* CSS Khusus untuk Halaman Menu Katalog */
+    /* CSS Khusus Halaman Kategori dengan Gambar */
     .kategori-section {
       padding: 60px 0 100px;
       background: #f8fafc;
     }
     .kategori-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 30px;
       margin-top: 40px;
     }
+    
     .kategori-card {
       background: #fff;
       border-radius: 16px;
-      padding: 40px 30px;
-      text-align: center;
+      overflow: hidden; /* Agar gambar tidak tumpah */
       border: 1px solid #e2e8f0;
       box-shadow: 0 4px 15px rgba(0,0,0,0.03);
-      transition: all 0.3s ease;
+      transition: all 0.4s ease;
       text-decoration: none;
       color: #0f172a;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      position: relative;
     }
+    
     .kategori-card:hover {
       transform: translateY(-8px);
-      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      box-shadow: 0 20px 40px rgba(10, 37, 64, 0.15);
       border-color: #d1a02e;
     }
+    
+    /* Bagian Gambar (Atas) */
+    .kategori-img-wrapper {
+      position: relative;
+      height: 180px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .kategori-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    
+    .kategori-card:hover .kategori-img-wrapper img {
+      transform: scale(1.1);
+    }
+    
+    /* Lapisan Overlay Gelap di atas gambar */
+    .kategori-img-wrapper::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(10, 37, 64, 0.2), rgba(10, 37, 64, 0.7));
+    }
+
+    /* Ikon di Tengah Gambar */
     .kategori-icon {
-      width: 80px;
-      height: 80px;
-      background: rgba(209, 160, 46, 0.1);
-      color: #d1a02e;
+      position: absolute;
+      z-index: 2;
+      width: 70px;
+      height: 70px;
+      background: #d1a02e;
+      color: #fff;
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 32px;
-      margin-bottom: 24px;
-      transition: all 0.3s ease;
+      font-size: 28px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      transition: transform 0.3s ease;
     }
+    
     .kategori-card:hover .kategori-icon {
-      background: #d1a02e;
-      color: #fff;
+      transform: scale(1.1);
     }
-    .kategori-card h3 {
+
+    /* Bagian Teks (Bawah) */
+    .kategori-body {
+      padding: 30px 25px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    
+    .kategori-body h3 {
       font-size: 20px;
       font-weight: 700;
       margin-bottom: 12px;
+      color: #0a2540;
     }
-    .kategori-card p {
+    
+    .kategori-body p {
       font-size: 14px;
       color: #64748b;
       line-height: 1.6;
       margin-bottom: 24px;
       flex-grow: 1;
     }
-    .kategori-card .btn-lihat {
+    
+    .kategori-body .btn-lihat {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 8px;
       font-weight: 600;
-      color: #d1a02e;
+      color: #fff;
+      background: #0a2540;
+      padding: 12px 20px;
+      border-radius: 50px;
       font-size: 14px;
-      transition: gap 0.3s ease;
+      transition: all 0.3s ease;
     }
+    
     .kategori-card:hover .btn-lihat {
-      gap: 12px;
+      background: #d1a02e;
     }
   </style>
 </head>
@@ -145,42 +197,67 @@
         
         <!-- Kategori 1 -->
         <a href="/katalog/lepaskunci" class="kategori-card">
-          <div class="kategori-icon"><i class="fas fa-key"></i></div>
-          <h3>Rental Mobil Lepas Kunci</h3>
-          <p>Bebas berkendara sendiri tanpa batasan waktu. Syarat mudah, proses cepat, dan unit selalu terawat.</p>
-          <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+          <div class="kategori-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=800&q=80" alt="Rental Mobil Lepas Kunci">
+            <div class="kategori-icon"><i class="fas fa-key"></i></div>
+          </div>
+          <div class="kategori-body">
+            <h3>Rental Mobil Lepas Kunci</h3>
+            <p>Bebas berkendara sendiri tanpa batasan waktu. Syarat mudah, proses cepat, dan unit selalu terawat.</p>
+            <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+          </div>
         </a>
 
         <!-- Kategori 2 -->
         <a href="/katalog/dengandriver" class="kategori-card">
-          <div class="kategori-icon"><i class="fas fa-user-tie"></i></div>
-          <h3>Rental Mobil Dengan Driver</h3>
-          <p>Driver profesional dan ramah siap mengantar Anda. Lebih tenang dan tidak perlu capek menyetir.</p>
-          <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+          <div class="kategori-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=800&q=80" alt="Rental Mobil Dengan Driver">
+            <div class="kategori-icon"><i class="fas fa-user-tie"></i></div>
+          </div>
+          <div class="kategori-body">
+            <h3>Rental Mobil Dengan Driver</h3>
+            <p>Driver profesional dan ramah siap mengantar Anda. Lebih tenang dan tidak perlu capek menyetir.</p>
+            <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+          </div>
         </a>
 
         <!-- Kategori 3 -->
         <a href="/katalog/antarjemput" class="kategori-card">
-          <div class="kategori-icon"><i class="fas fa-plane-arrival"></i></div>
-          <h3>Antar Jemput Bandara</h3>
-          <p>Layanan antar jemput Bandara Kualanamu 24 jam. Tepat waktu, aman, dan nyaman.</p>
-          <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+          <div class="kategori-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=800&q=80" alt="Antar Jemput Bandara">
+            <div class="kategori-icon"><i class="fas fa-plane-arrival"></i></div>
+          </div>
+          <div class="kategori-body">
+            <h3>Antar Jemput Bandara</h3>
+            <p>Layanan antar jemput Bandara Kualanamu 24 jam. Tepat waktu, aman, dan nyaman.</p>
+            <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+          </div>
         </a>
 
         <!-- Kategori 4 -->
         <a href="/katalog/tourwisata" class="kategori-card">
-          <div class="kategori-icon"><i class="fas fa-map-marked-alt"></i></div>
-          <h3>Tour Wisata</h3>
-          <p>Paket wisata Medan, Danau Toba, dan sekitarnya. Nikmati liburan tanpa pusing memikirkan transportasi.</p>
-          <span class="btn-lihat">Lihat Paket <i class="fas fa-arrow-right"></i></span>
+          <div class="kategori-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?w=800&q=80" alt="Tour Wisata">
+            <div class="kategori-icon"><i class="fas fa-map-marked-alt"></i></div>
+          </div>
+          <div class="kategori-body">
+            <h3>Tour Wisata</h3>
+            <p>Paket wisata Medan, Danau Toba, dan sekitarnya. Nikmati liburan tanpa pusing memikirkan transportasi.</p>
+            <span class="btn-lihat">Lihat Paket <i class="fas fa-arrow-right"></i></span>
+          </div>
         </a>
 
         <!-- Kategori 5 -->
         <a href="/katalog/travelantarkota" class="kategori-card">
-          <div class="kategori-icon"><i class="fas fa-route"></i></div>
-          <h3>Travel Antarkota & Provinsi</h3>
-          <p>Perjalanan luar kota dengan mobil nyaman. Pilihan tepat untuk mudik atau urusan bisnis luar kota.</p>
-          <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+          <div class="kategori-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=800&q=80" alt="Travel Antarkota">
+            <div class="kategori-icon"><i class="fas fa-route"></i></div>
+          </div>
+          <div class="kategori-body">
+            <h3>Travel Antarkota & Provinsi</h3>
+            <p>Perjalanan luar kota dengan mobil nyaman. Pilihan tepat untuk mudik atau urusan bisnis luar kota.</p>
+            <span class="btn-lihat">Lihat Armada <i class="fas fa-arrow-right"></i></span>
+          </div>
         </a>
 
       </div>
@@ -250,6 +327,5 @@
   </button>
 
   <script src="/js/script.js"></script>
-  <!-- TIDAK PERLU MEMANGGIL katalog-footer.js DI SINI KARENA INI HALAMAN MENU KATEGORI -->
 </body>
 </html>
