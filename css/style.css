@@ -1407,3 +1407,32 @@ ul { list-style: none; }
 .kategori-card:hover .btn-lihat {
   background: #d1a02e;
 }
+/* ==================================================== */
+/* ===== PERBAIKAN MENU KATEGORI DI MOBILE (HP) ======= */
+/* ==================================================== */
+@media (max-width: 768px) {
+    .katalog-kategori-menu {
+        /* Mengubah tombol menjadi bentuk kotak grid 2 kolom agar tidak memanjang ke bawah */
+        display: grid !important;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px !important;
+        padding: 0 10px;
+    }
+    
+    .katalog-kategori-menu a {
+        padding: 12px 10px !important;
+        font-size: 13px !important;
+        text-align: center;
+        display: flex;
+        flex-direction: column; /* Ikon di atas, teks di bawah */
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 12px !important;
+    }
+
+    .katalog-kategori-menu a i {
+        margin-right: 0 !important; /* Hilangkan margin kanan ikon */
+        font-size: 20px; /* Perbesar sedikit ikonnya */
+    }
+}
