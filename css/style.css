@@ -1954,3 +1954,83 @@ ul { list-style: none; }
         font-size: 1.4rem;
     }
 }
+/* ============================================================
+   FIX FINAL HAMBURGER — PASTIKAN TOMBOL DI ATAS & BISA DIKLIK
+   Tempel di paling akhir style.css
+   ============================================================ */
+@media screen and (max-width: 768px) {
+
+    /* 1. Header di atas semua elemen */
+    header.header {
+        position: relative !important;
+        z-index: 999999 !important;
+    }
+
+    .header .nav-container {
+        position: relative !important;
+        z-index: 1000000 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    /* 2. Tombol hamburger: paksa tampil, bisa diklik, di atas segalanya */
+    button#hamburger.hamburger {
+        position: relative !important;
+        z-index: 1000001 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-direction: column !important;
+        gap: 5px !important;
+        width: 48px !important;
+        height: 48px !important;
+        min-width: 48px !important;
+        min-height: 48px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        outline: none !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        touch-action: manipulation !important;
+        -webkit-tap-highlight-color: transparent !important;
+    }
+
+    button#hamburger.hamburger span {
+        display: block !important;
+        width: 26px !important;
+        height: 3px !important;
+        background: #0a2540 !important;
+        border-radius: 3px !important;
+        pointer-events: none !important; /* klik selalu kena tombol */
+    }
+
+    /* 3. Turunkan elemen yang mungkin menutupi */
+    .hero-overlay,
+    .hero-overlay * {
+        z-index: 0 !important;
+        pointer-events: none !important;
+    }
+
+    .float-wa {
+        z-index: 9000 !important;
+    }
+
+    /* 4. Nav menu saat tertutup jangan menutupi tombol */
+    #navMenu.nav-menu:not(.open) {
+        pointer-events: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+    }
+
+    #navMenu.nav-menu.open {
+        pointer-events: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 999998 !important;
+    }
+}
