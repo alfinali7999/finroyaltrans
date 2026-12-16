@@ -1795,3 +1795,162 @@ ul { list-style: none; }
         box-sizing: border-box !important;
     }
 }
+/* ============================================================
+   FIX FOOTER MOBILE — RAPI, JARAK KONSISTEN, TIDAK TERTUTUP FLOATING WA
+   ============================================================ */
+@media screen and (max-width: 768px) {
+
+    /* 1. Footer: padding aman + ruang bawah untuk floating WA */
+    .footer {
+        padding: 48px 0 90px !important;
+        text-align: center;
+    }
+
+    .footer .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+
+    /* 2. Grid footer jadi 1 kolom, jarak antar blok rapi */
+    .footer-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+        text-align: center;
+    }
+
+    .footer-col {
+        width: 100%;
+        margin: 0 auto;
+    }
+
+    /* 3. Logo & deskripsi */
+    .footer-logo {
+        display: flex;
+        justify-content: center;
+        margin-bottom: 14px;
+    }
+
+    .footer-logo img {
+        max-height: 64px;
+        width: auto;
+    }
+
+    .footer-col p {
+        max-width: 340px;
+        margin: 0 auto;
+        line-height: 1.7;
+        font-size: 0.92rem;
+    }
+
+    /* 4. Sosial media: jarak konsisten, ukuran seragam */
+    .footer .sosmed-links {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 16px;
+    }
+
+    .footer .sosmed-links a {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin: 0 !important;
+    }
+
+    /* 5. Judul kolom + garis aksen kuning */
+    .footer-col h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin: 0 0 18px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+
+    .footer-col h4::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 42px;
+        height: 3px;
+        border-radius: 3px;
+        background: #d1a02e;
+    }
+
+    /* 6. List menu: rapat & konsisten, bukan berjarak jauh */
+    .footer-col ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .footer-col ul li {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.5;
+        font-size: 0.92rem;
+    }
+
+    .footer-col ul li a {
+        display: inline-block;
+        padding: 2px 0;
+        color: #cbd5e1;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .footer-col ul li a:hover {
+        color: #f5c542;
+    }
+
+    /* 7. Kontak footer: ikon + teks rapi rata tengah */
+    .footer-contact li {
+        display: flex !important;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 8px;
+        text-align: left;
+        max-width: 300px;
+        margin: 0 auto !important;
+    }
+
+    .footer-contact li i {
+        margin-top: 3px;
+        flex-shrink: 0;
+    }
+
+    /* 8. Footer bottom: tidak tertutup floating WA */
+    .footer-bottom {
+        margin-top: 32px;
+        padding: 18px 16px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 0.82rem;
+        line-height: 1.6;
+        text-align: center;
+    }
+
+    /* 9. Tombol floating WA: kecil & agak naik agar tidak menutupi teks */
+    .float-wa {
+        width: 52px !important;
+        height: 52px !important;
+        right: 16px !important;
+        bottom: 72px !important; /* di atas footer-bottom */
+        z-index: 999;
+    }
+
+    .float-wa i {
+        font-size: 1.4rem;
+    }
+}
