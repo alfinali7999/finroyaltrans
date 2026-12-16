@@ -413,3 +413,29 @@ document.addEventListener('DOMContentLoaded', function () {
         max-height: 48px !important;
     }
 }
+/* ============================================================
+   FIX CADANGAN: PASTIKAN HAMBURGER SELALU BISA DIKLIK
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function () {
+    const hb = document.getElementById('hamburger');
+    const nm = document.getElementById('navMenu');
+
+    if (!hb || !nm) return;
+
+    // Hapus penanda agar tidak dobel (jika listener lama sudah jalan,
+    // toggle tetap aman karena class toggle idempoten)
+    hb.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        hb.classList.toggle('active');
+        nm.classList.toggle('open');
+    }, { passive: false });
+
+    // Pastikan klik pada span ikut trigger tombol
+    hb.querySelectorAll('span').forEach(function (s) {
+        s.addEventListener('click', function (e) {
+            e.preventDefault();
+            hb.click();
+        });
+    });
+});
