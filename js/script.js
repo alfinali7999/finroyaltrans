@@ -395,3 +395,21 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+/* ============================================================
+   FIX MOBILE: TOMBOL FORM KONTAK JADI TUMPUK VERTIKAL
+   ============================================================ */
+@media (max-width: 600px) {
+    .kontak-form .form-actions {
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+
+    .kontak-form .form-actions button,
+    .kontak-form .form-actions .btn {
+        width: 100% !important;
+        flex: none !important;
+        height: 48px !important;
+        min-height: 48px !important;
+        max-height: 48px !important;
+    }
+}
