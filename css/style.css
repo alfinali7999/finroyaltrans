@@ -1954,3 +1954,51 @@ ul { list-style: none; }
         font-size: 1.4rem;
     }
 }
+/* ============================================================
+   FIX MOBILE: TOMBOL HAMBURGER BISA DIKLIK
+   ============================================================ */
+@media screen and (max-width: 768px) {
+
+    /* 1. Header & hamburger di atas semua elemen */
+    .header {
+        position: relative;
+        z-index: 1100 !important;
+    }
+
+    .hamburger {
+        position: relative !important;
+        z-index: 1200 !important;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        cursor: pointer;
+        pointer-events: auto !important;
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+        background: transparent;
+        border: none;
+    }
+
+    .hamburger span {
+        pointer-events: none; /* klik selalu kena tombol, bukan span */
+    }
+
+    /* 2. Pastikan tidak ada overlay yang menutupi header */
+    .hero-overlay,
+    .overlay {
+        z-index: 1 !important;
+    }
+
+    /* 3. Floating WA jangan sampai menutupi tombol / header */
+    .float-wa {
+        z-index: 900 !important;
+    }
+
+    /* 4. Nav menu saat terbuka harus di atas konten */
+    .nav-menu {
+        z-index: 1150 !important;
+    }
+}
