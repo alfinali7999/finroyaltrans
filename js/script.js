@@ -296,3 +296,93 @@ document.addEventListener("DOMContentLoaded", () => {
         // ... (sisa kode tombol navigasi lightbox prev/next dan keyboard sama seperti sebelumnya)
     }
 });
+/* ============================================================
+   TAMBAHAN: HANDLER TOMBOL WHATSAPP & EMAIL (FORM KONTAK)
+   Blok ini ditambahkan di akhir script.js tanpa mengubah
+   kode lama yang sudah berjalan.
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function () {
+    const btnWhatsApp = document.getElementById('btnWhatsApp');
+    const btnEmail    = document.getElementById('btnEmail');
+
+    // Jika tombol tidak ada di halaman ini, berhenti (halaman lain)
+    if (!btnWhatsApp && !btnEmail) return;
+
+    const WA_NUMBER = '6285835916366';
+    const EMAIL_TO  = 'alfinali1997@gmail.com';
+
+    // Validasi form (mengembalikan objek data atau null)
+    function getFormData() {
+        const namaEl    = document.getElementById('nama');
+        const teleponEl = document.getElementById('telepon');
+        const pesanEl   = document.getElementById('pesan');
+
+        const nama    = namaEl    ? namaEl.value.trim()    : '';
+        const telepon = teleponEl ? teleponEl.value.trim() : '';
+        const pesan   = pesanEl   ? pesanEl.value.trim()   : '';
+
+        if (!nama) {
+            alert('Mohon isi Nama Lengkap.');
+            if (namaEl) namaEl.focus();
+            return null;
+        }
+        if (!telepon) {
+            alert('Mohon isi Nomor WhatsApp.');
+            if (teleponEl) teleponEl.focus();
+            return null;
+        }
+        if (!/^[\d\s\+\-]{8,}$/.test(telepon)) {
+            alert('Nomor WhatsApp tidak valid.');
+            if (teleponEl) teleponEl.focus();
+            return null;
+        }
+        if (!pesan) {
+            alert('Mohon isi pesan Anda.');
+            if (pesanEl) pesanEl.focus();
+            return null;
+        }
+        return { nama, telepon, pesan };
+    }
+
+    // ===== TOMBOL WHATSAPP =====
+    if (btnWhatsApp) {
+        btnWhatsApp.addEventListener('click', function () {
+            const data = getFormData();
+            if (!data) return;
+
+            const text = encodeURIComponent(
+                `Halo FIN ROYAL TRANS,\n\n` +
+                `*Nama:* ${data.nama}\n` +
+                `*No. WhatsApp:* ${data.telepon}\n` +
+                `*Pesan:* ${data.pesan}`
+            );
+
+            window.open(`https://wa.me/${WA_NUMBER}?text=${text}`, '_blank', 'noopener');
+        });
+    }
+
+    // ===== TOMBOL EMAIL =====
+    if (btnEmail) {
+        btnEmail.addEventListener('click', function () {
+            const data = getFormData();
+            if (!data) return;
+
+            const subject = encodeURIComponent(`Pesan dari ${data.nama} - FIN ROYAL TRANS`);
+            const body    = encodeURIComponent(
+                `Nama: ${data.nama}\n` +
+                `No. WhatsApp: ${data.telepon}\n\n` +
+                `Pesan:\n${data.pesan}`
+            );
+
+            window.location.href = `mailto:${EMAIL_TO}?subject=${subject}&body=${body}`;
+        });
+    }
+
+    // Cegah submit default jika user menekan Enter di input
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+            e.preventDefault();
+        });
+    }
+});
