@@ -1726,3 +1726,72 @@ ul { list-style: none; }
         flex: none;
     }
 }
+/* ============================================================
+   FIX FINAL: FORM KONTAK MOBILE — PASTIKAN TOMBOL TIDAK TERPOTONG
+   ============================================================ */
+@media screen and (max-width: 768px) {
+    /* 1. Pastikan container form tidak overflow */
+    .kontak .container,
+    .kontak-grid,
+    .kontak-form {
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    .kontak-form {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+
+    /* 2. Form & form-actions jadi kolom penuh */
+    .kontak-form form {
+        width: 100% !important;
+        display: flex !important;
+        flex-direction: column !important;
+        box-sizing: border-box !important;
+    }
+
+    .kontak-form .form-actions {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    /* 3. Semua tombol di form: penuh, tidak terpotong */
+    .kontak-form .form-actions button,
+    .kontak-form .form-actions .btn,
+    .kontak-form #btnWhatsApp,
+    .kontak-form #btnEmail {
+        display: flex !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        flex: 0 0 auto !important;
+        height: 50px !important;
+        min-height: 50px !important;
+        max-height: 50px !important;
+        padding: 0 16px !important;
+        margin: 0 !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+    }
+
+    /* 4. Input juga jangan melebar keluar */
+    .kontak-form .form-group,
+    .kontak-form .form-group input,
+    .kontak-form .form-group textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+}
