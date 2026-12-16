@@ -239,6 +239,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 });
+
 // ===== FETCH GALERI BERANDA =====
 document.addEventListener("DOMContentLoaded", () => {
     const galeriSlot = document.getElementById('galeri-home-slot');
@@ -296,6 +297,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // ... (sisa kode tombol navigasi lightbox prev/next dan keyboard sama seperti sebelumnya)
     }
 });
+
 /* ============================================================
    TAMBAHAN: HANDLER TOMBOL WHATSAPP & EMAIL (FORM KONTAK)
    Blok ini ditambahkan di akhir script.js tanpa mengubah
@@ -361,7 +363,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ===== TOMBOL EMAIL =====
+    // ===== TOMBOL EMAIL (Gmail Web compose + fallback mailto) =====
     if (btnEmail) {
         btnEmail.addEventListener('click', function () {
             const data = getFormData();
@@ -374,7 +376,14 @@ document.addEventListener('DOMContentLoaded', function () {
                 `Pesan:\n${data.pesan}`
             );
 
-            window.location.href = `mailto:${EMAIL_TO}?subject=${subject}&body=${body}`;
+            // Coba buka Gmail Web compose di tab baru (konsisten di PC & HP)
+            const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_TO}&su=${subject}&body=${body}`;
+            const win = window.open(gmailUrl, '_blank', 'noopener');
+
+            // Jika popup diblokir (win null), fallback ke aplikasi email default
+            if (!win) {
+                window.location.href = `mailto:${EMAIL_TO}?subject=${subject}&body=${body}`;
+            }
         });
     }
 
