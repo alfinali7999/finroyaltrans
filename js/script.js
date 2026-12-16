@@ -23,18 +23,12 @@ const dropdownToggles = document.querySelectorAll('.dropdown-toggle');
 
 dropdownToggles.forEach(toggle => {
     toggle.addEventListener('click', function(e) {
-        // Jika layar PC/Desktop, biarkan link berjalan normal (hover CSS sudah menangani)
         if (window.innerWidth > 768) return;
-
-        // --- LOGIKA UNTUK MOBILE/HP ---
         const parentDropdown = this.parentElement;
-        
-        // Jika menu belum terbuka, cegah pindah halaman dan buka submenu
         if (!parentDropdown.classList.contains('active')) {
-            e.preventDefault(); // Mencegah browser pindah ke /katalog
+            e.preventDefault();
             parentDropdown.classList.add('active');
-        } 
-        // Jika sudah terbuka (active), biarkan klik berjalan (pindah ke /katalog)
+        }
     });
 });
 
@@ -88,21 +82,21 @@ if (filterBtns.length > 0) {
         });
     });
 
-    // Add fadeIn animation
     const style = document.createElement('style');
     style.textContent = `@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }`;
     document.head.appendChild(style);
 }
 
-// ===== CONTACT FORM → WHATSAPP =====
-const contactForm = document.getElementById('contactForm');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
+// ===== CONTACT FORM LAMA → WHATSAPP =====
+const oldContactForm = document.getElementById('contactForm');
+if (oldContactForm) {
+    oldContactForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const nama = document.getElementById('nama').value.trim();
-        const telepon = document.getElementById('telepon').value.trim();
-        const mobil = document.getElementById('mobil').value;
-        const pesan = document.getElementById('pesan').value.trim();
+        const nama = document.getElementById('nama') ? document.getElementById('nama').value.trim() : '';
+        const telepon = document.getElementById('telepon') ? document.getElementById('telepon').value.trim() : '';
+        const mobilEl = document.getElementById('mobil');
+        const mobil = mobilEl ? mobilEl.value : '-';
+        const pesan = document.getElementById('pesan') ? document.getElementById('pesan').value.trim() : '';
 
         const text = `Halo FIN ROYAL TRANS,%0A%0ASaya ingin sewa mobil:%0A%0A` +
             `*Nama:* ${nama}%0A` +
@@ -124,12 +118,9 @@ if (backToTop) {
 // ===== SMOOTH SCROLL (fallback) =====
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        // Abaikan jika ini adalah tombol dropdown
         if (this.classList.contains('dropdown-toggle')) return;
-
         const href = this.getAttribute('href');
         if (href === '#') return;
-
         const target = document.querySelector(href);
         if (target) {
             e.preventDefault();
@@ -157,7 +148,7 @@ document.querySelectorAll('.feature-card, .car-card, .artikel-card, .kontak-item
     observer.observe(el);
 });
 
-// ===== GALERI LIGHTBOX =====
+// ===== GALERI LIGHTBOX (halaman galeri) =====
 document.addEventListener("DOMContentLoaded", () => {
     const galeriItems = document.querySelectorAll('.galeri-item');
     const lightbox = document.getElementById('lightbox');
@@ -166,12 +157,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const lightboxPrev = document.getElementById('lightbox-prev');
     const lightboxNext = document.getElementById('lightbox-next');
 
-    if (!lightbox) return; // Berhenti jika elemen lightbox tidak ada di halaman ini
+    if (!lightbox) return;
 
     let currentIndex = 0;
     const images = [];
 
-    // Kumpulkan semua URL gambar
     galeriItems.forEach((item, index) => {
         const img = item.querySelector('.galeri-img');
         if (img) {
@@ -185,12 +175,10 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Fungsi Menampilkan Gambar
     function showImage(index) {
         if (lightboxImg) lightboxImg.src = images[index];
     }
 
-    // Tombol Tutup (X)
     if (lightboxClose) {
         lightboxClose.addEventListener('click', () => {
             lightbox.classList.remove('active');
@@ -198,7 +186,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Klik area luar gambar untuk menutup
     lightbox.addEventListener('click', (e) => {
         if (e.target === lightbox) {
             lightbox.classList.remove('active');
@@ -206,7 +193,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
-    // Tombol Navigasi Kanan Kiri
     if (lightboxNext) {
         lightboxNext.addEventListener('click', (e) => {
             e.stopPropagation();
@@ -223,7 +209,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // Fitur Keyboard (Kanan, Kiri, Esc)
     document.addEventListener('keydown', (e) => {
         if (lightbox.classList.contains('active')) {
             if (e.key === 'ArrowRight') {
@@ -249,14 +234,11 @@ document.addEventListener("DOMContentLoaded", () => {
             .then(res => res.text())
             .then(html => {
                 galeriSlot.innerHTML = html;
-                
-                // Aktifkan fungsi Lightbox setelah gambar dimuat
                 initLightbox();
             })
             .catch(err => console.error('Gagal load galeri:', err));
     }
     
-    // Fungsi Lightbox dipindahkan ke dalam fungsi agar bisa dipanggil ulang
     function initLightbox() {
         const galeriItems = document.querySelectorAll('.galeri-item');
         const lightbox = document.getElementById('lightbox');
@@ -293,27 +275,57 @@ document.addEventListener("DOMContentLoaded", () => {
                 document.body.style.overflow = 'auto';
             });
         }
-        
-        // ... (sisa kode tombol navigasi lightbox prev/next dan keyboard sama seperti sebelumnya)
+
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        if (lightboxNext) {
+            lightboxNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentIndex = (currentIndex + 1) % images.length;
+                showImage(currentIndex);
+            });
+        }
+
+        if (lightboxPrev) {
+            lightboxPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                showImage(currentIndex);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('active')) {
+                if (e.key === 'ArrowRight') {
+                    currentIndex = (currentIndex + 1) % images.length;
+                    showImage(currentIndex);
+                } else if (e.key === 'ArrowLeft') {
+                    currentIndex = (currentIndex - 1 + images.length) % images.length;
+                    showImage(currentIndex);
+                } else if (e.key === 'Escape') {
+                    lightbox.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            }
+        });
     }
 });
 
-/* ============================================================
-   TAMBAHAN: HANDLER TOMBOL WHATSAPP & EMAIL (FORM KONTAK)
-   Blok ini ditambahkan di akhir script.js tanpa mengubah
-   kode lama yang sudah berjalan.
-   ============================================================ */
+// ===== HANDLER TOMBOL WHATSAPP & EMAIL (FORM KONTAK BARU) =====
 document.addEventListener('DOMContentLoaded', function () {
     const btnWhatsApp = document.getElementById('btnWhatsApp');
     const btnEmail    = document.getElementById('btnEmail');
 
-    // Jika tombol tidak ada di halaman ini, berhenti (halaman lain)
     if (!btnWhatsApp && !btnEmail) return;
 
     const WA_NUMBER = '6285835916366';
     const EMAIL_TO  = 'alfinali1997@gmail.com';
 
-    // Validasi form (mengembalikan objek data atau null)
     function getFormData() {
         const namaEl    = document.getElementById('nama');
         const teleponEl = document.getElementById('telepon');
@@ -346,7 +358,6 @@ document.addEventListener('DOMContentLoaded', function () {
         return { nama, telepon, pesan };
     }
 
-    // ===== TOMBOL WHATSAPP =====
     if (btnWhatsApp) {
         btnWhatsApp.addEventListener('click', function () {
             const data = getFormData();
@@ -363,7 +374,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // ===== TOMBOL EMAIL (Gmail Web compose + fallback mailto) =====
     if (btnEmail) {
         btnEmail.addEventListener('click', function () {
             const data = getFormData();
@@ -376,18 +386,15 @@ document.addEventListener('DOMContentLoaded', function () {
                 `Pesan:\n${data.pesan}`
             );
 
-            // Coba buka Gmail Web compose di tab baru (konsisten di PC & HP)
             const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL_TO}&su=${subject}&body=${body}`;
             const win = window.open(gmailUrl, '_blank', 'noopener');
 
-            // Jika popup diblokir (win null), fallback ke aplikasi email default
             if (!win) {
                 window.location.href = `mailto:${EMAIL_TO}?subject=${subject}&body=${body}`;
             }
         });
     }
 
-    // Cegah submit default jika user menekan Enter di input
     const contactForm = document.getElementById('contactForm');
     if (contactForm) {
         contactForm.addEventListener('submit', function (e) {
@@ -395,72 +402,3 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
-/* ============================================================
-   FIX MOBILE: TOMBOL FORM KONTAK JADI TUMPUK VERTIKAL
-   ============================================================ */
-@media (max-width: 600px) {
-    .kontak-form .form-actions {
-        flex-direction: column !important;
-        gap: 10px !important;
-    }
-
-    .kontak-form .form-actions button,
-    .kontak-form .form-actions .btn {
-        width: 100% !important;
-        flex: none !important;
-        height: 48px !important;
-        min-height: 48px !important;
-        max-height: 48px !important;
-    }
-}
-/* ============================================================
-   FIX FINAL HAMBURGER — BERDIRI SENDIRI
-   Tempel di paling akhir script.js
-   ============================================================ */
-(function () {
-    function bindHamburger() {
-        try {
-            var hb = document.getElementById('hamburger');
-            var nm = document.getElementById('navMenu');
-            if (!hb || !nm) return;
-
-            // Hindari binding dobel
-            if (hb.getAttribute('data-fix-final') === '1') return;
-            hb.setAttribute('data-fix-final', '1');
-
-            // Handler utama
-            hb.addEventListener('click', function (e) {
-                e.preventDefault();
-                e.stopPropagation();
-                hb.classList.toggle('active');
-                nm.classList.toggle('open');
-            }, false);
-
-            // Pastikan klik pada span ikut memicu tombol
-            var spans = hb.querySelectorAll('span');
-            for (var i = 0; i < spans.length; i++) {
-                spans[i].addEventListener('click', function (e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    hb.click();
-                }, false);
-            }
-
-            // Debug (bisa dihapus setelah berhasil)
-            console.log('[FIX] Hamburger berhasil di-bind.');
-        } catch (err) {
-            console.error('[FIX] Gagal bind hamburger:', err);
-        }
-    }
-
-    // Jalankan saat DOM siap
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bindHamburger);
-    } else {
-        bindHamburger();
-    }
-
-    // Cadangan: jalankan lagi setelah 300ms & 1000ms
-    setTimeout(bindHamburger, 300);
-    setTimeout(bindHamburger, 1000);
-})();
