@@ -1600,3 +1600,129 @@ ul { list-style: none; }
         display: flex !important;
     }
 }
+/* ============================================================
+   FIX: TOMBOL FORM KONTAK (WHATSAPP & EMAIL)
+   Override agar tombol tidak memanjang vertikal.
+   ============================================================ */
+
+.kontak-form {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: auto;            /* jangan paksa tinggi penuh */
+}
+
+.kontak-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    height: auto;
+}
+
+.kontak-form .form-group {
+    margin-bottom: 0;
+    height: auto;
+}
+
+.kontak-form .form-group input,
+.kontak-form .form-group textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    background: #fff;
+    color: #0f172a;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-sizing: border-box;
+}
+
+.kontak-form .form-group input:focus,
+.kontak-form .form-group textarea:focus {
+    border-color: #d1a02e;
+    box-shadow: 0 0 0 3px rgba(209, 160, 46, 0.15);
+}
+
+.kontak-form .form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+/* Kontainer tombol: sejajar horizontal, tinggi normal */
+.kontak-form .form-actions {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    margin-top: 4px;
+    height: auto;
+    align-items: stretch;
+}
+
+/* Reset semua tombol di form agar tidak melebar vertikal */
+.kontak-form .form-actions button,
+.kontak-form .form-actions .btn {
+    flex: 1 1 0;
+    height: 50px;            /* tinggi tetap, bukan 100% */
+    min-height: 50px;
+    max-height: 50px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;    /* pill */
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+/* Tombol WhatsApp */
+.kontak-form .btn-wa {
+    background: #25D366;
+    border: 2px solid #25D366;
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(37, 211, 102, 0.25);
+}
+
+.kontak-form .btn-wa:hover {
+    background: #1ebe5b;
+    border-color: #1ebe5b;
+    transform: translateY(-2px);
+}
+
+/* Tombol Email */
+.kontak-form .btn-email {
+    background: #fff;
+    border: 2px solid #0a2540;
+    color: #0a2540;
+}
+
+.kontak-form .btn-email:hover {
+    background: #0a2540;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* Ikon di dalam tombol */
+.kontak-form .form-actions button i {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+/* Responsif: di layar kecil, tombol boleh turun baris */
+@media (max-width: 480px) {
+    .kontak-form .form-actions {
+        flex-direction: column;
+    }
+    .kontak-form .form-actions button,
+    .kontak-form .form-actions .btn {
+        width: 100%;
+        flex: none;
+    }
+}
