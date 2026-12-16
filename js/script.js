@@ -413,3 +413,54 @@ document.addEventListener('DOMContentLoaded', function () {
         max-height: 48px !important;
     }
 }
+/* ============================================================
+   FIX FINAL HAMBURGER — BERDIRI SENDIRI
+   Tempel di paling akhir script.js
+   ============================================================ */
+(function () {
+    function bindHamburger() {
+        try {
+            var hb = document.getElementById('hamburger');
+            var nm = document.getElementById('navMenu');
+            if (!hb || !nm) return;
+
+            // Hindari binding dobel
+            if (hb.getAttribute('data-fix-final') === '1') return;
+            hb.setAttribute('data-fix-final', '1');
+
+            // Handler utama
+            hb.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                hb.classList.toggle('active');
+                nm.classList.toggle('open');
+            }, false);
+
+            // Pastikan klik pada span ikut memicu tombol
+            var spans = hb.querySelectorAll('span');
+            for (var i = 0; i < spans.length; i++) {
+                spans[i].addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    hb.click();
+                }, false);
+            }
+
+            // Debug (bisa dihapus setelah berhasil)
+            console.log('[FIX] Hamburger berhasil di-bind.');
+        } catch (err) {
+            console.error('[FIX] Gagal bind hamburger:', err);
+        }
+    }
+
+    // Jalankan saat DOM siap
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindHamburger);
+    } else {
+        bindHamburger();
+    }
+
+    // Cadangan: jalankan lagi setelah 300ms & 1000ms
+    setTimeout(bindHamburger, 300);
+    setTimeout(bindHamburger, 1000);
+})();
