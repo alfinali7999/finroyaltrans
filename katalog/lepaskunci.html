@@ -89,18 +89,103 @@
         <i class="fab fa-whatsapp"></i> Booking
       </a>
 
-      <button class="hamburger" id="hamburger" aria-label="Menu"
-              onclick="(function(btn){
-                  var n = document.getElementById('navMenu');
-                  if (!n) return;
-                  var isOpen = n.classList.toggle('open');
-                  btn.classList.toggle('active');
-                  if (!isOpen) {
-                      n.querySelectorAll('.dropdown-menu.show').forEach(function(m){ m.classList.remove('show'); });
-                  }
-              }).call(this, this)">
-        <span></span><span></span><span></span>
-      </button>
+<button class="hamburger" id="hamburger" aria-label="Menu"
+        style="position:relative; z-index:2147483647; pointer-events:auto; cursor:pointer; width:48px; height:48px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:transparent; border:none; padding:0; -webkit-tap-highlight-color:transparent; touch-action:manipulation;"
+        onclick="(function(btn){
+            event.preventDefault();
+            event.stopPropagation();
+
+            // Hapus menu lama jika sudah terbuka
+            var existing = document.getElementById('mobileMenuInject');
+            if (existing) {
+                existing.parentNode.removeChild(existing);
+                btn.classList.remove('active');
+                return;
+            }
+
+            // Bangun menu baru langsung lewat DOM
+            var menu = document.createElement('div');
+            menu.id = 'mobileMenuInject';
+            menu.setAttribute('role','navigation');
+            menu.style.cssText = 'position:fixed; top:70px; left:0; right:0; background:#fff; z-index:2147483646; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:8px 20px 20px; max-height:calc(100vh - 70px); overflow-y:auto; box-sizing:border-box; font-family:Poppins,sans-serif;';
+
+            var items = [
+                {label:'Home', href:'/', sub:null},
+                {label:'Katalog Mobil', href:'/katalog', sub:[
+                    {label:'Lepas Kunci', href:'/katalog/lepaskunci'},
+                    {label:'Dengan Driver', href:'/katalog/dengandriver'},
+                    {label:'Antar Jemput', href:'/katalog/antarjemput'},
+                    {label:'Tour Wisata', href:'/katalog/tourwisata'},
+                    {label:'Travel Antarkota', href:'/katalog/travel'}
+                ]},
+                {label:'Galeri', href:'/galeri', sub:null},
+                {label:'Perusahaan', href:'/#tentang', sub:[
+                    {label:'Company Profile', href:'/company-profile'},
+                    {label:'Partnership', href:'/partnership'},
+                    {label:'Tentang Kami', href:'/#tentang'},
+                    {label:'Hubungi Kami', href:'/#kontak'}
+                ]}
+            ];
+
+            var ul = document.createElement('ul');
+            ul.style.cssText = 'list-style:none; margin:0; padding:0; display:flex; flex-direction:column;';
+
+            items.forEach(function(item){
+                var li = document.createElement('li');
+                li.style.cssText = 'display:block; width:100%; border-bottom:1px solid #eef2f7;';
+
+                var a = document.createElement('a');
+                a.href = item.href;
+                a.textContent = item.label;
+                a.style.cssText = 'display:flex; align-items:center; justify-content:space-between; width:100%; padding:14px 4px; color:#0f172a; font-weight:600; font-size:0.98rem; text-decoration:none; box-sizing:border-box;';
+
+                if (item.sub) {
+                    var arrow = document.createElement('span');
+                    arrow.textContent = '\u25BE'; // panah bawah
+                    arrow.style.cssText = 'font-size:1rem; color:#0f172a; transition:transform .2s ease;';
+                    a.appendChild(arrow);
+
+                    var subUl = document.createElement('ul');
+                    subUl.style.cssText = 'display:none; list-style:none; margin:0; padding:4px 0 8px 14px; background:#f8fafc; border-radius:6px;';
+
+                    item.sub.forEach(function(s){
+                        var subLi = document.createElement('li');
+                        subLi.style.cssText = 'border-bottom:1px solid #eef2f7;';
+                        var subA = document.createElement('a');
+                        subA.href = s.href;
+                        subA.textContent = s.label;
+                        subA.style.cssText = 'display:block; padding:12px 8px; font-weight:500; font-size:0.94rem; color:#1e293b; text-decoration:none;';
+                        subLi.appendChild(subA);
+                        subUl.appendChild(subLi);
+                    });
+
+                    // Klik item dengan submenu: buka/tutup submenu, jangan pindah halaman saat pertama klik
+                    a.addEventListener('click', function(ev){
+                        var isOpen = subUl.style.display === 'block';
+                        if (!isOpen) {
+                            ev.preventDefault();
+                            ev.stopPropagation();
+                            subUl.style.display = 'block';
+                            arrow.style.transform = 'rotate(180deg)';
+                        }
+                    });
+
+                    li.appendChild(a);
+                    li.appendChild(subUl);
+                } else {
+                    li.appendChild(a);
+                }
+                ul.appendChild(li);
+            });
+
+            menu.appendChild(ul);
+            document.body.appendChild(menu);
+            btn.classList.add('active');
+        }).call(this, this)">
+    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
+    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
+    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
+</button>
     </div>
   </header>
 
