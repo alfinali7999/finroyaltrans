@@ -12,10 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
-  <!-- GARIS MIRING DI DEPAN CSS -->
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="katalog-page">
 
   <!-- ===== HEADER / NAVBAR ===== -->
   <header class="header" id="header">
@@ -27,10 +26,23 @@
       <nav class="nav-menu" id="navMenu">
         <ul>
           <li><a href="/" class="nav-link">Home</a></li>
-          
+
           <!-- Dropdown Katalog -->
           <li class="dropdown">
-            <a href="/katalog" class="nav-link dropdown-toggle active">
+            <a href="/katalog" class="nav-link dropdown-toggle active"
+               onclick="(function(a){
+                   if (window.innerWidth > 768) return;
+                   var li = a.closest('li.dropdown');
+                   var sub = li ? li.querySelector('.dropdown-menu') : null;
+                   if (!sub) return;
+                   var isOpen = sub.classList.contains('show');
+                   if (!isOpen) {
+                       event.preventDefault();
+                       event.stopPropagation();
+                       document.querySelectorAll('#navMenu .dropdown-menu.show').forEach(function(m){ if(m!==sub) m.classList.remove('show'); });
+                       sub.classList.add('show');
+                   }
+               }).call(this, this)">
               Katalog Mobil <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i>
             </a>
             <ul class="dropdown-menu">
@@ -46,7 +58,20 @@
 
           <!-- Dropdown Profil / Perusahaan -->
           <li class="dropdown">
-            <a href="/#tentang" class="nav-link dropdown-toggle">
+            <a href="/#tentang" class="nav-link dropdown-toggle"
+               onclick="(function(a){
+                   if (window.innerWidth > 768) return;
+                   var li = a.closest('li.dropdown');
+                   var sub = li ? li.querySelector('.dropdown-menu') : null;
+                   if (!sub) return;
+                   var isOpen = sub.classList.contains('show');
+                   if (!isOpen) {
+                       event.preventDefault();
+                       event.stopPropagation();
+                       document.querySelectorAll('#navMenu .dropdown-menu.show').forEach(function(m){ if(m!==sub) m.classList.remove('show'); });
+                       sub.classList.add('show');
+                   }
+               }).call(this, this)">
               Perusahaan <i class="fas fa-chevron-down" style="font-size: 0.8em; margin-left: 4px;"></i>
             </a>
             <ul class="dropdown-menu">
@@ -63,18 +88,19 @@
          class="btn btn-primary btn-nav" target="_blank" rel="noopener">
         <i class="fab fa-whatsapp"></i> Booking
       </a>
-<button class="hamburger" id="hamburger" aria-label="Menu"
-        onclick="(function(btn){
-            var n = document.getElementById('navMenu');
-            if (!n) return;
-            var isOpen = n.classList.toggle('open');
-            btn.classList.toggle('active');
-            if (!isOpen) {
-                n.querySelectorAll('.dropdown-menu.show').forEach(function(m){ m.classList.remove('show'); });
-            }
-        }).call(this, this)">
-    <span></span><span></span><span></span>
-</button>
+
+      <button class="hamburger" id="hamburger" aria-label="Menu"
+              onclick="(function(btn){
+                  var n = document.getElementById('navMenu');
+                  if (!n) return;
+                  var isOpen = n.classList.toggle('open');
+                  btn.classList.toggle('active');
+                  if (!isOpen) {
+                      n.querySelectorAll('.dropdown-menu.show').forEach(function(m){ m.classList.remove('show'); });
+                  }
+              }).call(this, this)">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
@@ -161,7 +187,7 @@
       <i class="fas fa-arrow-up"></i>
   </button>
 
-  <!-- ===== SCRIPT (PASTIKAN PAKAI GARIS MIRING) ===== -->
+  <!-- ===== SCRIPT ===== -->
   <script src="/js/script.js"></script>
   <script src="/js/katalog-footer.js"></script>
 
