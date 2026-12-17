@@ -2119,7 +2119,7 @@ ul { list-style: none; }
     }
 }
 /* ============================================================
-   FIX PAKSA: HEADER RELATIVE + NAV MENU MOBILE
+   FIX FINAL: NAV MENU MOBILE RAPI (DISPLAY BLOCK)
    ============================================================ */
 @media screen and (max-width: 768px) {
 
@@ -2135,12 +2135,104 @@ ul { list-style: none; }
         justify-content: space-between !important;
     }
 
-    /* Sembunyikan nav-menu secara default di mobile */
+    /* Sembunyikan menu secara default */
     #navMenu.nav-menu {
         display: none;
     }
 
-    /* Tombol hamburger selalu di atas */
+    /* Saat terbuka: block, bukan flex, agar <ul> tidak melonggar */
+    #navMenu.nav-menu[style*="display: flex"],
+    #navMenu.nav-menu[style*="display: block"],
+    #navMenu.nav-menu.open {
+        display: block !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        background: #fff !important;
+        padding: 16px 20px 20px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+        z-index: 999998 !important;
+        max-height: calc(100vh - 70px) !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    #navMenu.nav-menu[style*="display: flex"] ul,
+    #navMenu.nav-menu[style*="display: block"] ul,
+    #navMenu.nav-menu.open ul {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+
+    #navMenu.nav-menu[style*="display: flex"] ul li,
+    #navMenu.nav-menu[style*="display: block"] ul li,
+    #navMenu.nav-menu.open ul li {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-bottom: 1px solid #eef2f7 !important;
+    }
+
+    #navMenu.nav-menu[style*="display: flex"] ul li:last-child,
+    #navMenu.nav-menu[style*="display: block"] ul li:last-child,
+    #navMenu.nav-menu.open ul li:last-child {
+        border-bottom: none !important;
+    }
+
+    #navMenu.nav-menu[style*="display: flex"] ul li a,
+    #navMenu.nav-menu[style*="display: block"] ul li a,
+    #navMenu.nav-menu.open ul li a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        padding: 14px 4px !important;
+        color: #0f172a !important;
+        font-weight: 600 !important;
+        font-size: 0.98rem !important;
+        text-decoration: none !important;
+        line-height: 1.4 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Submenu dropdown tampil rapi saat aktif */
+    #navMenu.nav-menu[style*="display: flex"] ul li .dropdown-menu,
+    #navMenu.nav-menu[style*="display: block"] ul li .dropdown-menu {
+        position: static !important;
+        display: none;
+        background: #f8fafc !important;
+        box-shadow: none !important;
+        padding: 0 0 0 12px !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    #navMenu.nav-menu[style*="display: flex"] ul li.active .dropdown-menu,
+    #navMenu.nav-menu[style*="display: block"] ul li.active .dropdown-menu {
+        display: block !important;
+    }
+
+    #navMenu.nav-menu[style*="display: flex"] ul li .dropdown-menu li,
+    #navMenu.nav-menu[style*="display: block"] ul li .dropdown-menu li {
+        border-bottom: none !important;
+    }
+
+    #navMenu.nav-menu[style*="display: flex"] ul li .dropdown-menu a,
+    #navMenu.nav-menu[style*="display: block"] ul li .dropdown-menu a {
+        padding: 10px 4px !important;
+        font-weight: 500 !important;
+        font-size: 0.92rem !important;
+        color: #334155 !important;
+    }
+
+    /* Tombol hamburger */
     #hamburger.hamburger {
         position: relative !important;
         z-index: 1000001 !important;
@@ -2171,27 +2263,11 @@ ul { list-style: none; }
         pointer-events: none !important;
     }
 
-    /* Jika menu dipaksa buka via inline style (display: flex),
-       pastikan tata letak tetap rapi */
-    #navMenu.nav-menu[style*="display: flex"] {
-        flex-direction: column !important;
-    }
-
-    #navMenu.nav-menu[style*="display: flex"] ul {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 8px !important;
+    /* Tombol Booking di dalam menu (jika ada) */
+    #navMenu .btn-nav {
+        display: inline-flex !important;
         width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        list-style: none !important;
-    }
-
-    #navMenu.nav-menu[style*="display: flex"] ul li a {
-        display: block !important;
-        padding: 10px 12px !important;
-        color: #0f172a !important;
-        text-decoration: none !important;
-        font-weight: 600 !important;
+        justify-content: center !important;
+        margin-top: 14px !important;
     }
 }
