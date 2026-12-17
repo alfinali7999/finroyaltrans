@@ -63,10 +63,18 @@
          class="btn btn-primary btn-nav" target="_blank" rel="noopener">
         <i class="fab fa-whatsapp"></i> Booking
       </a>
-
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+<button class="hamburger" id="hamburger" aria-label="Menu"
+        onclick="(function(btn){
+            var n = document.getElementById('navMenu');
+            if (!n) return;
+            var isOpen = n.classList.toggle('open');
+            btn.classList.toggle('active');
+            if (!isOpen) {
+                n.querySelectorAll('.dropdown-menu.show').forEach(function(m){ m.classList.remove('show'); });
+            }
+        }).call(this, this)">
+    <span></span><span></span><span></span>
+</button>
     </div>
   </header>
 
