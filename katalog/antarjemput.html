@@ -66,10 +66,18 @@
 
 <button class="hamburger" id="hamburger" aria-label="Menu"
         style="position:relative; z-index:9999999; pointer-events:auto; cursor:pointer; width:48px; height:48px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:transparent; border:none; padding:0;"
-        onclick="(function(){var n=document.getElementById('navMenu');if(!n)return;n.style.display=(n.style.display==='block')?'none':'block';this.classList.toggle('active');}).call(this)">
-    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
-    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
-    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
+        onclick="(function(){
+            var n=document.getElementById('navMenu'); if(!n) return;
+            var open = n.classList.toggle('open');
+            n.style.display = open ? 'block' : 'none';
+            if(!open){
+                n.querySelectorAll('.dropdown.active').forEach(function(d){d.classList.remove('active');});
+            }
+            this.classList.toggle('active');
+        }).call(this)">
+    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
+    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
+    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
 </button>
     </div>
   </header>
