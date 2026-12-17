@@ -2034,3 +2034,66 @@ ul { list-style: none; }
         z-index: 999998 !important;
     }
 }
+/* ============================================================
+   FIX HAMBURGER MOBILE — SEMUA HALAMAN
+   ============================================================ */
+@media screen and (max-width: 768px) {
+
+    header.header {
+        position: relative !important;
+        z-index: 999999 !important;
+    }
+
+    .header .nav-container {
+        position: relative !important;
+        z-index: 1000000 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+    }
+
+    button#hamburger.hamburger {
+        position: relative !important;
+        z-index: 1000001 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex-direction: column !important;
+        gap: 5px !important;
+        width: 48px !important;
+        height: 48px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        touch-action: manipulation !important;
+    }
+
+    button#hamburger.hamburger span {
+        display: block !important;
+        width: 26px !important;
+        height: 3px !important;
+        background: #0a2540 !important;
+        border-radius: 3px !important;
+        pointer-events: none !important;
+    }
+
+    #navMenu.nav-menu:not(.open) {
+        pointer-events: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
+    }
+
+    #navMenu.nav-menu.open {
+        pointer-events: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        z-index: 999998 !important;
+    }
+
+    .float-wa { z-index: 9000 !important; }
+}
