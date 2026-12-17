@@ -2,8 +2,32 @@
   const slot = document.getElementById('katalog-footer-slot');
   if (!slot) return;
 
+  // ============================================================
+  // TAMBAHAN: Pilih partial berdasarkan URL halaman
+  // - /katalog/lepaskunci   -> katalog-lepaskunci.html
+  // - /katalog/dengandriver -> katalog-dengandriver.html
+  // - /katalog/antarjemput  -> katalog-antarjemput.html
+  // - /katalog/tourwisata   -> katalog-tourwisata.html
+  // - /katalog/travel       -> katalog-travel.html
+  // - selain itu (beranda)  -> katalog-footer.html (default)
+  // ============================================================
+  const path = window.location.pathname;
+  let partial = '/partials/katalog-footer.html';
+
+  if (path.includes('/katalog/lepaskunci')) {
+    partial = '/partials/katalog-lepaskunci.html';
+  } else if (path.includes('/katalog/dengandriver')) {
+    partial = '/partials/katalog-dengandriver.html';
+  } else if (path.includes('/katalog/antarjemput')) {
+    partial = '/partials/katalog-antarjemput.html';
+  } else if (path.includes('/katalog/tourwisata')) {
+    partial = '/partials/katalog-tourwisata.html';
+  } else if (path.includes('/katalog/travel')) {
+    partial = '/partials/katalog-travel.html';
+  }
+
   // Ambil data katalog
-  fetch('/partials/katalog-footer.html')
+  fetch(partial)
     .then((res) => {
       if (!res.ok) throw new Error('Gagal load katalog: ' + res.status);
       return res.text();
@@ -23,17 +47,14 @@
             allCards[i].classList.add('hidden-on-home'); 
           }
         }
-        // Di beranda, sembunyikan tombol Lihat Selengkapnya (karena kita sudah punya menu kategori di atas)
         const ctaBottom = slot.querySelector('.katalog-cta-bottom');
         if (ctaBottom) ctaBottom.style.display = 'none'; 
       } 
 
       // 2. Logika Halaman Katalog (/katalog/lepaskunci, dll)
       if (!isHomePage) {
-        // Sembunyikan menu kategori di halaman kategori (agar tidak double)
         if (navMenu) navMenu.style.display = 'none';
 
-        // Sembunyikan tombol "Lihat Selengkapnya"
         const ctaBottom = slot.querySelector('.katalog-cta-bottom');
         if (ctaBottom) ctaBottom.style.display = 'none'; 
       }
