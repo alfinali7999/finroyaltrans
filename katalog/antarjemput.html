@@ -65,11 +65,16 @@
       </a>
 
 <button class="hamburger" id="hamburger" aria-label="Menu"
-        style="position:relative; z-index:9999999; pointer-events:auto; cursor:pointer; width:48px; height:48px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:transparent; border:none; padding:0;"
-        onclick="(function(){var n=document.getElementById('navMenu');if(!n)return;n.style.display=(n.style.display==='block')?'none':'block';this.classList.toggle('active');}).call(this)">
-    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
-    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
-    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
+        onclick="(function(btn){
+            var n = document.getElementById('navMenu');
+            if (!n) return;
+            var isOpen = n.classList.toggle('open');
+            btn.classList.toggle('active');
+            if (!isOpen) {
+                n.querySelectorAll('.dropdown-menu.show').forEach(function(m){ m.classList.remove('show'); });
+            }
+        }).call(this, this)">
+    <span></span><span></span><span></span>
 </button>
     </div>
   </header>
