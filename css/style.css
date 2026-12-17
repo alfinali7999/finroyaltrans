@@ -1954,3 +1954,157 @@ ul { list-style: none; }
         font-size: 1.4rem;
     }
 }
+/* ============================================================
+   KHUSUS HALAMAN KATALOG LEPAS KUNCI — MENU MOBILE
+   ============================================================ */
+@media screen and (max-width: 768px) {
+
+    body.katalog-page header.header {
+        position: relative !important;
+        z-index: 999999 !important;
+    }
+
+    body.katalog-page .header .nav-container {
+        position: relative !important;
+        z-index: 1000000 !important;
+    }
+
+    body.katalog-page #hamburger.hamburger {
+        position: relative !important;
+        z-index: 1000001 !important;
+        display: inline-flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 5px !important;
+        width: 48px !important;
+        height: 48px !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        cursor: pointer !important;
+        pointer-events: auto !important;
+        visibility: visible !important;
+        opacity: 1 !important;
+        touch-action: manipulation !important;
+    }
+
+    body.katalog-page #hamburger.hamburger span {
+        display: block !important;
+        width: 26px !important;
+        height: 3px !important;
+        background: #0a2540 !important;
+        border-radius: 3px !important;
+        transition: transform .25s ease, opacity .2s ease !important;
+        pointer-events: none !important;
+    }
+
+    body.katalog-page #hamburger.hamburger.active span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg) !important;
+    }
+    body.katalog-page #hamburger.hamburger.active span:nth-child(2) {
+        opacity: 0 !important;
+    }
+    body.katalog-page #hamburger.hamburger.active span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg) !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu {
+        display: none;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open {
+        display: block !important;
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        background: #fff !important;
+        padding: 8px 20px 20px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12) !important;
+        z-index: 9999998 !important;
+        max-height: calc(100vh - 70px) !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open > ul {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open > ul > li {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-bottom: 1px solid #eef2f7 !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open > ul > li:last-child {
+        border-bottom: none !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open > ul > li > a {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        padding: 14px 4px !important;
+        color: #0f172a !important;
+        font-weight: 600 !important;
+        font-size: 0.98rem !important;
+        text-decoration: none !important;
+        line-height: 1.4 !important;
+        box-sizing: border-box !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open .dropdown-menu {
+        display: none !important;
+        position: static !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+        background: #f8fafc !important;
+        box-shadow: none !important;
+        border-radius: 6px !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open .dropdown-menu.show {
+        display: block !important;
+        padding: 4px 0 8px 14px !important;
+        margin: 4px 0 8px !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open .dropdown-menu.show li {
+        border-bottom: 1px solid #eef2f7 !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open .dropdown-menu.show li:last-child {
+        border-bottom: none !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open .dropdown-menu.show a {
+        display: block !important;
+        padding: 12px 8px !important;
+        font-weight: 500 !important;
+        font-size: 0.94rem !important;
+        color: #1e293b !important;
+        text-decoration: none !important;
+        line-height: 1.4 !important;
+    }
+
+    body.katalog-page #navMenu.nav-menu.open li.dropdown > a .fa-chevron-down {
+        transition: transform .2s ease;
+    }
+    body.katalog-page #navMenu.nav-menu.open li.dropdown:has(.dropdown-menu.show) > a .fa-chevron-down {
+        transform: rotate(180deg);
+    }
+}
