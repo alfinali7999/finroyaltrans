@@ -64,9 +64,31 @@
         <i class="fab fa-whatsapp"></i> Booking
       </a>
 
-      <button class="hamburger" id="hamburger" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
+<button class="hamburger" id="hamburger" aria-label="Menu"
+        style="position:relative; z-index:9999999; pointer-events:auto; cursor:pointer; width:48px; height:48px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:transparent; border:none; padding:0;"
+        onclick="(function(){
+            var n = document.getElementById('navMenu');
+            if (!n) return;
+            if (n.style.display === 'flex' || n.style.display === 'block') {
+                n.style.display = 'none';
+            } else {
+                n.style.display = 'flex';
+                n.style.flexDirection = 'column';
+                n.style.position = 'absolute';
+                n.style.top = '100%';
+                n.style.left = '0';
+                n.style.right = '0';
+                n.style.background = '#fff';
+                n.style.padding = '16px';
+                n.style.zIndex = '9999998';
+                n.style.boxShadow = '0 8px 24px rgba(0,0,0,0.15)';
+            }
+            this.classList.toggle('active');
+        }).call(this)">
+    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
+    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
+    <span style="display:block; width:26px; height:3px; background:#0a2540; border-radius:3px; pointer-events:none;"></span>
+</button>
     </div>
   </header>
 
