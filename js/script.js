@@ -402,3 +402,33 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+/* ============================================================
+   FIX DROPDOWN MOBILE — KLIK TEKS ITEM MEMBUKA SUBMENU
+   ============================================================ */
+document.addEventListener('DOMContentLoaded', function () {
+    var toggles = document.querySelectorAll('#navMenu .dropdown-toggle');
+
+    toggles.forEach(function (toggle) {
+        toggle.addEventListener('click', function (e) {
+            // Hanya di mobile
+            if (window.innerWidth > 768) return;
+
+            var li = toggle.closest('li.dropdown');
+            if (!li) return;
+
+            // Jika submenu belum aktif → cegah navigasi & buka
+            if (!li.classList.contains('active')) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                // Tutup dropdown lain
+                document.querySelectorAll('#navMenu li.dropdown.active').forEach(function (other) {
+                    if (other !== li) other.classList.remove('active');
+                });
+
+                li.classList.add('active');
+            }
+            // Jika sudah aktif → biarkan klik berjalan (pindah halaman)
+        });
+    });
+});
