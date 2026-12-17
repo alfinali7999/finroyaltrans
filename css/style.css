@@ -2097,3 +2097,24 @@ ul { list-style: none; }
 
     .float-wa { z-index: 9000 !important; }
 }
+/* ============================================================
+   FIX PAKSA: NAV MENU MOBILE BUKA/TUTUP
+   ============================================================ */
+@media screen and (max-width: 768px) {
+    #navMenu.nav-menu {
+        transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease;
+    }
+    #navMenu.nav-menu:not(.open) {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+        transform: translateY(-10px);
+    }
+    #navMenu.nav-menu.open {
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: translateY(0);
+        z-index: 9999998 !important;
+    }
+}
