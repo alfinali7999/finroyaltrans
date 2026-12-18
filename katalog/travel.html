@@ -3,20 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Katalog Mobil Lepas Kunci Medan | FIN ROYAL TRANS</title>
-  <meta name="description" content="Katalog armada rental mobil lepas kunci FIN ROYAL TRANS Medan & Kualanamu. Harga murah, unit terawat.">
-  <link rel="canonical" href="https://finroyaltrans.vercel.app/katalog/lepaskunci">
+  <title>Travel Antarkota Sumatera Utara | FIN ROYAL TRANS</title>
+  <meta name="description" content="Travel antarkota dari Kualanamu ke seluruh kota di Sumatera Utara. Harga all-in: mobil + supir + BBM + tol + parkir. Pilih rute dan booking via WhatsApp.">
+  <link rel="canonical" href="https://finroyaltrans.vercel.app/katalog/travel">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body class="katalog-page">
 
-  <!-- ===== HEADER / NAVBAR ===== -->
+  <!-- HEADER -->
   <header class="header" id="header">
     <div class="container nav-container">
       <a href="/" class="logo">
@@ -26,8 +25,6 @@
       <nav class="nav-menu" id="navMenu">
         <ul>
           <li><a href="/" class="nav-link">Home</a></li>
-
-          <!-- Dropdown Katalog -->
           <li class="dropdown">
             <a href="/katalog" class="nav-link dropdown-toggle active"
                onclick="(function(a){
@@ -53,10 +50,7 @@
               <li><a href="/katalog/travel">Travel Antarkota</a></li>
             </ul>
           </li>
-
           <li><a href="/galeri" class="nav-link">Galeri</a></li>
-
-          <!-- Dropdown Perusahaan -->
           <li class="dropdown">
             <a href="/#tentang" class="nav-link dropdown-toggle"
                onclick="(function(a){
@@ -84,125 +78,122 @@
         </ul>
       </nav>
 
-      <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20sewa%20mobil"
+      <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antarkota"
          class="btn btn-primary btn-nav" target="_blank" rel="noopener">
         <i class="fab fa-whatsapp"></i> Booking
       </a>
 
-<button class="hamburger" id="hamburger" aria-label="Menu"
-        style="position:relative; z-index:2147483647; pointer-events:auto; cursor:pointer; width:48px; height:48px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:transparent; border:none; padding:0; -webkit-tap-highlight-color:transparent; touch-action:manipulation;"
-        onclick="(function(btn){
-            event.preventDefault();
-            event.stopPropagation();
+      <button class="hamburger" id="hamburger" aria-label="Menu"
+              style="position:relative; z-index:2147483647; pointer-events:auto; cursor:pointer; width:48px; height:48px; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; background:transparent; border:none; padding:0; -webkit-tap-highlight-color:transparent; touch-action:manipulation;"
+              onclick="(function(btn){
+                  event.preventDefault();
+                  event.stopPropagation();
 
-            // Hapus menu lama jika sudah terbuka
-            var existing = document.getElementById('mobileMenuInject');
-            if (existing) {
-                existing.parentNode.removeChild(existing);
-                btn.classList.remove('active');
-                return;
-            }
+                  var existing = document.getElementById('mobileMenuInject');
+                  if (existing) {
+                      existing.parentNode.removeChild(existing);
+                      btn.classList.remove('active');
+                      return;
+                  }
 
-            // Bangun menu baru langsung lewat DOM
-            var menu = document.createElement('div');
-            menu.id = 'mobileMenuInject';
-            menu.setAttribute('role','navigation');
-            menu.style.cssText = 'position:fixed; top:70px; left:0; right:0; background:#fff; z-index:2147483646; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:8px 20px 20px; max-height:calc(100vh - 70px); overflow-y:auto; box-sizing:border-box; font-family:Poppins,sans-serif;';
+                  var menu = document.createElement('div');
+                  menu.id = 'mobileMenuInject';
+                  menu.setAttribute('role','navigation');
+                  menu.style.cssText = 'position:fixed; top:70px; left:0; right:0; background:#fff; z-index:2147483646; box-shadow:0 10px 30px rgba(0,0,0,.15); padding:8px 20px 20px; max-height:calc(100vh - 70px); overflow-y:auto; box-sizing:border-box; font-family:Poppins,sans-serif;';
 
-            var items = [
-                {label:'Home', href:'/', sub:null},
-                {label:'Katalog Mobil', href:'/katalog', sub:[
-                    {label:'Lepas Kunci', href:'/katalog/lepaskunci'},
-                    {label:'Dengan Driver', href:'/katalog/dengandriver'},
-                    {label:'Antar Jemput', href:'/katalog/antarjemput'},
-                    {label:'Tour Wisata', href:'/katalog/tourwisata'},
-                    {label:'Travel Antarkota', href:'/katalog/travel'}
-                ]},
-                {label:'Galeri', href:'/galeri', sub:null},
-                {label:'Perusahaan', href:'/#tentang', sub:[
-                    {label:'Company Profile', href:'/company-profile'},
-                    {label:'Partnership', href:'/partnership'},
-                    {label:'Tentang Kami', href:'/#tentang'},
-                    {label:'Hubungi Kami', href:'/#kontak'}
-                ]}
-            ];
+                  var items = [
+                      {label:'Home', href:'/', sub:null},
+                      {label:'Katalog Mobil', href:'/katalog', sub:[
+                          {label:'Lepas Kunci', href:'/katalog/lepaskunci'},
+                          {label:'Dengan Driver', href:'/katalog/dengandriver'},
+                          {label:'Antar Jemput', href:'/katalog/antarjemput'},
+                          {label:'Tour Wisata', href:'/katalog/tourwisata'},
+                          {label:'Travel Antarkota', href:'/katalog/travel'}
+                      ]},
+                      {label:'Galeri', href:'/galeri', sub:null},
+                      {label:'Perusahaan', href:'/#tentang', sub:[
+                          {label:'Company Profile', href:'/company-profile'},
+                          {label:'Partnership', href:'/partnership'},
+                          {label:'Tentang Kami', href:'/#tentang'},
+                          {label:'Hubungi Kami', href:'/#kontak'}
+                      ]}
+                  ];
 
-            var ul = document.createElement('ul');
-            ul.style.cssText = 'list-style:none; margin:0; padding:0; display:flex; flex-direction:column;';
+                  var ul = document.createElement('ul');
+                  ul.style.cssText = 'list-style:none; margin:0; padding:0; display:flex; flex-direction:column;';
 
-            items.forEach(function(item){
-                var li = document.createElement('li');
-                li.style.cssText = 'display:block; width:100%; border-bottom:1px solid #eef2f7;';
+                  items.forEach(function(item){
+                      var li = document.createElement('li');
+                      li.style.cssText = 'display:block; width:100%; border-bottom:1px solid #eef2f7;';
 
-                var a = document.createElement('a');
-                a.href = item.href;
-                a.textContent = item.label;
-                a.style.cssText = 'display:flex; align-items:center; justify-content:space-between; width:100%; padding:14px 4px; color:#0f172a; font-weight:600; font-size:0.98rem; text-decoration:none; box-sizing:border-box;';
+                      var a = document.createElement('a');
+                      a.href = item.href;
+                      a.textContent = item.label;
+                      a.style.cssText = 'display:flex; align-items:center; justify-content:space-between; width:100%; padding:14px 4px; color:#0f172a; font-weight:600; font-size:0.98rem; text-decoration:none; box-sizing:border-box;';
 
-                if (item.sub) {
-                    var arrow = document.createElement('span');
-                    arrow.textContent = '\u25BE'; // panah bawah
-                    arrow.style.cssText = 'font-size:1rem; color:#0f172a; transition:transform .2s ease;';
-                    a.appendChild(arrow);
+                      if (item.sub) {
+                          var arrow = document.createElement('span');
+                          arrow.textContent = '\u25BE';
+                          arrow.style.cssText = 'font-size:1rem; color:#0f172a; transition:transform .2s ease;';
+                          a.appendChild(arrow);
 
-                    var subUl = document.createElement('ul');
-                    subUl.style.cssText = 'display:none; list-style:none; margin:0; padding:4px 0 8px 14px; background:#f8fafc; border-radius:6px;';
+                          var subUl = document.createElement('ul');
+                          subUl.style.cssText = 'display:none; list-style:none; margin:0; padding:4px 0 8px 14px; background:#f8fafc; border-radius:6px;';
 
-                    item.sub.forEach(function(s){
-                        var subLi = document.createElement('li');
-                        subLi.style.cssText = 'border-bottom:1px solid #eef2f7;';
-                        var subA = document.createElement('a');
-                        subA.href = s.href;
-                        subA.textContent = s.label;
-                        subA.style.cssText = 'display:block; padding:12px 8px; font-weight:500; font-size:0.94rem; color:#1e293b; text-decoration:none;';
-                        subLi.appendChild(subA);
-                        subUl.appendChild(subLi);
-                    });
+                          item.sub.forEach(function(s){
+                              var subLi = document.createElement('li');
+                              subLi.style.cssText = 'border-bottom:1px solid #eef2f7;';
+                              var subA = document.createElement('a');
+                              subA.href = s.href;
+                              subA.textContent = s.label;
+                              subA.style.cssText = 'display:block; padding:12px 8px; font-weight:500; font-size:0.94rem; color:#1e293b; text-decoration:none;';
+                              subLi.appendChild(subA);
+                              subUl.appendChild(subLi);
+                          });
 
-                    // Klik item dengan submenu: buka/tutup submenu, jangan pindah halaman saat pertama klik
-                    a.addEventListener('click', function(ev){
-                        var isOpen = subUl.style.display === 'block';
-                        if (!isOpen) {
-                            ev.preventDefault();
-                            ev.stopPropagation();
-                            subUl.style.display = 'block';
-                            arrow.style.transform = 'rotate(180deg)';
-                        }
-                    });
+                          a.addEventListener('click', function(ev){
+                              var isOpen = subUl.style.display === 'block';
+                              if (!isOpen) {
+                                  ev.preventDefault();
+                                  ev.stopPropagation();
+                                  subUl.style.display = 'block';
+                                  arrow.style.transform = 'rotate(180deg)';
+                              }
+                          });
 
-                    li.appendChild(a);
-                    li.appendChild(subUl);
-                } else {
-                    li.appendChild(a);
-                }
-                ul.appendChild(li);
-            });
+                          li.appendChild(a);
+                          li.appendChild(subUl);
+                      } else {
+                          li.appendChild(a);
+                      }
+                      ul.appendChild(li);
+                  });
 
-            menu.appendChild(ul);
-            document.body.appendChild(menu);
-            btn.classList.add('active');
-        }).call(this, this)">
-    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
-    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
-    <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
-</button>
+                  menu.appendChild(ul);
+                  document.body.appendChild(menu);
+                  btn.classList.add('active');
+              }).call(this, this)">
+        <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
+        <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
+        <span style="display:block;width:26px;height:3px;background:#0a2540;border-radius:3px;pointer-events:none;"></span>
+      </button>
     </div>
   </header>
 
-  <!-- ===== HERO SECTION KATALOG ===== -->
+  <!-- HERO -->
   <section class="hero" style="min-height: 40vh; padding-top: 120px; padding-bottom: 40px;">
     <div class="hero-overlay"></div>
     <div class="container hero-content" style="text-align: center; max-width: 100%;">
-      <span class="badge"><i class="fas fa-key"></i> Armada Lepas Kunci</span>
-      <h1 style="margin-top: 1rem;">Rental Mobil <span class="highlight">Lepas Kunci</span></h1>
-      <p>Pilih mobil untuk kebutuhan mengemudi sendiri. Syarat mudah, harga transparan.</p>
+      <span class="badge"><i class="fas fa-route"></i> Travel Antarkota</span>
+      <h1 style="margin-top: 1rem;">Travel Antarkota <span class="highlight">Sumatera Utara</span></h1>
+      <p>Pilih rute untuk melihat daftar mobil &amp; harga all-in. Tersedia dari Kualanamu ke seluruh kota.</p>
     </div>
   </section>
 
-  <!-- ===== SLOT KATALOG ===== -->
+  <!-- SLOT KATALOG (diisi oleh katalog-footer.js) -->
   <div id="katalog-footer-slot"></div>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -210,7 +201,7 @@
           <div class="footer-logo">
             <img src="https://finroyaltrans.vercel.app/assets/logofinroyaltrans.png" alt="FIN ROYAL TRANS">
           </div>
-          <p>Rental mobil terpercaya di Medan & Kualanamu. Melayani sewa mobil harian, antar jemput bandara, dan paket wisata.</p>
+          <p>Rental mobil terpercaya di Medan &amp; Kualanamu. Melayani sewa mobil harian, antar jemput bandara, dan paket wisata.</p>
           <div class="sosmed-links">
             <a href="https://web.facebook.com/finroyaltrans" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
             <a href="https://www.instagram.com/finroyaltrans" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
@@ -246,7 +237,7 @@
         <div class="footer-col">
           <h4>Kontak</h4>
           <ul class="footer-contact">
-            <li><i class="fas fa-map-marker-alt"></i> Medan & Kualanamu, Sumatera Utara</li>
+            <li><i class="fas fa-map-marker-alt"></i> Medan &amp; Kualanamu, Sumatera Utara</li>
             <li><i class="fab fa-whatsapp"></i> <a href="https://wa.me/6285835916366">+62 858-3591-6366</a></li>
             <li><i class="fas fa-envelope"></i> <a href="mailto:alfinali1997@gmail.com">alfinali1997@gmail.com</a></li>
             <li><i class="fas fa-clock"></i> 24 Jam / 7 Hari</li>
@@ -262,7 +253,7 @@
   </footer>
 
   <!-- Floating WhatsApp -->
-  <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20sewa%20mobil" 
+  <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antarkota"
      class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
       <i class="fab fa-whatsapp"></i>
   </a>
@@ -272,7 +263,7 @@
       <i class="fas fa-arrow-up"></i>
   </button>
 
-  <!-- ===== SCRIPT ===== -->
+  <!-- SCRIPT -->
   <script src="/js/script.js"></script>
   <script src="/js/katalog-footer.js"></script>
 
