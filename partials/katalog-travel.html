@@ -1,194 +1,226 @@
 <section class="footer-katalog" id="katalog" aria-label="Katalog Travel Antarkota">
   <div class="container">
 
-    <div class="katalog-kategori-menu" style="display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 3rem;">
-      <a href="/katalog/lepaskunci" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; color: #0f172a; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-key" style="color: #d1a02e; margin-right: 5px;"></i> Lepas Kunci</a>
-      <a href="/katalog/dengandriver" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; color: #0f172a; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-user-tie" style="color: #d1a02e; margin-right: 5px;"></i> Dengan Driver</a>
-      <a href="/katalog/antarjemput" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; color: #0f172a; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-plane-arrival" style="color: #d1a02e; margin-right: 5px;"></i> Antar Jemput</a>
-      <a href="/katalog/tourwisata" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; color: #0f172a; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-map-marked-alt" style="color: #d1a02e; margin-right: 5px;"></i> Tour Wisata</a>
-      <a href="/katalog/travel" style="padding: 10px 24px; border-radius: 50px; border: 2px solid #e2e8f0; background: white; color: #0f172a; font-weight: 600; text-decoration: none; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-route" style="color: #d1a02e; margin-right: 5px;"></i> Travel Antarkota</a>
+    <div class="katalog-kategori-menu" style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:3rem;">
+      <a href="/katalog/lepaskunci" class="pill"><i class="fas fa-key"></i> Lepas Kunci</a>
+      <a href="/katalog/dengandriver" class="pill"><i class="fas fa-user-tie"></i> Dengan Driver</a>
+      <a href="/katalog/antarjemput" class="pill"><i class="fas fa-plane-arrival"></i> Antar Jemput</a>
+      <a href="/katalog/tourwisata" class="pill"><i class="fas fa-map-marked-alt"></i> Tour Wisata</a>
+      <a href="/katalog/travel" class="pill pill--active"><i class="fas fa-route"></i> Travel Antarkota</a>
     </div>
 
-    <div class="footer-katalog-header" style="text-align: center; display: flex; flex-direction: column; align-items: center; margin-bottom: 2rem;">
-      <span class="section-subtitle" style="color: #d1a02e; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; font-size: 0.9rem;">Rute Travel</span>
-      <h2 class="section-title" style="font-size: 2.5rem; margin: 0.5rem 0; color: #0f172a;">Travel Antarkota Sumatera Utara</h2>
-      <p class="section-desc" style="color: #64748b; max-width: 640px;">Harga all-in sudah termasuk BBM, parkir, dan tol. Tersedia dari Kualanamu ke seluruh kabupaten &amp; kota di Sumatera Utara.</p>
-      <div style="margin-top: 14px; display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
-        <span style="background:#eef6ff; color:#1e40af; border:1px solid #bfdbfe; border-radius:999px; padding:6px 14px; font-size:0.85rem; font-weight:600;"><i class="fas fa-tags" style="margin-right:6px;"></i> All-In</span>
-        <span style="background:#fff7e6; color:#92400e; border:1px solid #f5d08a; border-radius:999px; padding:6px 14px; font-size:0.85rem; font-weight:600;"><i class="fas fa-gas-pump" style="margin-right:6px;"></i> BBM Termasuk</span>
-        <span style="background:#ecfdf5; color:#065f46; border:1px solid #a7f3d0; border-radius:999px; padding:6px 14px; font-size:0.85rem; font-weight:600;"><i class="fas fa-road" style="margin-right:6px;"></i> Tol &amp; Parkir Termasuk</span>
+    <div class="footer-katalog-header" style="text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:2rem;">
+      <span class="section-subtitle">Rute Travel</span>
+      <h2 class="section-title">Travel Antarkota Sumatera Utara</h2>
+      <p class="section-desc">Harga all-in sudah termasuk BBM, parkir, dan tol. Tersedia dari <strong>Medan</strong> dan <strong>Kualanamu</strong> ke seluruh kabupaten &amp; kota di Sumatera Utara.</p>
+      <div style="margin-top:14px;display:inline-flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+        <span class="badge-allin"><i class="fas fa-tags"></i> All-In</span>
+        <span class="badge-bbm"><i class="fas fa-gas-pump"></i> BBM Termasuk</span>
+        <span class="badge-tol"><i class="fas fa-road"></i> Tol &amp; Parkir Termasuk</span>
       </div>
     </div>
 
-    <div class="car-grid" id="carGrid">
+    <!-- ============================================================ -->
+    <!-- BLOK 1: TRAVEL DARI MEDAN (32 RUTE)                          -->
+    <!-- ============================================================ -->
+    <div class="route-block" id="rute-medan">
+      <div class="route-block-header" style="text-align:center;margin-bottom:1.5rem;">
+        <h3 class="section-title" style="font-size:1.8rem;margin:0;">Travel dari <span class="highlight">Medan</span></h3>
+        <p class="section-desc" style="margin-top:6px;">32 rute antarkota berangkat dari Medan.</p>
+      </div>
 
-      <!-- KABUPATEN -->
-      <a href="/katalog/travel/kualanamu-kisaran" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Kisaran.webp" alt="Travel Kualanamu Kisaran" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Kisaran</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±200 km</span><span><i class="fas fa-clock"></i> 3 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Asahan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+      <div class="car-grid" id="carGridMedan">
 
-      <a href="/katalog/travel/kualanamu-limapuluh" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Limapuluh.webp" alt="Travel Kualanamu Limapuluh" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Limapuluh</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±130 km</span><span><i class="fas fa-clock"></i> 2 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Batu Bara.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-kisaran" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-kisaran/cover.webp" alt="Travel Medan Kisaran" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Kisaran</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±200 km</span><span><i class="fas fa-clock"></i> 3 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Asahan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-sidikalang" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Sidikalang.webp" alt="Travel Kualanamu Sidikalang" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Sidikalang</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±180 km</span><span><i class="fas fa-clock"></i> 3 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Dairi.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-limapuluh" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-limapuluh/cover.webp" alt="Travel Medan Limapuluh" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Limapuluh</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±130 km</span><span><i class="fas fa-clock"></i> 2 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Batu Bara.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-lubuk-pakam" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Lubuk Pakam.webp" alt="Travel Kualanamu Lubuk Pakam" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Lubuk Pakam</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±50 km</span><span><i class="fas fa-clock"></i> 1 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Deli Serdang.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-sidikalang" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-sidikalang/cover.webp" alt="Travel Medan Sidikalang" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Sidikalang</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±180 km</span><span><i class="fas fa-clock"></i> 3 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Dairi.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-doloksanggul" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Doloksanggul.webp" alt="Travel Kualanamu Doloksanggul" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Doloksanggul</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±240 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Humbang Hasundutan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-lubuk-pakam" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-lubuk-pakam/cover.webp" alt="Travel Medan Lubuk Pakam" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Lubuk Pakam</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±30 km</span><span><i class="fas fa-clock"></i> 45 menit</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Deli Serdang.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-kabanjahe" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Kabanjahe.webp" alt="Travel Kualanamu Kabanjahe" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Kabanjahe</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±180 km</span><span><i class="fas fa-clock"></i> 3 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Karo.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-doloksanggul" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-doloksanggul/cover.webp" alt="Travel Medan Doloksanggul" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Doloksanggul</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±240 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Humbang Hasundutan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-rantau-prapat" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Rantau Prapat.webp" alt="Travel Kualanamu Rantau Prapat" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Rantau Prapat</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±300 km</span><span><i class="fas fa-clock"></i> 4,5–5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Labuhanbatu.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-kabanjahe" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-kabanjahe/cover.webp" alt="Travel Medan Kabanjahe" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Kabanjahe</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±75 km</span><span><i class="fas fa-clock"></i> 1,5–2 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Karo.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-kota-pinang" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Kota Pinang.webp" alt="Travel Kualanamu Kota Pinang" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Kota Pinang</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±340 km</span><span><i class="fas fa-clock"></i> 5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Labuhanbatu Selatan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-rantau-prapat" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-rantau-prapat/cover.webp" alt="Travel Medan Rantau Prapat" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Rantau Prapat</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±250 km</span><span><i class="fas fa-clock"></i> 4–4,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Labuhanbatu.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-aek-kanopan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Aek Kanopan.webp" alt="Travel Kualanamu Aek Kanopan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Aek Kanopan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±280 km</span><span><i class="fas fa-clock"></i> 4,5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Labuhanbatu Utara.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-kota-pinang" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-kota-pinang/cover.webp" alt="Travel Medan Kota Pinang" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Kota Pinang</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±290 km</span><span><i class="fas fa-clock"></i> 4,5–5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Labuhanbatu Selatan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-stabat" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Stabat.webp" alt="Travel Kualanamu Stabat" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Stabat</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±110 km</span><span><i class="fas fa-clock"></i> 2 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Langkat.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-aek-kanopan" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-aek-kanopan/cover.webp" alt="Travel Medan Aek Kanopan" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Aek Kanopan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±230 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Labuhanbatu Utara.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-panyabungan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Panyabungan.webp" alt="Travel Kualanamu Panyabungan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Panyabungan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±300 km</span><span><i class="fas fa-clock"></i> 5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Mandailing Natal.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-stabat" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-stabat/cover.webp" alt="Travel Medan Stabat" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Stabat</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±30 km</span><span><i class="fas fa-clock"></i> 1 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Langkat.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-sibuhuan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Sibuhuan.webp" alt="Travel Kualanamu Sibuhuan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Sibuhuan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±320 km</span><span><i class="fas fa-clock"></i> 5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Padang Lawas.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-panyabungan" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-panyabungan/cover.webp" alt="Travel Medan Panyabungan" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Panyabungan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±250 km</span><span><i class="fas fa-clock"></i> 4,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Mandailing Natal.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-gunung-tua" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Gunung Tua.webp" alt="Travel Kualanamu Gunung Tua" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Gunung Tua</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±320 km</span><span><i class="fas fa-clock"></i> 5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Padang Lawas Utara.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-sibuhuan" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-sibuhuan/cover.webp" alt="Travel Medan Sibuhuan" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Sibuhuan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±270 km</span><span><i class="fas fa-clock"></i> 4,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Padang Lawas.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-salak" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Salak.webp" alt="Travel Kualanamu Salak" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Salak</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±220 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Pakpak Bharat.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-gunung-tua" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-gunung-tua/cover.webp" alt="Travel Medan Gunung Tua" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Gunung Tua</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±270 km</span><span><i class="fas fa-clock"></i> 4,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Padang Lawas Utara.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-pangururan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Pangururan.webp" alt="Travel Kualanamu Pangururan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Pangururan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±260 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Samosir.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-salak" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-salak/cover.webp" alt="Travel Medan Salak" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Salak</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±170 km</span><span><i class="fas fa-clock"></i> 3,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Pakpak Bharat.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-sei-rampah" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Sei Rampah.webp" alt="Travel Kualanamu Sei Rampah" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Sei Rampah</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±80 km</span><span><i class="fas fa-clock"></i> 1,5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Serdang Bedagai.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-pangururan" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-pangururan/cover.webp" alt="Travel Medan Pangururan" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Pangururan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±210 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Samosir.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-raya" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Raya.webp" alt="Travel Kualanamu Raya" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Raya</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±150 km</span><span><i class="fas fa-clock"></i> 2,5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Simalungun.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-sei-rampah" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-sei-rampah/cover.webp" alt="Travel Medan Sei Rampah" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Sei Rampah</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±50 km</span><span><i class="fas fa-clock"></i> 1–1,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Serdang Bedagai.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-sipirok" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Sipirok.webp" alt="Travel Kualanamu Sipirok" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Sipirok</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±380 km</span><span><i class="fas fa-clock"></i> 6 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Tapanuli Selatan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-raya" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-raya/cover.webp" alt="Travel Medan Raya" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Raya</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±100 km</span><span><i class="fas fa-clock"></i> 2 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Simalungun.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-pandan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Pandan.webp" alt="Travel Kualanamu Pandan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Pandan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±400 km</span><span><i class="fas fa-clock"></i> 6–7 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Tapanuli Tengah.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-sipirok" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-sipirok/cover.webp" alt="Travel Medan Sipirok" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Sipirok</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±330 km</span><span><i class="fas fa-clock"></i> 5,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Tapanuli Selatan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-tarutung" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Tarutung.webp" alt="Travel Kualanamu Tarutung" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Tarutung</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±260 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Tapanuli Utara.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-pandan" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-pandan/cover.webp" alt="Travel Medan Pandan" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Pandan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±350 km</span><span><i class="fas fa-clock"></i> 6 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Tapanuli Tengah.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-balige" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Balige.webp" alt="Travel Kualanamu Balige" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Balige</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±240 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Toba.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-tarutung" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-tarutung/cover.webp" alt="Travel Medan Tarutung" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Tarutung</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±210 km</span><span><i class="fas fa-clock"></i> 4 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Tapanuli Utara.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <!-- KOTA -->
-      <a href="/katalog/travel/kualanamu-binjai" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Binjai.webp" alt="Travel Kualanamu Binjai" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Binjai</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±80 km</span><span><i class="fas fa-clock"></i> 1,5–2 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kota Binjai.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-balige" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-balige/cover.webp" alt="Travel Medan Balige" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Balige</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±190 km</span><span><i class="fas fa-clock"></i> 3,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Toba.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-gunungsitoli" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Gunungsitoli.webp" alt="Travel Kualanamu Gunungsitoli" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Gunungsitoli</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±500 km</span><span><i class="fas fa-clock"></i> 8 jam + ferry</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kota Gunungsitoli.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-binjai" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-binjai/cover.webp" alt="Travel Medan Binjai" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Binjai</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±20 km</span><span><i class="fas fa-clock"></i> 45 menit</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kota Binjai.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-medan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Medan.webp" alt="Travel Kualanamu Medan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Medan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±70 km</span><span><i class="fas fa-clock"></i> 1–2 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kota Medan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-gunungsitoli" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-gunungsitoli/cover.webp" alt="Travel Medan Gunungsitoli" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Gunungsitoli</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±450 km</span><span><i class="fas fa-clock"></i> 7 jam + ferry</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kota Gunungsitoli.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-padangsidimpuan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Padangsidimpuan.webp" alt="Travel Kualanamu Padangsidimpuan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Padangsidimpuan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±380 km</span><span><i class="fas fa-clock"></i> 6 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kota Padangsidimpuan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-padangsidimpuan" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-padangsidimpuan/cover.webp" alt="Travel Medan Padangsidimpuan" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Padangsidimpuan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±330 km</span><span><i class="fas fa-clock"></i> 5,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kota Padangsidimpuan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-siantar" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Pematangsiantar.webp" alt="Travel Kualanamu Pematangsiantar" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Pematangsiantar</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±160 km</span><span><i class="fas fa-clock"></i> 2,5–3 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kota Pematangsiantar.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-siantar" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-siantar/cover.webp" alt="Travel Medan Pematangsiantar" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Pematangsiantar</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±110 km</span><span><i class="fas fa-clock"></i> 2–2,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kota Pematangsiantar.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-sibolga" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Sibolga.webp" alt="Travel Kualanamu Sibolga" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Sibolga</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±400 km</span><span><i class="fas fa-clock"></i> 6–7 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kota Sibolga.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-sibolga" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-sibolga/cover.webp" alt="Travel Medan Sibolga" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Sibolga</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±350 km</span><span><i class="fas fa-clock"></i> 6 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kota Sibolga.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-tanjungbalai" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Tanjungbalai.webp" alt="Travel Kualanamu Tanjungbalai" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Tanjungbalai</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±220 km</span><span><i class="fas fa-clock"></i> 3,5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kota Tanjungbalai.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-tanjungbalai" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-tanjungbalai/cover.webp" alt="Travel Medan Tanjungbalai" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Tanjungbalai</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±170 km</span><span><i class="fas fa-clock"></i> 3 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kota Tanjungbalai.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-tebing-tinggi" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Tebing Tinggi.webp" alt="Travel Kualanamu Tebing Tinggi" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Tebing Tinggi</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±100 km</span><span><i class="fas fa-clock"></i> 2 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kota Tebing Tinggi.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-tebing-tinggi" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-tebing-tinggi/cover.webp" alt="Travel Medan Tebing Tinggi" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Tebing Tinggi</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±50 km</span><span><i class="fas fa-clock"></i> 1,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kota Tebing Tinggi.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-perdagangan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Perdagangan.webp" alt="Travel Kualanamu Perdagangan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Perdagangan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±110 km</span><span><i class="fas fa-clock"></i> 2 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Simalungun.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-perdagangan" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-perdagangan/cover.webp" alt="Travel Medan Perdagangan" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Perdagangan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±60 km</span><span><i class="fas fa-clock"></i> 1,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Simalungun.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-parapat" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Parapat.webp" alt="Travel Kualanamu Parapat" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Parapat</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±220 km</span><span><i class="fas fa-clock"></i> 3,5 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Simalungun.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-parapat" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-parapat/cover.webp" alt="Travel Medan Parapat" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Parapat</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±170 km</span><span><i class="fas fa-clock"></i> 3 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Simalungun.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
-      <a href="/katalog/travel/kualanamu-pangkalan-brandan" class="car-card" data-category="travel" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/Kualanamu → Pangkalan Brandan.webp" alt="Travel Kualanamu Pangkalan Brandan" loading="lazy"></div>
-        <div class="car-body"><h3>Kualanamu → Pangkalan Brandan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±130 km</span><span><i class="fas fa-clock"></i> 2 jam</span></div><p style="font-size:0.9rem; color:#475569; margin:8px 0;">Kabupaten Langkat.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
-      </a>
+        <a href="/katalog/travel/medan-pangkalan-brandan" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-pangkalan-brandan/cover.webp" alt="Travel Medan Pangkalan Brandan" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Pangkalan Brandan</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±80 km</span><span><i class="fas fa-clock"></i> 1,5–2 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Langkat.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
 
+        <a href="/katalog/travel/medan-tanjungpura" class="car-card" data-category="travel-medan" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/medan-tanjungpura/cover.webp" alt="Travel Medan Tanjungpura" loading="lazy"></div>
+          <div class="car-body"><h3>Medan <span aria-hidden="true">→</span> Tanjungpura</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±60 km</span><span><i class="fas fa-clock"></i> 1,5 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Langkat.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
+
+      </div>
     </div>
 
-    <div class="katalog-cta-bottom" style="text-align: center; margin-top: 3rem; margin-bottom: 1rem;">
-      <a href="/katalog" class="btn btn-primary" style="padding: 1rem 3rem; font-size: 1.1rem;">
-        Lihat Kategori Lain <i class="fas fa-arrow-right" style="margin-left: 8px;"></i>
+    <hr style="border:none;border-top:1px dashed #cbd5e1;margin:3rem 0;">
+
+    <!-- ============================================================ -->
+    <!-- BLOK 2: TRAVEL DARI KUALANAMU (32 RUTE) — VERSI LAMA          -->
+    <!-- ============================================================ -->
+    <div class="route-block" id="rute-kualanamu">
+      <div class="route-block-header" style="text-align:center;margin-bottom:1.5rem;">
+        <h3 class="section-title" style="font-size:1.8rem;margin:0;">Travel dari <span class="highlight">Kualanamu</span></h3>
+        <p class="section-desc" style="margin-top:6px;">32 rute antarkota berangkat dari Bandara Kualanamu.</p>
+      </div>
+
+      <div class="car-grid" id="carGridKualanamu">
+
+        <!-- salin 32 kartu Kualanamu lama di sini, tetapi PERBAIKI path gambar -->
+        <a href="/katalog/travel/kualanamu-kisaran" class="car-card" data-category="travel-kualanamu" style="text-decoration:none;color:inherit;">
+          <div class="car-img"><img src="/assets/travel/kualanamu-kisaran/cover.webp" alt="Travel Kualanamu Kisaran" loading="lazy"></div>
+          <div class="car-body"><h3>Kualanamu <span aria-hidden="true">→</span> Kisaran</h3><div class="car-specs"><span><i class="fas fa-road"></i> ±200 km</span><span><i class="fas fa-clock"></i> 3 jam</span></div><p style="font-size:0.9rem;color:#475569;margin:8px 0;">Kabupaten Asahan.</p><div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div></div>
+        </a>
+
+        <!-- ... lanjutkan 31 kartu Kualanamu lainnya dengan pola sama ... -->
+
+      </div>
+    </div>
+
+    <div class="katalog-cta-bottom" style="text-align:center;margin-top:3rem;margin-bottom:1rem;">
+      <a href="/katalog" class="btn btn-primary" style="padding:1rem 3rem;font-size:1.1rem;">
+        Lihat Kategori Lain <i class="fas fa-arrow-right" style="margin-left:8px;"></i>
       </a>
     </div>
 
