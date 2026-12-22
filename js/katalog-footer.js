@@ -87,3 +87,73 @@
     });
   }
 })();
+
+// Taruh di akhir katalog_footer.js (setelah SLOT_KATALOG selesai di-inject)
+(function () {
+  var DESTINATIONS = [
+    { slug: "kisaran", name: "Kisaran", region: "Kabupaten Asahan", dist: "±200 km", time: "3 jam" },
+    { slug: "limapuluh", name: "Limapuluh", region: "Kabupaten Batu Bara", dist: "±130 km", time: "2 jam" },
+    { slug: "sidikalang", name: "Sidikalang", region: "Kabupaten Dairi", dist: "±180 km", time: "3 jam" },
+    { slug: "lubuk-pakam", name: "Lubuk Pakam", region: "Kabupaten Deli Serdang", dist: "±50 km", time: "1 jam" },
+    { slug: "doloksanggul", name: "Doloksanggul", region: "Kabupaten Humbang Hasundutan", dist: "±240 km", time: "4 jam" },
+    { slug: "kabanjahe", name: "Kabanjahe", region: "Kabupaten Karo", dist: "±180 km", time: "3 jam" },
+    { slug: "rantau-prapat", name: "Rantau Prapat", region: "Kabupaten Labuhanbatu", dist: "±300 km", time: "4,5–5 jam" },
+    { slug: "kota-pinang", name: "Kota Pinang", region: "Kabupaten Labuhanbatu Selatan", dist: "±340 km", time: "5 jam" },
+    { slug: "aek-kanopan", name: "Aek Kanopan", region: "Kabupaten Labuhanbatu Utara", dist: "±280 km", time: "4,5 jam" },
+    { slug: "stabat", name: "Stabat", region: "Kabupaten Langkat", dist: "±110 km", time: "2 jam" },
+    { slug: "panyabungan", name: "Panyabungan", region: "Kabupaten Mandailing Natal", dist: "±300 km", time: "5 jam" },
+    { slug: "sibuhuan", name: "Sibuhuan", region: "Kabupaten Padang Lawas", dist: "±320 km", time: "5 jam" },
+    { slug: "gunung-tua", name: "Gunung Tua", region: "Kabupaten Padang Lawas Utara", dist: "±320 km", time: "5 jam" },
+    { slug: "salak", name: "Salak", region: "Kabupaten Pakpak Bharat", dist: "±220 km", time: "4 jam" },
+    { slug: "pangururan", name: "Pangururan", region: "Kabupaten Samosir", dist: "±260 km", time: "4 jam" },
+    { slug: "sei-rampah", name: "Sei Rampah", region: "Kabupaten Serdang Bedagai", dist: "±80 km", time: "1,5 jam" },
+    { slug: "raya", name: "Raya", region: "Kabupaten Simalungun", dist: "±150 km", time: "2,5 jam" },
+    { slug: "sipirok", name: "Sipirok", region: "Kabupaten Tapanuli Selatan", dist: "±380 km", time: "6 jam" },
+    { slug: "pandan", name: "Pandan", region: "Kabupaten Tapanuli Tengah", dist: "±400 km", time: "6–7 jam" },
+    { slug: "tarutung", name: "Tarutung", region: "Kabupaten Tapanuli Utara", dist: "±260 km", time: "4 jam" },
+    { slug: "balige", name: "Balige", region: "Kabupaten Toba", dist: "±240 km", time: "4 jam" },
+    { slug: "binjai", name: "Binjai", region: "Kota Binjai", dist: "±80 km", time: "1,5–2 jam" },
+    { slug: "gunungsitoli", name: "Gunungsitoli", region: "Kota Gunungsitoli", dist: "±500 km", time: "8 jam + ferry" },
+    { slug: "medan", name: "Medan", region: "Kota Medan", dist: "±70 km", time: "1–2 jam" },
+    { slug: "padangsidimpuan", name: "Padangsidimpuan", region: "Kota Padangsidimpuan", dist: "±380 km", time: "6 jam" },
+    { slug: "siantar", name: "Pematangsiantar", region: "Kota Pematangsiantar", dist: "±160 km", time: "2,5–3 jam", imgName: "Pematangsiantar" },
+    { slug: "sibolga", name: "Sibolga", region: "Kota Sibolga", dist: "±400 km", time: "6–7 jam" },
+    { slug: "tanjungbalai", name: "Tanjungbalai", region: "Kota Tanjungbalai", dist: "±220 km", time: "3,5 jam" },
+    { slug: "tebing-tinggi", name: "Tebing Tinggi", region: "Kota Tebing Tinggi", dist: "±100 km", time: "2 jam" },
+    { slug: "perdagangan", name: "Perdagangan", region: "Kabupaten Simalungun", dist: "±110 km", time: "2 jam" },
+    { slug: "parapat", name: "Parapat", region: "Kabupaten Simalungun", dist: "±220 km", time: "3,5 jam" },
+    { slug: "pangkalan-brandan", name: "Pangkalan Brandan", region: "Kabupaten Langkat", dist: "±130 km", time: "2 jam" }
+  ];
+
+  var BASE = "https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/";
+
+  function cards(originKey, originLabel) {
+    return DESTINATIONS.map(function (d) {
+      var imgLabel = d.imgName || d.name;
+      var src = BASE + encodeURIComponent(originLabel + " → " + imgLabel) + ".webp";
+      var fb = BASE + encodeURIComponent("Kualanamu → " + imgLabel) + ".webp";
+      return (
+        '<a href="/katalog/travel/' + originKey + '-' + d.slug + '" class="car-card" data-category="travel" data-origin="' + originKey + '" style="text-decoration:none;color:inherit;">' +
+          '<div class="car-img"><img src="' + src + '" onerror="this.onerror=null;this.src=\'' + fb + '\';" alt="Travel ' + originLabel + ' ' + d.name + '" loading="lazy"></div>' +
+          '<div class="car-body">' +
+            '<h3>' + originLabel + ' → ' + d.name + '</h3>' +
+            '<div class="car-specs"><span><i class="fas fa-road"></i> ' + d.dist + '</span><span><i class="fas fa-clock"></i> ' + d.time + '</span></div>' +
+            '<p style="font-size:0.9rem;color:#475569;margin:8px 0;">' + d.region + '.</p>' +
+            '<div class="car-footer"><span class="btn-wa-booking" style="width:100%;justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div>' +
+          '</div>' +
+        '</a>'
+      );
+    }).join("");
+  }
+
+  function fill() {
+    var k = document.getElementById("carGridKualanamu");
+    var m = document.getElementById("carGridMedan");
+    if (!k || !m) return;
+    if (!k.children.length) k.innerHTML = cards("kualanamu", "Kualanamu");
+    if (!m.children.length) m.innerHTML = cards("medan", "Medan");
+  }
+
+  fill();
+  setTimeout(fill, 300);
+})();
