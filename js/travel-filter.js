@@ -1,6 +1,5 @@
-// js/travel-filter.js
 (function () {
-  const DESTINATIONS = [
+  var DESTINATIONS = [
     { slug: "kisaran", name: "Kisaran", region: "Kabupaten Asahan", dist: "±200 km", time: "3 jam" },
     { slug: "limapuluh", name: "Limapuluh", region: "Kabupaten Batu Bara", dist: "±130 km", time: "2 jam" },
     { slug: "sidikalang", name: "Sidikalang", region: "Kabupaten Dairi", dist: "±180 km", time: "3 jam" },
@@ -35,82 +34,90 @@
     { slug: "pangkalan-brandan", name: "Pangkalan Brandan", region: "Kabupaten Langkat", dist: "±130 km", time: "2 jam" }
   ];
 
-  const ASSET_BASE = "https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/";
+  var ASSET_BASE = "https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/";
 
   function cardHTML(originKey, originLabel, dest) {
-    const imgLabel = dest.imgName || dest.name;
-    const primarySrc = `${ASSET_BASE}${encodeURIComponent(`${originLabel} → ${imgLabel}`)}.webp`;
-    const fallbackSrc = `${ASSET_BASE}${encodeURIComponent(`Kualanamu → ${imgLabel}`)}.webp`;
-    const href = `/katalog/travel/${originKey}-${dest.slug}`;
+    var imgLabel = dest.imgName || dest.name;
+    var primarySrc = ASSET_BASE + encodeURIComponent(originLabel + " → " + imgLabel) + ".webp";
+    var fallbackSrc = ASSET_BASE + encodeURIComponent("Kualanamu → " + imgLabel) + ".webp";
+    var href = "/katalog/travel/" + originKey + "-" + dest.slug;
 
-    return `
-      <a href="${href}" class="car-card" data-category="travel" data-origin="${originKey}" style="text-decoration:none; color:inherit;">
-        <div class="car-img"><img src="${primarySrc}" onerror="this.onerror=null;this.src='${fallbackSrc}';" alt="Travel ${originLabel} ${dest.name}" loading="lazy"></div>
-        <div class="car-body">
-          <h3>${originLabel} → ${dest.name}</h3>
-          <div class="car-specs"><span><i class="fas fa-road"></i> ${dest.dist}</span><span><i class="fas fa-clock"></i> ${dest.time}</span></div>
-          <p style="font-size:0.9rem; color:#475569; margin:8px 0;">${dest.region}.</p>
-          <div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div>
-        </div>
-      </a>
-    `;
+    return (
+      '<a href="' + href + '" class="car-card" data-category="travel" data-origin="' + originKey + '" style="text-decoration:none; color:inherit;">' +
+        '<div class="car-img"><img src="' + primarySrc + '" onerror="this.onerror=null;this.src=\'' + fallbackSrc + '\';" alt="Travel ' + originLabel + ' ' + dest.name + '" loading="lazy"></div>' +
+        '<div class="car-body">' +
+          '<h3>' + originLabel + ' → ' + dest.name + '</h3>' +
+          '<div class="car-specs"><span><i class="fas fa-road"></i> ' + dest.dist + '</span><span><i class="fas fa-clock"></i> ' + dest.time + '</span></div>' +
+          '<p style="font-size:0.9rem; color:#475569; margin:8px 0;">' + dest.region + '.</p>' +
+          '<div class="car-footer"><span class="btn-wa-booking" style="width:100%; justify-content:center;"><i class="fas fa-list"></i> Lihat Harga</span></div>' +
+        '</div>' +
+      '</a>'
+    );
   }
 
-  function initTravelCatalog() {
-    const gridKno = document.getElementById("carGridKualanamu");
-    const gridMdn = document.getElementById("carGridMedan");
-    const buttons = document.querySelectorAll(".travel-tag-btn");
-    const headings = document.querySelectorAll(".travel-group-heading");
+  function applyFilter(filter) {
+    var valid = (filter === "kualanamu" || filter === "medan") ? filter : "all";
+    var gridKno = document.getElementById("carGridKualanamu");
+    var gridMdn = document.getElementById("carGridMedan");
+    var buttons = document.querySelectorAll("#travelOriginFilter .travel-tag-btn");
+    var headings = document.querySelectorAll(".travel-group-heading");
 
-    if (!gridKno || !gridMdn || buttons.length === 0) return false;
-
-    if (gridKno.children.length === 0) {
-      gridKno.innerHTML = DESTINATIONS.map(d => cardHTML("kualanamu", "Kualanamu", d)).join("");
-    }
-    if (gridMdn.children.length === 0) {
-      gridMdn.innerHTML = DESTINATIONS.map(d => cardHTML("medan", "Medan", d)).join("");
-    }
-
-    function applyFilter(filter) {
-      const valid = ["all", "kualanamu", "medan"].includes(filter) ? filter : "all";
-
-      buttons.forEach(btn => {
-        const active = btn.dataset.filter === valid;
-        btn.classList.toggle("is-active", active);
-        btn.style.background = active ? "#0f172a" : "#ffffff";
-        btn.style.color = active ? "#ffffff" : "#0f172a";
-        btn.style.borderColor = active ? "#0f172a" : "#cbd5e1";
-      });
-
-      gridKno.style.display = (valid === "all" || valid === "kualanamu") ? "" : "none";
-      gridMdn.style.display = (valid === "all" || valid === "medan") ? "" : "none";
-
-      headings.forEach(h => {
-        h.style.display = (valid === "all" || valid === h.dataset.group) ? "flex" : "none";
-      });
-    }
-
-    buttons.forEach(btn => {
-      if (btn.dataset.bound === "1") return;
-      btn.dataset.bound = "1";
-      btn.addEventListener("click", () => {
-        applyFilter(btn.dataset.filter);
-        const nextUrl = btn.dataset.filter === "all" ? "/katalog/travel" : `#${btn.dataset.filter}`;
-        history.replaceState(null, "", nextUrl);
-      });
+    buttons.forEach(function (btn) {
+      var active = btn.getAttribute("data-filter") === valid;
+      btn.classList.toggle("is-active", active);
+      btn.style.background = active ? "#0f172a" : "#ffffff";
+      btn.style.color = active ? "#ffffff" : "#0f172a";
+      btn.style.borderColor = active ? "#0f172a" : "#cbd5e1";
     });
 
-    const hashFilter = (location.hash || "").replace("#", "");
-    const queryFilter = new URLSearchParams(location.search).get("asal");
-    applyFilter(queryFilter || hashFilter || "all");
+    if (gridKno) gridKno.style.display = (valid === "all" || valid === "kualanamu") ? "" : "none";
+    if (gridMdn) gridMdn.style.display = (valid === "all" || valid === "medan") ? "" : "none";
+
+    headings.forEach(function (h) {
+      var g = h.getAttribute("data-group");
+      h.style.display = (valid === "all" || valid === g) ? "flex" : "none";
+    });
+  }
+
+  function initTravel() {
+    var gridKno = document.getElementById("carGridKualanamu");
+    var gridMdn = document.getElementById("carGridMedan");
+    if (!gridKno || !gridMdn) return false;
+
+    if (gridKno.children.length === 0) {
+      gridKno.innerHTML = DESTINATIONS.map(function (d) { return cardHTML("kualanamu", "Kualanamu", d); }).join("");
+    }
+    if (gridMdn.children.length === 0) {
+      gridMdn.innerHTML = DESTINATIONS.map(function (d) { return cardHTML("medan", "Medan", d); }).join("");
+    }
+
+    var h = (location.hash || "").replace(/^#/, "");
+    var q = new URLSearchParams(location.search).get("asal");
+    applyFilter(q || (h === "kualanamu" || h === "medan" ? h : "all"));
     return true;
   }
 
-  // Jalankan langsung; jika partial dimuat via fetch(), tunggu elemennya muncul
-  if (!initTravelCatalog()) {
-    const observer = new MutationObserver(() => {
-      if (initTravelCatalog()) observer.disconnect();
+  document.addEventListener("click", function (ev) {
+    var btn = ev.target.closest("#travelOriginFilter .travel-tag-btn");
+    if (!btn) return;
+    ev.preventDefault();
+    var filter = btn.getAttribute("data-filter") || "all";
+    applyFilter(filter);
+    try {
+      history.replaceState(null, "", filter === "all" ? "/katalog/travel" : "#" + filter);
+    } catch (e) {}
+
+    var target =
+      filter === "medan" ? document.getElementById("medan")
+      : filter === "kualanamu" ? document.getElementById("kualanamu")
+      : document.getElementById("travelOriginFilter");
+    if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  if (!initTravel()) {
+    var obs = new MutationObserver(function () {
+      if (initTravel()) obs.disconnect();
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+    obs.observe(document.body, { childList: true, subtree: true });
   }
 })();
