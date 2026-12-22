@@ -55,7 +55,22 @@
     );
   }
 
+  function ensureGridsPopulated() {
+    var gridKno = document.getElementById("carGridKualanamu");
+    var gridMdn = document.getElementById("carGridMedan");
+    if (!gridKno || !gridMdn) return false;
+
+    if (gridKno.querySelectorAll(".car-card").length < 32) {
+      gridKno.innerHTML = DESTINATIONS.map(function (d) { return cardHTML("kualanamu", "Kualanamu", d); }).join("");
+    }
+    if (gridMdn.querySelectorAll(".car-card").length < 32) {
+      gridMdn.innerHTML = DESTINATIONS.map(function (d) { return cardHTML("medan", "Medan", d); }).join("");
+    }
+    return true;
+  }
+
   function applyFilter(filter) {
+    ensureGridsPopulated();
     var valid = (filter === "kualanamu" || filter === "medan") ? filter : "all";
     var gridKno = document.getElementById("carGridKualanamu");
     var gridMdn = document.getElementById("carGridMedan");
@@ -70,27 +85,21 @@
       btn.style.borderColor = active ? "#0f172a" : "#cbd5e1";
     });
 
-    if (gridKno) gridKno.style.display = (valid === "all" || valid === "kualanamu") ? "" : "none";
-    if (gridMdn) gridMdn.style.display = (valid === "all" || valid === "medan") ? "" : "none";
+    var showKno = (valid === "all" || valid === "kualanamu");
+    var showMdn = (valid === "all" || valid === "medan");
+
+    if (gridKno) gridKno.style.setProperty("display", showKno ? "grid" : "none", "important");
+    if (gridMdn) gridMdn.style.setProperty("display", showMdn ? "grid" : "none", "important");
 
     headings.forEach(function (h) {
       var g = h.getAttribute("data-group");
-      h.style.display = (valid === "all" || valid === g) ? "flex" : "none";
+      var showH = (valid === "all" || valid === g);
+      h.style.setProperty("display", showH ? "flex" : "none", "important");
     });
   }
 
-  function initTravel() {
-    var gridKno = document.getElementById("carGridKualanamu");
-    var gridMdn = document.getElementById("carGridMedan");
-    if (!gridKno || !gridMdn) return false;
-
-    if (gridKno.children.length === 0) {
-      gridKno.innerHTML = DESTINATIONS.map(function (d) { return cardHTML("kualanamu", "Kualanamu", d); }).join("");
-    }
-    if (gridMdn.children.length === 0) {
-      gridMdn.innerHTML = DESTINATIONS.map(function (d) { return cardHTML("medan", "Medan", d); }).join("");
-    }
-
+  function boot() {
+    if (!ensureGridsPopulated()) return false;
     var h = (location.hash || "").replace(/^#/, "");
     var q = new URLSearchParams(location.search).get("asal");
     applyFilter(q || (h === "kualanamu" || h === "medan" ? h : "all"));
@@ -103,9 +112,6 @@
     ev.preventDefault();
     var filter = btn.getAttribute("data-filter") || "all";
     applyFilter(filter);
-    try {
-      history.replaceState(null, "", filter === "all" ? "/katalog/travel" : "#" + filter);
-    } catch (e) {}
 
     var target =
       filter === "medan" ? document.getElementById("medan")
@@ -114,10 +120,16 @@
     if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
-  if (!initTravel()) {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  if (!document.getElementById("carGridKualanamu") || !document.getElementById("carGridMedan")) {
     var obs = new MutationObserver(function () {
-      if (initTravel()) obs.disconnect();
+      if (boot()) obs.disconnect();
     });
-    obs.observe(document.body, { childList: true, subtree: true });
+    obs.observe(document.documentElement, { childList: true, subtree: true });
   }
 })();
