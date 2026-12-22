@@ -20,28 +20,28 @@
       </div>
     </div>
 
-    <!-- TAG FILTER -->
+    <!-- TAG FILTER (pakai <a> + data-filter agar tetap berfungsi dengan atau tanpa JS) -->
     <div id="travelOriginFilter" role="tablist" aria-label="Filter asal rute travel" style="display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-bottom:2.25rem;">
-      <button type="button" class="travel-tag-btn is-active" data-filter="all" style="padding:10px 22px; border-radius:999px; border:2px solid #0f172a; background:#0f172a; color:#ffffff; font-weight:600; font-size:0.92rem; cursor:pointer;">
+      <a href="#semua" class="travel-tag-btn is-active" data-filter="all" style="padding:10px 22px; border-radius:999px; border:2px solid #0f172a; background:#0f172a; color:#ffffff; font-weight:600; font-size:0.92rem; text-decoration:none; cursor:pointer; display:inline-flex; align-items:center;">
         Semua Rute (64)
-      </button>
-      <button type="button" class="travel-tag-btn" data-filter="kualanamu" style="padding:10px 22px; border-radius:999px; border:2px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:600; font-size:0.92rem; cursor:pointer;">
+      </a>
+      <a href="#kualanamu" class="travel-tag-btn" data-filter="kualanamu" style="padding:10px 22px; border-radius:999px; border:2px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:600; font-size:0.92rem; text-decoration:none; cursor:pointer; display:inline-flex; align-items:center;">
         <i class="fas fa-plane-departure" style="color:#d1a02e; margin-right:6px;"></i> Dari Kualanamu (32)
-      </button>
-      <button type="button" class="travel-tag-btn" data-filter="medan" style="padding:10px 22px; border-radius:999px; border:2px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:600; font-size:0.92rem; cursor:pointer;">
+      </a>
+      <a href="#medan" class="travel-tag-btn" data-filter="medan" style="padding:10px 22px; border-radius:999px; border:2px solid #cbd5e1; background:#ffffff; color:#0f172a; font-weight:600; font-size:0.92rem; text-decoration:none; cursor:pointer; display:inline-flex; align-items:center;">
         <i class="fas fa-city" style="color:#d1a02e; margin-right:6px;"></i> Dari Medan (32)
-      </button>
+      </a>
     </div>
 
-    <!-- PALING ATAS: KHUSUS KUALANAMU -->
-    <div class="travel-group-heading" data-group="kualanamu" style="margin: 0 0 1rem; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">
+    <!-- PALING ATAS: KHUSUS KUALANAMU (32 RUTE) -->
+    <div id="kualanamu" class="travel-group-heading" data-group="kualanamu" style="margin: 0 0 1rem; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; scroll-margin-top:95px;">
       <h3 style="margin:0; font-size:1.25rem; color:#0f172a;"><i class="fas fa-plane-departure" style="color:#d1a02e; margin-right:8px;"></i>Rute dari Kualanamu</h3>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">32 Destinasi</span>
     </div>
     <div class="car-grid" id="carGridKualanamu"></div>
 
-    <!-- DI BAWAH: KHUSUS MEDAN -->
-    <div class="travel-group-heading" data-group="medan" style="margin: 3rem 0 1rem; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px;">
+    <!-- DI BAWAH: KHUSUS MEDAN (32 RUTE) -->
+    <div id="medan" class="travel-group-heading" data-group="medan" style="margin: 3rem 0 1rem; display:flex; align-items:center; justify-content:space-between; border-bottom:2px solid #e2e8f0; padding-bottom:8px; scroll-margin-top:95px;">
       <h3 style="margin:0; font-size:1.25rem; color:#0f172a;"><i class="fas fa-city" style="color:#d1a02e; margin-right:8px;"></i>Rute dari Medan</h3>
       <span style="font-size:0.85rem; color:#64748b; font-weight:600;">32 Destinasi</span>
     </div>
