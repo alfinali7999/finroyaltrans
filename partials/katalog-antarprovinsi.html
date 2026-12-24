@@ -1,0 +1,218 @@
+<section class="footer-katalog" id="katalog" aria-label="Travel Antar Provinsi">
+  <div class="container">
+    <!-- Pill Menu Kategori (6 Pilihan) -->
+    <div class="katalog-kategori-menu" style="display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-bottom:3rem;">
+      <a href="/katalog/lepaskunci" style="padding:10px 24px;border-radius:50px;border:2px solid #e2e8f0;background:white;color:#0f172a;font-weight:600;text-decoration:none;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-key" style="color:#d1a02e;margin-right:5px;"></i> Lepas Kunci</a>
+      <a href="/katalog/dengandriver" style="padding:10px 24px;border-radius:50px;border:2px solid #e2e8f0;background:white;color:#0f172a;font-weight:600;text-decoration:none;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-user-tie" style="color:#d1a02e;margin-right:5px;"></i> Dengan Driver</a>
+      <a href="/katalog/antarjemput" style="padding:10px 24px;border-radius:50px;border:2px solid #e2e8f0;background:white;color:#0f172a;font-weight:600;text-decoration:none;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-plane-arrival" style="color:#d1a02e;margin-right:5px;"></i> Antar Jemput</a>
+      <a href="/katalog/tourwisata" style="padding:10px 24px;border-radius:50px;border:2px solid #e2e8f0;background:white;color:#0f172a;font-weight:600;text-decoration:none;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-map-marked-alt" style="color:#d1a02e;margin-right:5px;"></i> Tour Wisata</a>
+      <a href="/katalog/travel" style="padding:10px 24px;border-radius:50px;border:2px solid #e2e8f0;background:white;color:#0f172a;font-weight:600;text-decoration:none;transition:0.3s;box-shadow:0 4px 10px rgba(0,0,0,0.05);"><i class="fas fa-route" style="color:#d1a02e;margin-right:5px;"></i> Travel Antarkota</a>
+      <a href="/katalog/antarprovinsi" style="padding:10px 24px;border-radius:50px;border:2px solid #d1a02e;background:#fffaf0;color:#0f172a;font-weight:700;text-decoration:none;transition:0.3s;box-shadow:0 4px 10px rgba(209,160,46,0.18);"><i class="fas fa-map" style="color:#d1a02e;margin-right:5px;"></i> Travel Antar Provinsi</a>
+    </div>
+
+    <!-- Header -->
+    <div class="footer-katalog-header" style="text-align:center;display:flex;flex-direction:column;align-items:center;margin-bottom:2rem;">
+      <span class="section-subtitle" style="color:#d1a02e;font-weight:600;letter-spacing:1px;text-transform:uppercase;font-size:0.9rem;">RUTE ANTAR PROVINSI</span>
+      <h2 class="section-title" style="font-size:2.5rem;margin:0.5rem 0;color:#0f172a;">Travel Antar Provinsi dari Medan &amp; Kualanamu</h2>
+      <p class="section-desc" style="color:#64748b;max-width:660px;">Harga paket <strong>All-In (Sewa Mobil × 3 Hari + BBM + Tol)</strong> untuk perjalanan lintas provinsi ke Aceh, Riau, dan Sumatera Barat.</p>
+      <div style="margin-top:14px;display:inline-flex;flex-wrap:wrap;gap:10px;justify-content:center;">
+        <span style="background:#eef6ff;color:#1e40af;border:1px solid #bfdbfe;border-radius:999px;padding:6px 14px;font-size:0.85rem;font-weight:600;"><i class="fas fa-tags" style="margin-right:6px;"></i> All-In (3 Hari Sewa)</span>
+        <span style="background:#fff7e6;color:#92400e;border:1px solid #f5d08a;border-radius:999px;padding:6px 14px;font-size:0.85rem;font-weight:600;"><i class="fas fa-gas-pump" style="margin-right:6px;"></i> BBM Termasuk</span>
+        <span style="background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:999px;padding:6px 14px;font-size:0.85rem;font-weight:600;"><i class="fas fa-road" style="margin-right:6px;"></i> Tol &amp; Parkir Termasuk</span>
+      </div>
+    </div>
+
+    <!-- Filter Tombol -->
+    <div class="provinsi-filter" style="display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:2.5rem;">
+      <button type="button" class="filter-btn active" data-filter="all" style="padding:10px 22px;border-radius:50px;border:2px solid #0a2540;background:#0a2540;color:#fff;font-weight:600;cursor:pointer;">Semua Rute (16)</button>
+      <button type="button" class="filter-btn" data-filter="kualanamu" style="padding:10px 22px;border-radius:50px;border:2px solid #e2e8f0;background:#fff;color:#0f172a;font-weight:600;cursor:pointer;"><i class="fas fa-plane-departure" style="color:#d1a02e;margin-right:6px;"></i> Dari Kualanamu (8)</button>
+      <button type="button" class="filter-btn" data-filter="medan" style="padding:10px 22px;border-radius:50px;border:2px solid #e2e8f0;background:#fff;color:#0f172a;font-weight:600;cursor:pointer;"><i class="fas fa-city" style="color:#d1a02e;margin-right:6px;"></i> Dari Medan (8)</button>
+    </div>
+
+    <!-- SECTION: RUTE DARI KUALANAMU -->
+    <div class="rute-group" data-group="kualanamu" id="kualanamu" style="margin-bottom:3rem;">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:1.5rem;">
+        <h3 style="margin:0;color:#0a2540;font-size:1.35rem;"><i class="fas fa-plane-departure" style="color:#d1a02e;margin-right:8px;"></i> Rute dari Kualanamu</h3>
+        <span style="color:#64748b;font-size:0.9rem;font-weight:600;">8 Destinasi</span>
+      </div>
+      <div class="car-grid">
+
+        <!-- 1. Kualanamu -> Banda Aceh -->
+        <div class="car-card" data-origin="kualanamu">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-Innova-Reborn.webp" alt="Travel Kualanamu ke Banda Aceh" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Kualanamu → Banda Aceh</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Aceh</span><span><i class="fas fa-road"></i> ±610 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 3.850.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Kualanamu%20ke%20Banda%20Aceh%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 2. Kualanamu -> Dumai -->
+        <div class="car-card" data-origin="kualanamu">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-All-New-Avanza.webp" alt="Travel Kualanamu ke Dumai" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Kualanamu → Dumai</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Riau</span><span><i class="fas fa-road"></i> ±460 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 3.250.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Kualanamu%20ke%20Dumai%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 3. Kualanamu -> Pekanbaru -->
+        <div class="car-card" data-origin="kualanamu">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-Innova-Reborn.webp" alt="Travel Kualanamu ke Pekanbaru" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Kualanamu → Pekanbaru</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Riau</span><span><i class="fas fa-road"></i> ±590 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 3.750.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Kualanamu%20ke%20Pekanbaru%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 4. Kualanamu -> Panipahan -->
+        <div class="car-card" data-origin="kualanamu">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Daihatsu-Sigra.webp" alt="Travel Kualanamu ke Panipahan" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Kualanamu → Panipahan</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Rokan Hilir, Riau</span><span><i class="fas fa-road"></i> ±340 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 2.750.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Kualanamu%20ke%20Panipahan%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 5. Kualanamu -> Taluk Kuantan -->
+        <div class="car-card" data-origin="kualanamu">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/New-Xenia.webp" alt="Travel Kualanamu ke Taluk Kuantan" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Kualanamu → Taluk Kuantan</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Kuansing, Riau</span><span><i class="fas fa-road"></i> ±680 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 4.150.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Kualanamu%20ke%20Taluk%20Kuantan%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 6. Kualanamu -> Ujung Batu Rokan -->
+        <div class="car-card" data-origin="kualanamu">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-Calya.webp" alt="Travel Kualanamu ke Ujung Batu Rokan" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Kualanamu → Ujung Batu Rokan</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Rohul, Riau</span><span><i class="fas fa-road"></i> ±490 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 3.350.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Kualanamu%20ke%20Ujung%20Batu%20Rokan%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 7. Kualanamu -> Bukittinggi -->
+        <div class="car-card" data-origin="kualanamu">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Hiace-Commuter.webp" alt="Travel Kualanamu ke Bukittinggi" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Kualanamu → Bukittinggi</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Sumbar</span><span><i class="fas fa-road"></i> ±670 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 4.100.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Kualanamu%20ke%20Bukittinggi%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 8. Kualanamu -> Padang -->
+        <div class="car-card" data-origin="kualanamu">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Hiace-Premio.webp" alt="Travel Kualanamu ke Padang" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Kualanamu → Padang</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Sumbar</span><span><i class="fas fa-road"></i> ±760 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 4.500.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Kualanamu%20ke%20Padang%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- SECTION: RUTE DARI MEDAN -->
+    <div class="rute-group" data-group="medan" id="medan">
+      <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e2e8f0;padding-bottom:10px;margin-bottom:1.5rem;">
+        <h3 style="margin:0;color:#0a2540;font-size:1.35rem;"><i class="fas fa-city" style="color:#d1a02e;margin-right:8px;"></i> Rute dari Medan</h3>
+        <span style="color:#64748b;font-size:0.9rem;font-weight:600;">8 Destinasi</span>
+      </div>
+      <div class="car-grid">
+
+        <!-- 1. Medan -> Banda Aceh -->
+        <div class="car-card" data-origin="medan">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-Innova-Reborn.webp" alt="Travel Medan ke Banda Aceh" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Medan → Banda Aceh</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Aceh</span><span><i class="fas fa-road"></i> ±600 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 3.800.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Medan%20ke%20Banda%20Aceh%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 2. Medan -> Dumai -->
+        <div class="car-card" data-origin="medan">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-All-New-Avanza.webp" alt="Travel Medan ke Dumai" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Medan → Dumai</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Riau</span><span><i class="fas fa-road"></i> ±450 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 3.200.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Medan%20ke%20Dumai%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 3. Medan -> Pekanbaru -->
+        <div class="car-card" data-origin="medan">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-Innova-Reborn.webp" alt="Travel Medan ke Pekanbaru" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Medan → Pekanbaru</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Riau</span><span><i class="fas fa-road"></i> ±580 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 3.700.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Medan%20ke%20Pekanbaru%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 4. Medan -> Panipahan -->
+        <div class="car-card" data-origin="medan">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Daihatsu-Sigra.webp" alt="Travel Medan ke Panipahan" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Medan → Panipahan</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Rokan Hilir, Riau</span><span><i class="fas fa-road"></i> ±330 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 2.700.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Medan%20ke%20Panipahan%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 5. Medan -> Taluk Kuantan -->
+        <div class="car-card" data-origin="medan">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/New-Xenia.webp" alt="Travel Medan ke Taluk Kuantan" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Medan → Taluk Kuantan</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Kuansing, Riau</span><span><i class="fas fa-road"></i> ±670 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 4.100.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Medan%20ke%20Taluk%20Kuantan%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 6. Medan -> Ujung Batu Rokan -->
+        <div class="car-card" data-origin="medan">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-Calya.webp" alt="Travel Medan ke Ujung Batu Rokan" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Medan → Ujung Batu Rokan</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Rohul, Riau</span><span><i class="fas fa-road"></i> ±480 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 3.300.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Medan%20ke%20Ujung%20Batu%20Rokan%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 7. Medan -> Bukittinggi -->
+        <div class="car-card" data-origin="medan">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Hiace-Commuter.webp" alt="Travel Medan ke Bukittinggi" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Medan → Bukittinggi</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Sumbar</span><span><i class="fas fa-road"></i> ±660 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 4.050.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Medan%20ke%20Bukittinggi%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+        <!-- 8. Medan -> Padang -->
+        <div class="car-card" data-origin="medan">
+          <div class="car-img"><img src="https://finroyaltrans.vercel.app/assets/armada/Hiace-Premio.webp" alt="Travel Medan ke Padang" loading="lazy"></div>
+          <div class="car-body">
+            <h3>Medan → Padang</h3>
+            <div class="car-specs"><span><i class="fas fa-map-marker-alt"></i> Sumbar</span><span><i class="fas fa-road"></i> ±750 km</span><span><i class="fas fa-calendar-day"></i> 3 Hari</span></div>
+            <div class="car-footer"><div class="car-price"><small>All-In (BBM + Tol + Sewa 3 Hari)</small><strong>Mulai Rp 4.450.000</strong></div><a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20travel%20antar%20provinsi%20Medan%20ke%20Padang%20(paket%203%20hari%20all-in)" class="btn-wa-booking" target="_blank" rel="noopener"><i class="fab fa-whatsapp"></i> Booking</a></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;background:#fff;border-left:4px solid #d1a02e;border-radius:10px;padding:18px 22px;color:#334155;font-size:0.92rem;line-height:1.65;">
+      <strong>Keterangan Harga All-In (3 Hari):</strong> Harga mulai dari untuk unit MPV standar (Sigra / Calya / Avanza / Xenia), sudah termasuk <strong>sewa mobil × 3 hari</strong>, <strong>BBM</strong>, dan <strong>Tol</strong>. Untuk upgrade ke Innova Reborn, Hiace Commuter, atau Hiace Premio, silakan klik tombol <strong>Booking</strong>.
+    </div>
+  </div>
+</section>
