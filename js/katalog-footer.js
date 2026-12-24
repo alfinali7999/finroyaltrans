@@ -157,3 +157,45 @@
   fill();
   setTimeout(fill, 300);
 })();
+
+(function () {
+  var slot = document.getElementById('katalog-footer-slot');
+  if (!slot) return;
+
+  var path = window.location.pathname;
+  var partialUrl = '/partials/katalog-travel.html';
+
+  if (path.indexOf('/katalog/antarprovinsi') !== -1) {
+    partialUrl = '/partials/katalog-antarprovinsi.html';
+  }
+
+  fetch(partialUrl)
+    .then(function (res) { return res.text(); })
+    .then(function (html) {
+      slot.innerHTML = html;
+
+      // Aktifkan filter tombol Semua / Kualanamu / Medan
+      var buttons = slot.querySelectorAll('.provinsi-filter .filter-btn');
+      var groups = slot.querySelectorAll('.rute-group');
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
+          buttons.forEach(function (b) {
+            b.classList.remove('active');
+            b.style.background = '#fff';
+            b.style.color = '#0f172a';
+            b.style.borderColor = '#e2e8f0';
+          });
+          btn.classList.add('active');
+          btn.style.background = '#0a2540';
+          btn.style.color = '#fff';
+          btn.style.borderColor = '#0a2540';
+
+          groups.forEach(function (g) {
+            var grp = g.getAttribute('data-group');
+            g.style.display = (filter === 'all' || filter === grp) ? 'block' : 'none';
+          });
+        });
+      });
+    });
+})();
