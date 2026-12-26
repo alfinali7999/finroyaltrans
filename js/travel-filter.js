@@ -1,6 +1,7 @@
 (function () {
   var ARROW = "\u2192";
-  var ASSET_BASE = "https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/";
+  var ASSET_BASE_KUALANAMU = "https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarkota/";
+  var ASSET_BASE_MEDAN = "https://finroyaltrans.vercel.app/assets/travel/assets/travel/medan/";
 
   var DESTINATIONS = [
     { slug: "kisaran", name: "Kisaran", region: "Kabupaten Asahan", dist: "\u00b1200 km", time: "3 jam" },
@@ -39,8 +40,10 @@
 
   function cardHTML(originKey, originLabel, d) {
     var imgLabel = d.imgName || d.name;
-    var primarySrc = ASSET_BASE + encodeURIComponent(originLabel + " " + ARROW + " " + imgLabel) + ".webp";
-    var fallbackSrc = ASSET_BASE + encodeURIComponent("Kualanamu " + ARROW + " " + imgLabel) + ".webp";
+    var baseDir = originKey === "medan" ? ASSET_BASE_MEDAN : ASSET_BASE_KUALANAMU;
+    var primarySrc = baseDir + encodeURIComponent(originLabel + " " + ARROW + " " + imgLabel) + ".webp";
+    var fallbackSrc = ASSET_BASE_KUALANAMU + encodeURIComponent("Kualanamu " + ARROW + " " + imgLabel) + ".webp";
+
     return (
       '<a href="/katalog/travel/' + originKey + '-' + d.slug + '" class="car-card" data-category="travel" data-origin="' + originKey + '" style="text-decoration:none;color:inherit;">' +
         '<div class="car-img"><img src="' + primarySrc + '" onerror="this.onerror=null;this.src=\'' + fallbackSrc + '\';" alt="Travel ' + originLabel + ' ' + d.name + '" loading="lazy"></div>' +
