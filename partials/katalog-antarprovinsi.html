@@ -58,6 +58,9 @@
 
   <script>
     (function () {
+      var ARROW = "\u2192";
+      var ASSET_BASE = "https://finroyaltrans.vercel.app/assets/travel/assets/travel/antarprovinsi/";
+
       // Basis sewa mobil + estimasi BBM & tol all-in (unit MPV standar mulai dari)
       var routes = [
         { slug: 'banda-aceh', dest: 'Banda Aceh', region: 'Aceh', kmKno: '±610 km', kmMdn: '±600 km', jam: '12–14 jam', priceKno: 'Rp 3.850.000', priceMdn: 'Rp 3.800.000' },
@@ -80,16 +83,16 @@
           var href = '/katalog/travel/' + origin + '-' + r.slug;
           var km = isKno ? r.kmKno : r.kmMdn;
           var price = isKno ? r.priceKno : r.priceMdn;
+          var primarySrc = ASSET_BASE + encodeURIComponent(asalLabel + ' ' + ARROW + ' ' + r.dest) + '.webp';
+          var fallbackSrc = ASSET_BASE + encodeURIComponent('Kualanamu ' + ARROW + ' ' + r.dest) + '.webp';
+
           return (
             '<a href="' + href + '" class="car-card" style="text-decoration:none;color:inherit;display:flex;flex-direction:column;">' +
               '<div class="car-img" style="position:relative;overflow:hidden;">' +
-                '<img src="https://finroyaltrans.vercel.app/assets/armada/Toyota-Innova-Reborn.webp" alt="Travel ' + asalLabel + ' ke ' + r.dest + '" loading="lazy">' +
-                '<div style="position:absolute;top:12px;left:12px;background:rgba(10,37,64,0.9);color:#fff;padding:6px 12px;border-radius:8px;font-weight:700;font-size:0.9rem;">' +
-                  asalLabel + ' → ' + r.dest +
-                '</div>' +
+                '<img src="' + primarySrc + '" onerror="this.onerror=null;this.src=\'' + fallbackSrc + '\';" alt="Travel ' + asalLabel + ' ke ' + r.dest + '" loading="lazy">' +
               '</div>' +
               '<div class="car-body">' +
-                '<h3>' + asalLabel + ' → ' + r.dest + '</h3>' +
+                '<h3>' + asalLabel + ' ' + ARROW + ' ' + r.dest + '</h3>' +
                 '<div class="car-specs">' +
                   '<span><i class="fas fa-map-marker-alt"></i> ' + r.region + '</span>' +
                   '<span><i class="fas fa-road"></i> ' + km + '</span>' +
