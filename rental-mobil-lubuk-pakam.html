@@ -98,6 +98,7 @@
 </head>
 <body class="katalog-page">
 
+  <!-- ===== HEADER / NAVBAR ===== -->
   <header class="header" id="header">
     <div class="container nav-container">
       <a href="/" class="logo">
@@ -250,6 +251,7 @@
     </div>
   </header>
 
+  <!-- ===== HERO SECTION ===== -->
   <section class="hero" style="min-height: 42vh; padding-top: 120px; padding-bottom: 44px;">
     <div class="hero-overlay"></div>
     <div class="container hero-content" style="text-align: center; max-width: 900px;">
@@ -260,49 +262,35 @@
         <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20cek%20unit%20rental%20mobil%20Lubuk%20Pakam" class="btn btn-primary" target="_blank" rel="noopener">
           <i class="fab fa-whatsapp"></i> Cek Ketersediaan Unit
         </a>
-        <a href="/katalog/lepaskunci" class="btn btn-outline">Lihat Semua Armada</a>
+        <a href="#katalog-footer-slot" class="btn btn-outline">Lihat Katalog Armada</a>
       </div>
     </div>
   </section>
 
-  <main class="container" style="padding: 48px 20px;">
-    <section style="max-width: 900px; margin: 0 auto 40px;">
+  <!-- ===== KONTEN SEO LOKAL ===== -->
+  <section class="container" style="padding: 40px 20px 10px;">
+    <div style="max-width: 900px; margin: 0 auto;">
       <h2>Keunggulan Sewa Mobil di Lubuk Pakam</h2>
       <p><strong>FIN ROYAL TRANS</strong> melayani kebutuhan transportasi harian, kunjungan keluarga, perjalanan dinas, maupun antar-jemput medis di pusat <strong>Lubuk Pakam</strong> dan koridor sekitarnya seperti Purwodadi, Jl. Galang, Pagar Merbau, dan Tanjung Morawa.</p>
       <ul>
         <li><strong>Pilihan skema:</strong> Lepas kunci (syarat verifikasi berlaku) atau paket dengan driver berpengalaman.</li>
         <li><strong>Akses bandara:</strong> Koordinasi penjemputan efisien ke Bandara Internasional Kualanamu maupun drop-off ke Medan.</li>
-        <li><strong>Harga jelas:</strong> Konfirmasi durasi harian, mingguan, bulanan, atau *all-in* rute tertentu sebelum jalan.</li>
+        <li><strong>Harga jelas:</strong> Konfirmasi durasi harian, mingguan, bulanan, atau <em>all-in</em> rute tertentu sebelum jalan.</li>
       </ul>
-    </section>
+    </div>
+  </section>
 
-    <section style="margin-bottom: 48px;">
-      <h2>Armada Populer Area Lubuk Pakam</h2>
-      <div class="grid-armada" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 16px;">
-        <article class="card" style="padding: 18px; border: 1px solid #e2e8f0; border-radius: 10px;">
-          <h3>Daihatsu Sigra / Toyota Calya</h3>
-          <p>Irit BBM untuk mobilitas dalam kota Lubuk Pakam, belanja, dan perjalanan keluarga kecil.</p>
-          <a href="https://wa.me/6285835916366?text=Tanya%20Sigra%2FCalya%20Lubuk%20Pakam" target="_blank" rel="noopener">Booking via WA &rarr;</a>
-        </article>
-        <article class="card" style="padding: 18px; border: 1px solid #e2e8f0; border-radius: 10px;">
-          <h3>Toyota Avanza / Daihatsu Xenia</h3>
-          <p>Andalan serbaguna untuk urusan kantor, tamu luar kota, dan rute Kualanamu&ndash;Medan.</p>
-          <a href="https://wa.me/6285835916366?text=Tanya%20Avanza%2FXenia%20Lubuk%20Pakam" target="_blank" rel="noopener">Booking via WA &rarr;</a>
-        </article>
-        <article class="card" style="padding: 18px; border: 1px solid #e2e8f0; border-radius: 10px;">
-          <h3>Toyota Innova Reborn</h3>
-          <p>Kabin lega dan nyaman untuk perjalanan jauh, dinas instansi, atau wisata Sumatera Utara.</p>
-          <a href="https://wa.me/6285835916366?text=Tanya%20Innova%20Reborn%20Lubuk%20Pakam" target="_blank" rel="noopener">Booking via WA &rarr;</a>
-        </article>
-      </div>
-    </section>
+  <!-- ===== SLOT KATALOG (MEMUAT partials/katalog-lepaskunci.html) ===== -->
+  <div id="katalog-footer-slot"></div>
 
-    <section style="max-width: 900px; margin: 0 auto 48px;">
+  <!-- ===== JANGKAUAN & FAQ LOKAL ===== -->
+  <section class="container" style="padding: 20px 20px 60px;">
+    <div style="max-width: 900px; margin: 0 auto 40px;">
       <h2>Jangkauan Titik Jemput &amp; Rute Terdekat</h2>
       <p>Titik penjemputan meliputi area pasar &amp; pusat kota Lubuk Pakam, Simpang Sidodadi, Desa Purwodadi, koridor RS Grand Medistra, Pagar Merbau, serta koneksi ke <a href="/katalog/antarjemput">antar-jemput bandara</a>, <a href="/katalog/travel">travel antarkota</a>, dan <a href="/katalog/tourwisata">tour wisata</a>.</p>
-    </section>
+    </div>
 
-    <section style="max-width: 900px; margin: 0 auto;">
+    <div style="max-width: 900px; margin: 0 auto;">
       <h2>Pertanyaan Umum (FAQ)</h2>
       <details style="margin-bottom: 12px; padding: 12px 16px; border: 1px solid #e2e8f0; border-radius: 8px;">
         <summary><strong>Apakah bisa sewa lepas kunci di Lubuk Pakam?</strong></summary>
@@ -316,9 +304,10 @@
         <summary><strong>Bagaimana cara booking mendadak?</strong></summary>
         <p style="margin-top: 8px;">Kirim tanggal, jam jemput, durasi, dan tipe unit ke WhatsApp +62 858-3591-6366.</p>
       </details>
-    </section>
-  </main>
+    </div>
+  </section>
 
+  <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
@@ -375,14 +364,19 @@
     </div>
   </footer>
 
+  <!-- Floating WhatsApp -->
   <a href="https://wa.me/6285835916366?text=Halo%20FIN%20ROYAL%20TRANS%2C%20saya%20ingin%20rental%20mobil%20di%20Lubuk%20Pakam"
      class="float-wa" target="_blank" rel="noopener" aria-label="WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
+
+  <!-- Back to Top -->
   <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
     <i class="fas fa-arrow-up"></i>
   </button>
 
+  <!-- ===== SCRIPT ===== -->
   <script src="/js/script.js"></script>
+  <script src="/js/katalog-footer.js"></script>
 </body>
 </html>
