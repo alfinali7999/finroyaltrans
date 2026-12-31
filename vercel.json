@@ -1,15 +1,17 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
-  "headers": [
+  "redirects": [
     {
-      "source": "/(.*)",
-      "headers": [
+      "source": "/((?!assets/).*)",
+      "has": [
         {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
+          "type": "host",
+          "value": "finroyaltrans.vercel.app"
         }
-      ]
+      ],
+      "destination": "https://finroyaltrans.com",
+      "permanent": true
     }
   ]
 }
